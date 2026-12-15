@@ -26,6 +26,7 @@
       --olive: #39382c;
     }
     * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     body {
       margin: 0;
       background: var(--paper);
@@ -77,6 +78,13 @@
       font-size: 12px;
     }
     footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
+
+    /* ---------- Reszponzív ---------- */
+    @media (max-width: 800px) {
+      .brand small { font-size: 10px; }
+      footer { font-size: 13px; gap: 4px 20px; padding-top: 14px; padding-bottom: 14px; }
+      footer a { display: inline-block; padding: 12px 0; }
+    }
   </style>
 </head>
 <body>

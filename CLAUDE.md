@@ -73,13 +73,26 @@ If you add or reorder a section, renumber the eyebrows and update the nav.
 - CSS is grouped by section with `/* ---------- Section ---------- */` comments. Responsive rules are collected at the end (breakpoints **1000px**, **800px**, **480px**).
 - `.eyebrow + h2` provides heading spacing. Don't add inline `style` attributes.
 
+## Mobile (≤800px) rules
+
+All pages were checked at 360/390px with phone emulation. Keep these when changing anything:
+
+- **No horizontal page scroll.** Wide content (tables) either scrolls inside its own wrapper or stacks. `/adatkezeles/` stacks table rows below 480px using `td[data-label]`, so new cells need a `data-label`.
+- **Tap targets ≥ ~44px tall.** Nav links, footer links, `.link`, and contact links outside running text get vertical padding. FAQ spacing is on `summary`, not `details`, so the whole row is tappable. Links inside sentences are exempt.
+- **Text ≥ 11px.** Body text is 15px. Only the uppercase `.eyebrow` (11px) and `.brand small` (10px) go lower.
+- **Main page header:** `.top` contact bar hidden (details are repeated in `#kapcsolat`). The nav is one scrollable row with no visible scrollbar, and the nav "Időpontfoglalás" button is hidden because the call bar replaces it.
+- **Sticky `.callbar`** (CSS-only, `position: fixed`, safe-area padding) on `/` and `/masszazs-zuglo/`. `body` gets `padding-bottom: 76px` so it never covers the footer.
+- **Hero:** on `/` the photo comes first (`order: -1`, 4:3 crop). On the landing page the text and call button stay first. The "Rólam"/"Ki vagyok?" photo uses a 4:3 crop on phones (`object-position: 50% 30%`), which also hides the bars baked into the image.
+- Every page sets `text-size-adjust: 100%` and has `:focus-visible` outlines for `a` and `summary`.
+- **Checking on phones:** headless Chrome CLI can't go below ~500px on Windows. Use `puppeteer-core` (from a temp folder) with `setViewport({width: 390, isMobile: true, deviceScaleFactor: 2})` against `wrangler dev`.
+
 ## Images
 
 Paths below are relative to `public/`, which is also how `index.html` references them.
 
 - Naming: `img/<name>.webp` is the full-size file. Smaller variants are `img/<name>-<width>.webp` and are listed in `srcset` with a matching `sizes`.
 - Every `<img>` has `width`/`height` (intrinsic size) and Hungarian `alt` text.
-- Hero image: no lazy loading, `fetchpriority="high"`, and preloaded in `<head>`. Keep the preload's `imagesrcset`/`imagesizes` in sync with the `<img>`.
+- Hero image: no lazy loading, `fetchpriority="high"`, and preloaded in `<head>`. Variants are 720/800/1086w; the 800w one is for 2× phones. Keep the preload's `imagesrcset`/`imagesizes` in sync with the `<img>` on both `/` and `/masszazs-zuglo/`.
 - All other images: `loading="lazy" decoding="async"`.
 - `img/og-image.jpg` (1200×630) is the social share image.
 - Favicon: `favicon.svg` + `favicon.ico` (16/32/48) at the site root and `img/apple-touch-icon.png` (180). It's a paper-colored Playfair Display "B" on a `--brown` square; the letter is an SVG path, so it doesn't need the font. The thin-line logo was too faint at 16px, so it isn't used for icons.
@@ -121,6 +134,6 @@ Open `public/index.html` directly in a browser (no server needed), or take headl
 chrome --headless=new --window-size=1440,4200 --screenshot=out.png file:///<repo>/public/index.html
 ```
 
-Check desktop and narrow (≤480px) widths. On Windows, headless Chrome may not go narrower than ~500px, so phone-width screenshots can look clipped. Confirm on a real phone or in DevTools device mode.
+Check desktop and narrow (≤480px) widths. The headless Chrome command above can't go narrower than ~500px on Windows; for real phone widths use puppeteer (see "Mobile rules"), DevTools device mode, or a real phone.
 
 `wrangler dev` also serves `public/` locally the same way it's served in production.
