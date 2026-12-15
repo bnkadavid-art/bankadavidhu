@@ -244,8 +244,21 @@
       font-size: 17px;
     }
     .faq summary::-webkit-details-marker { display: none; }
-    .faq summary::after { content: '+'; font-size: 23px; line-height: 1; }
-    .faq details[open] summary::after { content: '−'; }
+    /* +/− icon drawn with two bars so motion.css can rotate the vertical one into a minus */
+    .faq summary { position: relative; padding-right: 40px; }
+    .faq summary::before,
+    .faq summary::after {
+      content: '';
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      width: 14px;
+      height: 1.5px;
+      margin-top: -.75px;
+      background: currentColor;
+    }
+    .faq summary::before { transform: rotate(90deg); }
+    .faq details[open] summary::before { transform: rotate(0deg); }
     .faq details p { margin: 0 0 20px; }
 
     /* ---------- Záró CTA ---------- */
@@ -329,6 +342,7 @@
       .benefits img { aspect-ratio: 3 / 4; }
     }
   </style>
+  <link rel="stylesheet" href="/css/motion.css">
 </head>
 <body>
   <header>
@@ -341,7 +355,7 @@
 
   <main>
     <section class="hero">
-      <div class="hero-copy">
+      <div class="hero-copy intro">
         <span class="eyebrow">Masszázs Zugló · Yumeiho alapú kezelés</span>
         <h1>Masszázs Zuglóban, személyre szabva.</h1>
         <p>Feszes hát, merev nyak? Ruhában végzett, Yumeiho alapú manuális kezelés a testi feszültségek oldásáért és a szabadabb mozgásért.</p>
@@ -378,13 +392,13 @@
           <li>A regeneráció támogatásában</li>
         </ul>
       </div>
-      <img src="/img/vall-nyak.webp"
+      <img class="reveal-img" src="/img/vall-nyak.webp"
            srcset="/img/vall-nyak-480.webp 480w, /img/vall-nyak.webp 720w"
            sizes="(max-width:480px) 45vw, (max-width:800px) 43vw, 28vw"
            width="720" height="668"
            loading="lazy" decoding="async"
            alt="Váll és nyak kezelése">
-      <img src="/img/hat.webp"
+      <img class="reveal-img" src="/img/hat.webp"
            srcset="/img/hat-720.webp 720w, /img/hat.webp 1182w"
            sizes="(max-width:480px) 45vw, (max-width:800px) 43vw, 28vw"
            width="1182" height="1182"
@@ -397,7 +411,7 @@
         <span class="eyebrow">Hogyan zajlik?</span>
         <h2>Minden test más.</h2>
         <p>A kezelés intenzitását és technikáit az egyéni igényekhez igazítom. Nyújtások, kimozgatások és fasciális fogások egyetlen, személyre szabott kezelésben.</p>
-        <img src="/img/kar-mobilizacio.webp"
+        <img class="reveal-img" src="/img/kar-mobilizacio.webp"
              srcset="/img/kar-mobilizacio-800.webp 800w, /img/kar-mobilizacio.webp 1254w"
              sizes="(max-width:800px) 86vw, 38vw"
              width="1254" height="1254"
@@ -464,7 +478,7 @@
     </section>
 
     <section class="about">
-      <img src="/img/rolam.webp" width="612" height="658"
+      <img class="reveal-img" src="/img/rolam.webp" width="612" height="658"
            loading="lazy" decoding="async"
            alt="Banka Dávid masszázs közben">
       <div>

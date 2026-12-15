@@ -10,6 +10,8 @@ public/                 ← everything served to visitors (Wrangler assets direc
 ├─ masszazs-zuglo/      ← Google Ads landing page (noindex)
 ├─ adatkezeles/         ← privacy policy (DRAFT, noindex)
 ├─ aszf/                ← terms and conditions / ÁSZF (DRAFT, noindex)
+├─ css/motion.css       ← shared CSS-only animations (linked from every page)
+├─ fonts/               ← self-hosted WOFF2 + fonts.css
 ├─ favicon.svg
 ├─ favicon.ico
 └─ img/                 ← photos (WebP), logo, apple-touch-icon, og-image
@@ -30,7 +32,7 @@ Only files inside `public/` are deployed. Never put docs, config or secrets ther
 
 ## Pages
 
-Every page is a self-contained HTML file with its own inline CSS, copying the `:root` colors and base styles. There is no shared stylesheet, so a change to a shared style must be made in each page.
+Every page is a self-contained HTML file with its own inline CSS, copying the `:root` colors and base styles. The only shared CSS files are `fonts/fonts.css` and `css/motion.css`; any other shared style change must be made in each page.
 
 - **`/`** (`public/index.html`): main site. Uses relative paths (`img/...`).
 - **`/masszazs-zuglo/`**: Google Ads landing page for the keyword **"masszázs Zugló"**.
@@ -72,6 +74,21 @@ If you add or reorder a section, renumber the eyebrows and update the nav.
 - Colors only through the `:root` variables: `--paper` `#ede8dd`, `--ink` `#24231f`, `--brown` `#655343`, `--olive` `#39382c`.
 - CSS is grouped by section with `/* ---------- Section ---------- */` comments. Responsive rules are collected at the end (breakpoints **1000px**, **800px**, **480px**).
 - `.eyebrow + h2` provides heading spacing. Don't add inline `style` attributes.
+
+## Motion (`public/css/motion.css`)
+
+The one shared stylesheet. It's CSS only and linked after each page's inline `<style>` (`css/motion.css` on `/`, `/css/motion.css` elsewhere). Every effect is an enhancement: without the file, without browser support, or under `prefers-reduced-motion: reduce`, everything is static and fully visible.
+
+- **Hooks:**
+  - `.intro`: hero text; its children fade up in sequence on load. The `h1` is skipped on purpose.
+  - `.reveal`: fade up on scroll.
+  - `.reveal-img`: clip-path "curtain" on scroll. Not `scale`, which would widen the page.
+  - `.callbar--after-hero`: the phone call bar slides in after the first 280px of scroll. Main page only; the landing page bar is always visible.
+- Also included: hover/focus effects (button lift, `.link` arrow, underline on header nav links), smooth FAQ open/close (`::details-content` + `interpolate-size`, Chromium only, others snap), and cross-page fades (`@view-transition`).
+- **Never** hide the hero photo or the `h1` (LCP). Only animate `transform`, `opacity`, `clip-path`. Don't put `.reveal` on content near the very bottom of a page (the final booking section, footer): the scroll range might never complete there.
+- Where motion is used: `/` everything; `/masszazs-zuglo/` intro + photo reveals + FAQ + hover only (keep the ads page fast and call-focused); `/aszf/` and `/adatkezeles/` only hover + page fade.
+- The FAQ `+`/`−` icon is drawn in each page's CSS with `summary::before`/`::after` bars. `::before` (vertical) is rotated 90° when closed and 0° when open; motion.css only adds the transition.
+- **Testing:** with puppeteer, check that every `.reveal`/`.reveal-img` ends at opacity 1 after `scrollIntoView`, that CLS is 0, and that with `emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}])` nothing is hidden at load.
 
 ## Mobile (≤800px) rules
 

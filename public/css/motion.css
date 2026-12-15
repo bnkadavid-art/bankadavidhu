@@ -1,0 +1,139 @@
+/* =====================================================================
+   motion.css — shared, CSS-only animations for every page.
+
+   Rules:
+   - Progressive enhancement: without this file (or without browser
+     support) every element is fully visible and usable.
+   - Only transform / opacity / clip-path are animated (no layout, no CLS).
+   - The hero photo and the h1 are never hidden on load (LCP).
+   - Everything is off under prefers-reduced-motion: reduce.
+
+   Hooks used in the HTML:
+   .intro            hero text block; its children fade up in sequence on load (h1 excluded)
+   .reveal           fades up when scrolled into view
+   .reveal-img       photo "curtain" reveal when scrolled into view
+   .callbar--after-hero   phone call bar slides in after scrolling past the hero
+   ===================================================================== */
+
+:root {
+  --ease-out: cubic-bezier(.2, .7, .2, 1);   /* calm, no overshoot */
+  --dur-fast: 200ms;                          /* hover / focus */
+  --dur-reveal: 700ms;                        /* load reveals, FAQ */
+  --rise: 18px;                               /* reveal travel distance */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* ---------- 1. Hover & focus micro-interactions ---------- */
+  .btn {
+    transition:
+      opacity var(--dur-fast) var(--ease-out),
+      transform var(--dur-fast) var(--ease-out);
+  }
+
+  .link span {
+    display: inline-block;
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+
+  header nav a:not(.btn) {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: transparent;
+    text-underline-offset: 7px;
+    transition:
+      text-decoration-color var(--dur-fast) var(--ease-out),
+      text-underline-offset var(--dur-fast) var(--ease-out);
+  }
+
+  /* FAQ +/− icon: the vertical bar (::before) rotates flat to form a minus */
+  .faq summary::before {
+    transition: transform 300ms var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .btn:hover { transform: translateY(-2px); }
+    .link:hover span { transform: translateX(5px); }
+    header nav a:not(.btn):hover {
+      text-decoration-color: currentColor;
+      text-underline-offset: 4px;
+    }
+  }
+
+  /* ---------- 2. Smooth FAQ open / close ---------- */
+  @supports selector(::details-content) {
+    :root { interpolate-size: allow-keywords; }
+    .faq details::details-content {
+      height: 0;
+      overflow: clip;
+      transition:
+        height 450ms var(--ease-out),
+        content-visibility 450ms allow-discrete;
+    }
+    .faq details[open]::details-content { height: auto; }
+  }
+
+  /* ---------- 5. Hero text on first load (never the h1 or the photo) ---------- */
+  .intro > :not(h1) {
+    animation: rise-in var(--dur-reveal) var(--ease-out) both;
+  }
+  .intro > :nth-child(1) { animation-delay: 0ms; }
+  .intro > :nth-child(3) { animation-delay: 90ms; }
+  .intro > :nth-child(4) { animation-delay: 160ms; }
+  .intro > :nth-child(5) { animation-delay: 230ms; }
+  .intro > :nth-child(6) { animation-delay: 300ms; }
+
+  /* ---------- 3 & 4. Scroll reveals ---------- */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 22%;
+    }
+    .reveal-img {
+      animation: curtain linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 30%;
+    }
+  }
+
+  /* ---------- 6. Phone call bar appears after the hero ---------- */
+  @supports (animation-timeline: scroll()) {
+    .callbar--after-hero {
+      animation: callbar-in linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 280px;
+    }
+  }
+
+  /* ---------- 7. Cross-fade between pages ---------- */
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 280ms;
+    animation-timing-function: var(--ease-out);
+  }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(var(--rise)); }
+}
+
+/* clip-path never changes layout or scroll width (unlike scale) */
+@keyframes curtain {
+  from { opacity: 0; clip-path: inset(12% 0 0 0); }
+  to   { opacity: 1; clip-path: inset(0); }
+}
+
+@keyframes callbar-in {
+  from { transform: translateY(110%); }
+}
+
+/* ---------- Reduced motion: everything static ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

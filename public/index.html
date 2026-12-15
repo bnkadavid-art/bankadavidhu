@@ -253,8 +253,21 @@
       font-size: 17px;
     }
     .faq summary::-webkit-details-marker { display: none; }
-    .faq summary::after { content: '+'; font-size: 23px; line-height: 1; }
-    .faq details[open] summary::after { content: '−'; }
+    /* +/− icon drawn with two bars so motion.css can rotate the vertical one into a minus */
+    .faq summary { position: relative; padding-right: 40px; }
+    .faq summary::before,
+    .faq summary::after {
+      content: '';
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      width: 14px;
+      height: 1.5px;
+      margin-top: -.75px;
+      background: currentColor;
+    }
+    .faq summary::before { transform: rotate(90deg); }
+    .faq details[open] summary::before { transform: rotate(0deg); }
     .faq details p { margin: 0 0 20px; }
 
     /* ---------- Vélemények ---------- */
@@ -389,6 +402,7 @@
       .unified img { aspect-ratio: 3 / 4; }
     }
   </style>
+  <link rel="stylesheet" href="css/motion.css">
 </head>
 <body>
   <div class="top">
@@ -416,7 +430,7 @@
 
   <main>
     <section class="hero">
-      <div class="hero-copy">
+      <div class="hero-copy intro">
         <span class="eyebrow">Masszázsterápia · Yumeiho alapú kezelés</span>
         <h1>Szabadabb mozgás.<br>Könnyedebb mindennapok.</h1>
         <p>Személyre szabott manuális kezelések a testi feszültségek oldásáért és a mozgásszervi egyensúly támogatásáért.</p>
@@ -432,14 +446,14 @@
 
     <section class="about" id="rolam">
       <div>
-        <img class="photo" src="img/rolam.webp" width="612" height="658"
+        <img class="photo reveal-img" src="img/rolam.webp" width="612" height="658"
              loading="lazy" decoding="async"
              alt="Banka Dávid masszázs közben">
       </div>
       <div>
         <span class="eyebrow">01 / Rólam</span>
-        <h2>A test több, mint izmok és ízületek.</h2>
-        <p class="lead">Banka Dávid vagyok, okleveles Yumeiho masszázsterapeuta.</p>
+        <h2 class="reveal">A test több, mint izmok és ízületek.</h2>
+        <p class="lead reveal">Banka Dávid vagyok, okleveles Yumeiho masszázsterapeuta.</p>
         <p>Szakmai utamat svédmasszőrként kezdtem, és több éven át ezen a területen dolgoztam. Idővel egyre inkább foglalkoztatott, hogyan függ össze a test működése a lelki állapotunkkal.</p>
         <p>Saját elakadásaim megértése vezetett a zen meditációhoz. Több elvonuláson vettem részt, és egy ideig zen templomban is éltem. Ezek a tapasztalatok, valamint a kétéves családállítói képzésem nagyban formálták azt a holisztikus szemléletet, amellyel ma az emberi testhez közelítek.</p>
         <p>Hiszem, hogy testi és lelki állapotunk szorosan összefügg: a mindennapi stressz és megterhelés a testünkben is megjelenhet.</p>
@@ -449,20 +463,20 @@
 
     <section class="services" id="kezelesek">
       <span class="eyebrow">02 / Masszázsterápia</span>
-      <h2>Figyelem a test egészére.</h2>
+      <h2 class="reveal">Figyelem a test egészére.</h2>
       <div class="unified">
         <div>
           <h3>Yumeiho alapú masszázsterápia</h3>
           <p>Testtartás-orientált manuális kezelés, amely a testet egységként szemléli. A nyújtások, kimozgatások és fasciális fogások egyetlen, személyre szabott kezelés részei.</p>
           <a class="link" href="#yumeiho">A módszerről <span>→</span></a>
         </div>
-        <img src="img/vall-nyak.webp"
+        <img class="reveal-img" src="img/vall-nyak.webp"
              srcset="img/vall-nyak-480.webp 480w, img/vall-nyak.webp 720w"
              sizes="(max-width:480px) 45vw, (max-width:800px) 43vw, 28vw"
              width="720" height="668"
              loading="lazy" decoding="async"
              alt="Váll és nyak kezelése">
-        <img src="img/hat.webp"
+        <img class="reveal-img" src="img/hat.webp"
              srcset="img/hat-720.webp 720w, img/hat.webp 1182w"
              sizes="(max-width:480px) 45vw, (max-width:800px) 43vw, 28vw"
              width="1182" height="1182"
@@ -474,10 +488,10 @@
     <section class="detail" id="yumeiho">
       <div>
         <span class="eyebrow">03 / Yumeiho</span>
-        <h2>Egyensúly és mozgás.</h2>
+        <h2 class="reveal">Egyensúly és mozgás.</h2>
         <p>A Yumeiho egy keleti eredetű, testtartás-orientált manuális módszer, amely a testet egységként szemléli. Célja a mozgásszervi egyensúly támogatása, a felgyülemlett feszültségek oldása és a szabadabb mozgás elősegítése.</p>
         <p>A kezelés ruhában történik, nyújtásokból, kimozgatásokból, mobilizációból és a mélyebb kötőszöveti rétegeket is érintő manuális fogásokból épül fel.</p>
-        <img class="method-photo" src="img/kar-mobilizacio.webp"
+        <img class="method-photo reveal-img" src="img/kar-mobilizacio.webp"
              srcset="img/kar-mobilizacio-800.webp 800w, img/kar-mobilizacio.webp 1254w"
              sizes="(max-width:800px) 86vw, 38vw"
              width="1254" height="1254"
@@ -501,21 +515,21 @@
     <section class="process dark" id="folyamat">
       <div>
         <span class="eyebrow">04 / A kezelés menete</span>
-        <h2>Minden test más.</h2>
+        <h2 class="reveal">Minden test más.</h2>
         <p>A kezelés intenzitását és technikáit az egyéni igényekhez igazítom.</p>
       </div>
       <div class="steps">
-        <article>
+        <article class="reveal">
           <span class="eyebrow">01</span>
           <h3>Beszélgetés</h3>
           <p>Átbeszéljük a fő panaszokat és az aktuális igényeket.</p>
         </article>
-        <article>
+        <article class="reveal">
           <span class="eyebrow">02</span>
           <h3>Állapotfelmérés</h3>
           <p>Figyelembe vesszük a test aktuális állapotát és a kezelés célját.</p>
         </article>
-        <article>
+        <article class="reveal">
           <span class="eyebrow">03</span>
           <h3>Személyre szabott kezelés</h3>
           <p>Az alkalmazott fogások és az intenzitás az egyéni igényekhez igazodnak.</p>
@@ -526,18 +540,18 @@
     <section class="prices" id="arak">
       <div>
         <span class="eyebrow">05 / Árak</span>
-        <h2>Idő a testedre.</h2>
+        <h2 class="reveal">Idő a testedre.</h2>
         <p>Mindkét alkalom teljes testes, személyre szabott kezelés. Az alkalmazott technikákat az aktuális állapotodhoz és igényeidhez igazítom.</p>
       </div>
       <div>
-        <article class="price">
+        <article class="price reveal">
           <div>
             <span class="eyebrow">60 perc</span>
             <h3>Teljes testes masszázs</h3>
           </div>
           <strong>19 000 Ft</strong>
         </article>
-        <article class="price">
+        <article class="price reveal">
           <div>
             <span class="eyebrow">90 perc</span>
             <h3>Teljes testes masszázs</h3>
@@ -550,21 +564,21 @@
 
     <section class="reviews" id="velemenyek">
       <span class="eyebrow">06 / Vendégvélemények</span>
-      <h2>Akik már jártak nálam.</h2>
+      <h2 class="reveal">Akik már jártak nálam.</h2>
       <div class="review-grid">
-        <figure>
+        <figure class="reveal">
           <blockquote>„Profi munkát végez, megbízható, rugalmas, csak ajánlani tudom!!”</blockquote>
           <figcaption>Árpád Tóth <small>Facebook-ajánlás</small></figcaption>
         </figure>
-        <figure>
+        <figure class="reveal">
           <blockquote>„Bátran ajánlom mindenkinek! Jártam már sok helyen masszázson,de maradok Dávidnál 🙂”</blockquote>
           <figcaption>Aniko Muller <small>Facebook-ajánlás</small></figcaption>
         </figure>
-        <figure>
+        <figure class="reveal">
           <blockquote>„Ülőmunkát végzek, így a hátam és a vállaim gyakran feszesek, de már az első alkalom után érezhetően könnyebbnek és lazábbnak éreztem magam....”</blockquote>
           <figcaption>Evelin Faragó-Szuhay <small>Facebook-ajánlás</small></figcaption>
         </figure>
-        <figure>
+        <figure class="reveal">
           <blockquote>„Mindenkinek ajánlom, sokkal hatékonyabb, mint a svéd masszázs”</blockquote>
           <figcaption>Norbert Müller <small>Facebook-ajánlás</small></figcaption>
         </figure>
@@ -574,7 +588,7 @@
     <section class="faq" id="gyik">
       <div>
         <span class="eyebrow">07 / Gyakori kérdések</span>
-        <h2>Az első alkalom előtt.</h2>
+        <h2 class="reveal">Az első alkalom előtt.</h2>
       </div>
       <div>
         <details>
@@ -624,7 +638,7 @@
     </span>
   </footer>
 
-  <div class="callbar">
+  <div class="callbar callbar--after-hero">
     <a class="btn" href="tel:+36301365368">Hívj most: +36 30 136 5368</a>
   </div>
 </body>
