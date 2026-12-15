@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Banka Dávid — Masszázsterápia | Zugló</title>
   <meta name="description" content="Személyre szabott Yumeiho alapú masszázsterápia, fasciális technikákkal Budapesten, Zuglóban.">
-  <link rel="canonical" href="https://bankadavid.hu/">
+  <link rel="canonical" href="https://www.bankadavid.hu/">
   <meta name="theme-color" content="#24231f">
 
   <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -18,16 +18,16 @@
   <meta property="og:site_name" content="Banka Dávid — Masszázsterápia">
   <meta property="og:title" content="Banka Dávid — Masszázsterápia | Zugló">
   <meta property="og:description" content="Személyre szabott Yumeiho alapú masszázsterápia, fasciális technikákkal Budapesten, Zuglóban.">
-  <meta property="og:url" content="https://bankadavid.hu/">
-  <meta property="og:image" content="https://bankadavid.hu/img/og-image.jpg">
+  <meta property="og:url" content="https://www.bankadavid.hu/">
+  <meta property="og:image" content="https://www.bankadavid.hu/img/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preload" as="image" href="img/hero.webp" imagesrcset="img/hero-720.webp 720w, img/hero.webp 1086w" imagesizes="(max-width:800px) 100vw, 46vw" fetchpriority="high">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap">
+  <link rel="preload" href="fonts/playfair-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css">
 
   <script type="application/ld+json">
   {
@@ -35,9 +35,9 @@
     "@type": "HealthAndBeautyBusiness",
     "name": "Banka Dávid — Masszázsterápia",
     "description": "Személyre szabott Yumeiho alapú masszázsterápia, fasciális technikákkal Budapesten, Zuglóban.",
-    "url": "https://bankadavid.hu/",
-    "image": "https://bankadavid.hu/img/og-image.jpg",
-    "logo": "https://bankadavid.hu/img/apple-touch-icon.png",
+    "url": "https://www.bankadavid.hu/",
+    "image": "https://www.bankadavid.hu/img/og-image.jpg",
+    "logo": "https://www.bankadavid.hu/img/apple-touch-icon.png",
     "telephone": "+36301365368",
     "email": "bnka.david@gmail.com",
     "priceRange": "19 000 – 25 000 Ft",
@@ -297,6 +297,8 @@
       gap: 20px;
       font-size: 12px;
     }
+    footer a { text-decoration: underline; text-underline-offset: 3px; }
+    footer .legal { display: flex; gap: 20px; flex-wrap: wrap; }
 
     /* ---------- Reszponzív ---------- */
     @media (max-width: 1000px) {
@@ -564,6 +566,10 @@
   <footer>
     <span>© Banka Dávid</span>
     <span>Masszázsterápia · Budapest, Zugló</span>
+    <span class="legal">
+      <a href="/aszf/">ÁSZF</a>
+      <a href="/adatkezeles/">Adatkezelési tájékoztató</a>
+    </span>
   </footer>
 </body>
 </html>

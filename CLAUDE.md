@@ -6,11 +6,14 @@ Static one-page website for **Banka Dávid — Masszázsterápia** (Yumeiho-base
 
 ```
 public/                 ← everything served to visitors (Wrangler assets directory)
-├─ index.html           ← the whole site: HTML + inline CSS + JSON-LD
+├─ index.html           ← main site: HTML + inline CSS + JSON-LD
+├─ masszazs-zuglo/      ← Google Ads landing page (noindex)
+├─ adatkezeles/         ← privacy policy (DRAFT, noindex)
+├─ aszf/                ← terms and conditions / ÁSZF (DRAFT, noindex)
 ├─ favicon.svg
 ├─ favicon.ico
 └─ img/                 ← photos (WebP), logo, apple-touch-icon, og-image
-wrangler.jsonc          ← Cloudflare Workers static-assets config
+wrangler.jsonc          ← Cloudflare Workers static-assets config (assets + routes)
 CLAUDE.md, README.md    ← repo docs (not deployed)
 ```
 
@@ -18,15 +21,33 @@ Only files inside `public/` are deployed. Never put docs, config or secrets ther
 
 ## Stack
 
-- Plain HTML and CSS in `public/index.html`. **No JavaScript, no build step, no package.json.**
-- Fonts: Google Fonts (DM Sans, Playfair Display), loaded with `<link>` in `<head>`, not `@import`.
+- Plain HTML and CSS in `public/index.html`. **No JavaScript (client or Worker), no build step, no package.json.**
+- Fonts are **self-hosted** in `public/fonts/` (`fonts.css` + WOFF2). Every page links `fonts.css` and preloads the two `latin-400` files.
+  - Faces: DM Sans 400/500/600 and Playfair Display 400, each in `latin` and `latin-ext`. `latin-ext` is required for Hungarian ő/ű. Bold `<strong>` renders with DM Sans 600.
+  - **Never load Google Fonts or any other third-party resource.** The privacy policy states the site loads nothing from outside.
+  - To add a weight or style, copy the WOFF2 from a pinned `@fontsource/<family>` package (both subsets) and add `@font-face` blocks with the same `unicode-range` values. OFL license files sit next to the fonts.
 - Images are WebP files in `public/img/`. Nothing is inlined as base64 (the original export did that and was 1.4 MB).
+
+## Pages
+
+Every page is a self-contained HTML file with its own inline CSS, copying the `:root` colors and base styles. There is no shared stylesheet, so a change to a shared style must be made in each page.
+
+- **`/`** (`public/index.html`): main site. Uses relative paths (`img/...`).
+- **`/masszazs-zuglo/`**: Google Ads landing page for the keyword **"masszázs Zugló"**.
+  - Its only goal is a phone call: no nav menu, a call button in the hero, under each price, in "Ki vagyok?" and in the final section, plus a CSS-only sticky call bar at ≤800px.
+  - `noindex`, so it doesn't compete with the homepage. Uses root-absolute paths (`/img/...`) because it sits in a subfolder.
+  - Ads **final URL** must include the trailing slash: `https://www.bankadavid.hu/masszazs-zuglo/` (without it Cloudflare answers with a 307 redirect first).
+  - Google Ads healthcare policy: keep the soft wording (*segíthet, támogatja, oldja*). Never claim cures or guaranteed results, and keep the medical disclaimer in the FAQ.
+  - No tracking or conversion tag, by the owner's decision. Adding one would need a cookie consent banner (Consent Mode v2) and a privacy-policy update.
+- **`/adatkezeles/`**: privacy policy. **DRAFT**, with `[...]` placeholders, a visible "TERVEZET" banner and `noindex`. Once reviewed, fill in the placeholders and remove both the banner and `noindex`. It states that the site uses no cookies or tracking; keep that true or update the text.
+- **`/aszf/`**: terms and conditions (ÁSZF). **DRAFT**, with the same banner, `noindex` and `[...]` placeholders. Placeholders cover business details, VAT status, payment methods, the cancellation window and fee, minors, and the withdrawal-right section (45/2014 Korm. rendelet), which needs a lawyer. It repeats the **prices** and the contraindications from the FAQ, so keep them in sync with the main page.
+- All four pages link to each other in the footer (Főoldal / ÁSZF / Adatkezelési tájékoztató).
 
 ## Content & language
 
 - All visible text is **Hungarian** (`<html lang="hu">`). Keep new copy in Hungarian and match the existing tone (informal "te" form toward clients).
 - Don't reword the client's copy or the testimonials unless asked. They are the client's own text.
-- Contact details (address, phone, email, prices) appear in several places: top bar, booking section, CTA `tel:` links **and** the JSON-LD block in `<head>`. Update all of them together.
+- Contact details (address, phone, email, prices) appear in several places: the top bar, the booking section, the CTA `tel:` links and the JSON-LD block in `<head>` of `index.html`, **plus** the landing page, `/aszf/` (prices table, provider details) and `/adatkezeles/`. Update all of them together; `grep -r "19 000\|136 5368\|bnka" public/` finds them.
 
 ## Page structure
 
@@ -66,11 +87,13 @@ Paths below are relative to `public/`, which is also how `index.html` references
 
 ## SEO
 
-- Canonical URL, Open Graph tags and JSON-LD all assume the domain **`https://bankadavid.hu/`**, which is not yet confirmed. Change every occurrence together if the domain differs.
+- Main URL is **`https://www.bankadavid.hu/`**. The canonical URL, Open Graph tags and JSON-LD all use it, and any new absolute URL (e.g. `og:image`) must too. Never use the bare `bankadavid.hu` in links; it only exists to redirect.
 
 ## Deployment (Cloudflare Workers, static assets)
 
 `wrangler.jsonc` serves `./public` as static assets, with no Worker script (`main` is intentionally absent).
+
+**bankadavid.hu → www redirect** is a **Cloudflare Redirect Rule** on the `bankadavid.hu` zone, set up in the dashboard (Rules → Redirect Rules), **not** in this repo, so `wrangler deploy` doesn't touch it. The rule: hostname equals `bankadavid.hu` → dynamic 301 to `concat("https://www.bankadavid.hu", http.request.uri.path)`, preserving the query string. Redirect Rules run before the Worker. The bare domain stays in `routes` only so it gets a proxied DNS record for the rule to act on.
 
 - Wrangler is installed **globally** (not a project dependency), under Node 22 managed by **fnm**. If `wrangler` isn't found, check `fnm current` or use `npx wrangler`.
 - Commands, run from the repo root:
@@ -78,7 +101,8 @@ Paths below are relative to `public/`, which is also how `index.html` references
   - `wrangler deploy --dry-run`: check what would be uploaded
   - `wrangler deploy`: publish to `https://bankadavidhu.<subdomain>.workers.dev`
 - Deploying is outward-facing. Only deploy when the user asks.
-- Custom domain: not configured yet. To add it, put `"routes": [{ "pattern": "bankadavid.hu", "custom_domain": true }]` (plus a `www.` entry if wanted) in `wrangler.jsonc`. The zone must be in the same Cloudflare account, and the hostname must not have an existing CNAME. Adding `routes` turns off `workers.dev` unless `"workers_dev": true` is set.
+- Custom domains: `www.bankadavid.hu` (main) and `bankadavid.hu` (redirect only) are set as `routes` with `custom_domain: true` in `wrangler.jsonc`, and `wrangler deploy` creates them. The `bankadavid.hu` zone must be in the same Cloudflare account, and neither hostname may have an existing DNS record (A/AAAA/CNAME). `"workers_dev": true` keeps the `workers.dev` URL alive for testing.
+- The redirect can't be tested locally (`wrangler dev` doesn't run zone rules). Check it after deploy: `curl -sI https://bankadavid.hu/x?y=1` should return `301` with `location: https://www.bankadavid.hu/x?y=1`.
 - `.wrangler/` (Wrangler's local cache) and `.dev.vars*` / `.env*` (local secrets) are git-ignored. Never commit them.
 
 ## Open items (check with the owner)
@@ -86,7 +110,8 @@ Paths below are relative to `public/`, which is also how `index.html` references
 - Email `bnka.david@gmail.com` may be a typo.
 - The third testimonial ends with "...." (looks truncated).
 - `img/rolam.webp` has black bars baked into the top and bottom of the photo.
-- Confirm the production domain (see SEO).
+- Privacy policy draft: fill in the controller details, retention periods and how health info is recorded, then have it reviewed.
+- ÁSZF draft: fill in the placeholders, verify the Budapesti Békéltető Testület contact details, and have a lawyer finalize the withdrawal-right section.
 
 ## Verifying changes
 

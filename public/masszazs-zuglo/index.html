@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Masszázs Zugló — Yumeiho alapú masszázsterápia | Banka Dávid</title>
+  <meta name="description" content="Személyre szabott, ruhában végzett Yumeiho alapú masszázs Zuglóban. 60 perc 19 000 Ft, 90 perc 25 000 Ft. Időpont telefonon: +36 30 136 5368.">
+  <!-- Google Ads landing page: kept out of organic search so it doesn't compete with the homepage -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#24231f">
+
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="hu_HU">
+  <meta property="og:title" content="Masszázs Zuglóban — Banka Dávid">
+  <meta property="og:description" content="Személyre szabott, ruhában végzett Yumeiho alapú masszázs Zuglóban.">
+  <meta property="og:url" content="https://www.bankadavid.hu/masszazs-zuglo/">
+  <meta property="og:image" content="https://www.bankadavid.hu/img/og-image.jpg">
+
+  <link rel="preload" as="image" href="/img/hero.webp" imagesrcset="/img/hero-720.webp 720w, /img/hero.webp 1086w" imagesizes="(max-width:800px) 100vw, 46vw" fetchpriority="high">
+  <link rel="preload" href="/fonts/playfair-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts/fonts.css">
+
+  <style>
+    :root {
+      --paper: #ede8dd;
+      --ink: #24231f;
+      --brown: #655343;
+      --olive: #39382c;
+    }
+
+    /* ---------- Alapok ---------- */
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 15px/1.65 'DM Sans', Arial, sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 2px solid #a89a87; outline-offset: 5px; }
+    img { max-width: 100%; }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 400;
+      line-height: 1.08;
+      margin: 0;
+    }
+    h1 { font-size: clamp(44px, 5.6vw, 88px); letter-spacing: -.05em; }
+    h2 { font-size: clamp(34px, 4vw, 60px); letter-spacing: -.04em; }
+    h3 { font-size: 28px; }
+    p { max-width: 62ch; margin: 18px 0; }
+
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .eyebrow + h2 { margin-top: 18px; }
+
+    .btn {
+      display: inline-block;
+      background: var(--olive);
+      color: var(--paper);
+      padding: 16px 28px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: .03em;
+    }
+    .btn:hover { opacity: .82; }
+    .btn-light { background: var(--paper); color: var(--ink); }
+
+    /* ---------- Fejléc ---------- */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 5%;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 34px; height: 39px; object-fit: contain; }
+    .brand span { font-family: Georgia, serif; font-size: 21px; line-height: 1.1; }
+    .brand small {
+      display: block;
+      font: 9px 'DM Sans', sans-serif;
+      letter-spacing: .16em;
+      margin-top: 4px;
+    }
+    header .btn { padding: 12px 20px; font-size: 13px; }
+
+    /* ---------- Hero ---------- */
+    .hero { display: grid; grid-template-columns: 1fr .83fr; min-height: 620px; }
+    .hero-copy {
+      padding: 7% 8% 7% 10%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .hero-copy .eyebrow { margin-bottom: 24px; }
+    .hero-copy p { margin: 26px 0; font-size: 18px; }
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 55%;
+      display: block;
+    }
+    .price-anchor {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 0 0 26px;
+      font-size: 15px;
+    }
+    .price-anchor strong { font-weight: 600; }
+    .cta-note { font-size: 12px; margin-top: 12px; opacity: .75; }
+
+    /* ---------- Bizalmi sáv ---------- */
+    .trust {
+      background: var(--ink);
+      color: var(--paper);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding: 26px 8%;
+      font-size: 14px;
+    }
+    .trust div { border-left: 1px solid #777064; padding-left: 16px; }
+    .trust strong { display: block; font-weight: 600; }
+
+    /* ---------- Miben segíthet ---------- */
+    .benefits {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 28px;
+      padding: 80px 8%;
+      align-items: start;
+    }
+    .benefits ul { padding-left: 18px; line-height: 2; margin: 22px 0 0; }
+    .benefits img { width: 100%; height: auto; aspect-ratio: 4 / 4.5; object-fit: cover; }
+
+    /* ---------- Folyamat ---------- */
+    .process {
+      background: var(--brown);
+      color: var(--paper);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8%;
+      padding: 80px 8%;
+      align-items: start;
+    }
+    .steps article { border-top: 1px solid #a89a87; padding: 18px 0; }
+    .steps p { margin: 6px 0; }
+    .process img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      margin-top: 24px;
+    }
+
+    /* ---------- Árak ---------- */
+    .prices { padding: 80px 8%; }
+    .price-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-top: 36px;
+    }
+    .price {
+      border-top: 1px solid #b5a99a;
+      padding: 24px 0 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .price h3 { font-size: 26px; }
+    .price strong {
+      font: 400 clamp(32px, 3.4vw, 46px)/1 'Playfair Display', Georgia, serif;
+      letter-spacing: -.03em;
+    }
+    .price p { margin: 0 0 8px; }
+
+    /* ---------- Vélemények ---------- */
+    .reviews { background: var(--ink); color: var(--paper); padding: 80px 8%; }
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0 5%;
+      margin-top: 32px;
+    }
+    .review-grid figure {
+      margin: 0;
+      border-top: 1px solid #777064;
+      padding: 24px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .review-grid blockquote {
+      font: clamp(20px, 1.9vw, 27px)/1.35 'Playfair Display', Georgia, serif;
+      margin: 0 0 20px;
+    }
+    .review-grid figcaption { font-size: 13px; }
+    .review-grid small { display: block; opacity: .75; }
+
+    /* ---------- Rólam ---------- */
+    .about {
+      display: grid;
+      grid-template-columns: .7fr 1fr;
+      gap: 8%;
+      padding: 80px 8%;
+      align-items: center;
+    }
+    .about img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; max-height: 600px; }
+
+    /* ---------- GYIK ---------- */
+    .faq {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 8%;
+      padding: 0 8% 80px;
+    }
+    .faq details { border-top: 1px solid #b5a99a; padding: 20px 0; }
+    .faq details:last-child { border-bottom: 1px solid #b5a99a; }
+    .faq summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      font-size: 17px;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: '+'; font-size: 23px; line-height: 1; }
+    .faq details[open] summary::after { content: '−'; }
+    .faq details p { margin-bottom: 0; }
+
+    /* ---------- Záró CTA ---------- */
+    .final {
+      background: var(--olive);
+      color: var(--paper);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8%;
+      padding: 80px 8%;
+      align-items: end;
+    }
+    .final address { font-style: normal; }
+    .link {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid #b5a493;
+      padding-top: 12px;
+      margin-top: 18px;
+      font-size: 12px;
+    }
+
+    footer {
+      padding: 25px 8%;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      font-size: 12px;
+    }
+    footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
+    footer a { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ---------- Mobil hívássáv ---------- */
+    .callbar { display: none; }
+
+    /* ---------- Reszponzív ---------- */
+    @media (max-width: 800px) {
+      .hero, .process, .about, .faq, .final { grid-template-columns: 1fr; gap: 28px; }
+      .hero { min-height: 0; }
+      .hero-copy { padding: 44px 7% 48px; }
+      .hero img { max-height: 460px; }
+      .trust { grid-template-columns: 1fr; gap: 12px; padding: 24px 7%; }
+      .benefits { grid-template-columns: 1fr 1fr; padding: 55px 7%; gap: 16px; }
+      .benefits > div { grid-column: 1 / -1; }
+      .process, .prices, .reviews, .about, .final { padding: 55px 7%; }
+      .faq { padding: 0 7% 55px; }
+      .price-grid, .review-grid { grid-template-columns: 1fr; }
+      .about img { max-height: 420px; }
+
+      /* sticky call bar: always one tap from calling */
+      .callbar {
+        display: block;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 10;
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+        background: var(--ink);
+        box-shadow: 0 -6px 20px rgba(0, 0, 0, .18);
+      }
+      .callbar .btn { display: block; text-align: center; background: var(--paper); color: var(--ink); }
+      body { padding-bottom: 76px; }
+      header .btn { display: none; }
+    }
+
+    @media (max-width: 480px) {
+      .brand span { font-size: 19px; }
+      .benefits { gap: 12px; }
+      .benefits img { aspect-ratio: 3 / 4; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">
+      <img src="/img/logo.webp" width="34" height="39" alt="Banka Dávid monogram">
+      <span>Banka Dávid<small>MASSZÁZSTERÁPIA</small></span>
+    </a>
+    <a class="btn" href="tel:+36301365368">+36 30 136 5368</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Masszázs Zugló · Yumeiho alapú kezelés</span>
+        <h1>Masszázs Zuglóban, személyre szabva.</h1>
+        <p>Feszes hát, merev nyak? Ruhában végzett, Yumeiho alapú manuális kezelés a testi feszültségek oldásáért és a szabadabb mozgásért.</p>
+        <div class="price-anchor">
+          <span>60 perc · <strong>19 000 Ft</strong></span>
+          <span>90 perc · <strong>25 000 Ft</strong></span>
+        </div>
+        <a class="btn" href="tel:+36301365368">Hívj most: +36 30 136 5368</a>
+        <span class="cta-note">Időpont-egyeztetés telefonon · 1141 Budapest, Szugló utca 125 D</span>
+      </div>
+      <img src="/img/hero.webp"
+           srcset="/img/hero-720.webp 720w, /img/hero.webp 1086w"
+           sizes="(max-width:800px) 100vw, 46vw"
+           width="1086" height="1448"
+           fetchpriority="high"
+           alt="Ruhában végzett Yumeiho kezelés matracon">
+    </section>
+
+    <section class="trust" aria-label="Röviden">
+      <div><strong>Okleveles terapeuta</strong>Yumeiho masszázsterapeuta, svédmasszőri előzménnyel</div>
+      <div><strong>Kezelés ruhában</strong>Kényelmes ruhában, matracon</div>
+      <div><strong>Zugló, XIV. kerület</strong>1141 Budapest, Szugló utca 125 D</div>
+    </section>
+
+    <section class="benefits">
+      <div>
+        <span class="eyebrow">Miben segíthet?</span>
+        <h2>Ha a tested jelez.</h2>
+        <ul>
+          <li>A hát-, nyak- és deréktáji feszültségek oldásában</li>
+          <li>A merevség és izomfeszültség csökkentésében</li>
+          <li>A mozgástartomány javításában</li>
+          <li>A testtartás támogatásában</li>
+          <li>A regeneráció támogatásában</li>
+        </ul>
+      </div>
+      <img src="/img/vall-nyak.webp"
+           srcset="/img/vall-nyak-480.webp 480w, /img/vall-nyak.webp 720w"
+           sizes="(max-width:480px) 45vw, (max-width:800px) 43vw, 28vw"
+           width="720" height="668"
+           loading="lazy" decoding="async"
+           alt="Váll és nyak kezelése">
+      <img src="/img/hat.webp"
+           srcset="/img/hat-720.webp 720w, /img/hat.webp 1182w"
+           sizes="(max-width:480px) 45vw, (max-width:800px) 43vw, 28vw"
+           width="1182" height="1182"
+           loading="lazy" decoding="async"
+           alt="Manuális fogás a hát területén">
+    </section>
+
+    <section class="process">
+      <div>
+        <span class="eyebrow">Hogyan zajlik?</span>
+        <h2>Minden test más.</h2>
+        <p>A kezelés intenzitását és technikáit az egyéni igényekhez igazítom. Nyújtások, kimozgatások és fasciális fogások egyetlen, személyre szabott kezelésben.</p>
+        <img src="/img/kar-mobilizacio.webp"
+             srcset="/img/kar-mobilizacio-800.webp 800w, /img/kar-mobilizacio.webp 1254w"
+             sizes="(max-width:800px) 86vw, 38vw"
+             width="1254" height="1254"
+             loading="lazy" decoding="async"
+             alt="Kar mobilizációja kezelés közben">
+      </div>
+      <div class="steps">
+        <article>
+          <span class="eyebrow">01</span>
+          <h3>Beszélgetés</h3>
+          <p>Átbeszéljük a fő panaszokat és az aktuális igényeket.</p>
+        </article>
+        <article>
+          <span class="eyebrow">02</span>
+          <h3>Állapotfelmérés</h3>
+          <p>Figyelembe vesszük a test aktuális állapotát és a kezelés célját.</p>
+        </article>
+        <article>
+          <span class="eyebrow">03</span>
+          <h3>Személyre szabott kezelés</h3>
+          <p>Az alkalmazott fogások és az intenzitás az egyéni igényekhez igazodnak.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="prices" id="arak">
+      <span class="eyebrow">Árak</span>
+      <h2>Idő a testedre.</h2>
+      <div class="price-grid">
+        <article class="price">
+          <span class="eyebrow">60 perc</span>
+          <h3>Teljes testes masszázs</h3>
+          <strong>19 000 Ft</strong>
+          <p>Személyre szabott, teljes testes kezelés.</p>
+          <a class="btn" href="tel:+36301365368">Időpontot kérek</a>
+        </article>
+        <article class="price">
+          <span class="eyebrow">90 perc</span>
+          <h3>Teljes testes masszázs</h3>
+          <strong>25 000 Ft</strong>
+          <p>Több idő az egyes területek alaposabb kezelésére.</p>
+          <a class="btn" href="tel:+36301365368">Időpontot kérek</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="reviews">
+      <span class="eyebrow">Vendégvélemények</span>
+      <h2>Akik már jártak nálam.</h2>
+      <div class="review-grid">
+        <figure>
+          <blockquote>„Bátran ajánlom mindenkinek! Jártam már sok helyen masszázson,de maradok Dávidnál 🙂”</blockquote>
+          <figcaption>Aniko Muller <small>Facebook-ajánlás</small></figcaption>
+        </figure>
+        <figure>
+          <blockquote>„Mindenkinek ajánlom, sokkal hatékonyabb, mint a svéd masszázs”</blockquote>
+          <figcaption>Norbert Müller <small>Facebook-ajánlás</small></figcaption>
+        </figure>
+        <figure>
+          <blockquote>„Profi munkát végez, megbízható, rugalmas, csak ajánlani tudom!!”</blockquote>
+          <figcaption>Árpád Tóth <small>Facebook-ajánlás</small></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="about">
+      <img src="/img/rolam.webp" width="612" height="658"
+           loading="lazy" decoding="async"
+           alt="Banka Dávid masszázs közben">
+      <div>
+        <span class="eyebrow">Ki vagyok?</span>
+        <h2>Banka Dávid</h2>
+        <p>Okleveles Yumeiho masszázsterapeuta vagyok. Szakmai utamat svédmasszőrként kezdtem, és több éven át ezen a területen dolgoztam.</p>
+        <p>Célom, hogy a kezelés ne csupán pillanatnyi megkönnyebbülést nyújtson, hanem hosszabb távon is támogassa a szabadabb mozgást és a jobb közérzetet.</p>
+        <a class="btn" href="tel:+36301365368">Hívj most: +36 30 136 5368</a>
+      </div>
+    </section>
+
+    <section class="faq">
+      <div>
+        <span class="eyebrow">Gyakori kérdések</span>
+        <h2>Az első alkalom előtt.</h2>
+      </div>
+      <div>
+        <details>
+          <summary>Ruhában történik a kezelés?</summary>
+          <p>Igen. A kezelés kényelmes ruhában, a talajon elhelyezett matracon történik. Érdemes laza pólóban és rugalmas nadrágban érkezni.</p>
+        </details>
+        <details>
+          <summary>Fájdalmas a kezelés?</summary>
+          <p>Egy-egy feszesebb, érzékenyebb terület kezelése átmenetileg kellemetlen lehet. A cél azonban nem a fájdalom elviselése. Bármikor jelezheted, ha egy fogás túl intenzív, és ennek megfelelően változtatok rajta.</p>
+        </details>
+        <details>
+          <summary>A 60 vagy a 90 perces kezelést válasszam?</summary>
+          <p>Mindkét alkalom teljes testes kezelés. A 90 perces változat több időt biztosít az egyes területek alaposabb kezelésére. Ha bizonytalan vagy, telefonon egyeztetünk.</p>
+        </details>
+        <details>
+          <summary>Van olyan eset, amikor nem ajánlott a masszázs?</summary>
+          <p>Láz, akut fertőzés, friss sérülés vagy műtét esetén előzetes egyeztetés szükséges. Ismert betegség, várandósság vagy új, erős panasz esetén kérj orvosi tanácsot a kezelés előtt. A masszázs nem helyettesíti az orvosi kivizsgálást.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="final">
+      <div>
+        <span class="eyebrow">Időpontfoglalás</span>
+        <h2>Idő magadra.</h2>
+        <p>A kezelések előzetes telefonos bejelentkezéssel vehetők igénybe.</p>
+        <a class="btn btn-light" href="tel:+36301365368">+36 30 136 5368</a>
+      </div>
+      <div>
+        <address><strong>Banka Dávid</strong><br>1141 Budapest, Szugló utca 125 D</address>
+        <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=1141+Budapest+Szugl%C3%B3+utca+125+D">Megnyitás térképen <span>→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© Banka Dávid · Masszázsterápia · Budapest, Zugló</span>
+    <nav aria-label="Lábléc">
+      <a href="/">Főoldal</a>
+      <a href="/aszf/">ÁSZF</a>
+      <a href="/adatkezeles/">Adatkezelési tájékoztató</a>
+    </nav>
+  </footer>
+
+  <div class="callbar">
+    <a class="btn" href="tel:+36301365368">Hívj most: +36 30 136 5368</a>
+  </div>
+</body>
+</html>

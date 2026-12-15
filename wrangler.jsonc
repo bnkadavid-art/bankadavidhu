@@ -3,5 +3,13 @@
   "compatibility_date": "2026-12-15",
   "assets": {
     "directory": "./public"
-  }
+  },
+  "routes": [
+    { "pattern": "www.bankadavid.hu", "custom_domain": true },
+    // bare domain is only attached so it has a proxied DNS record;
+    // a Cloudflare Redirect Rule sends it to www before this Worker runs
+    { "pattern": "bankadavid.hu", "custom_domain": true }
+  ],
+  // keep the *.workers.dev URL for testing (routes would turn it off by default)
+  "workers_dev": true
 }
