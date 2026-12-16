@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>Yumeiho kontra hagyományos masszázs: Miért számít a szimmetria? — Banka Dávid</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=block" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F8F6F2;
+    --ink: #242422;
+    --box: #EDE8DF;
+    --accent: #6E5D4F;
+    --muted: #5f5a52;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* ---------- Page setup ---------- */
+  @page {
+    size: A4 portrait;
+    margin: 20mm 20mm 20mm 20mm;
+    background: var(--bg);
+    @bottom-left {
+      content: "Banka Dávid — Masszázsterápia | Zugló";
+      font-family: "Inter", sans-serif;
+      font-size: 8pt;
+      color: #6E5D4F;
+      vertical-align: middle;
+    }
+    @bottom-right {
+      content: counter(page) " / " counter(pages);
+      font-family: "Inter", sans-serif;
+      font-size: 8pt;
+      color: #6E5D4F;
+      vertical-align: middle;
+    }
+  }
+  @page :first {
+    margin: 0;
+    @bottom-left { content: none; }
+    @bottom-right { content: none; }
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Inter", sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.5;
+    text-align: left;
+    hyphens: manual;
+  }
+
+  /* ---------- Typography ---------- */
+  h1, h2, h3, .box-title {
+    font-family: "Lora", serif;
+    font-weight: 500;
+    color: var(--ink);
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  h2 { font-size: 22pt; line-height: 1.2; margin: 0 0 7mm; }
+  h3 { font-size: 13pt; line-height: 1.3; margin: 7mm 0 2.5mm; }
+  p { margin: 0 0 3mm; orphans: 3; widows: 3; }
+  strong { font-weight: 600; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 0.5pt solid var(--accent); }
+
+  ul, ol { margin: 0 0 3.5mm; padding-left: 6mm; }
+  li { margin-bottom: 1.5mm; padding-left: 1mm; }
+  li::marker { color: var(--accent); font-weight: 600; }
+
+  .lead { font-size: 11.5pt; color: var(--ink); }
+
+  /* ---------- Chapters ---------- */
+  .chapter { break-before: page; page-break-before: always; }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 4mm;
+    margin: 0 0 4mm;
+    font-size: 9pt;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    break-after: avoid;
+  }
+  .eyebrow::after { content: ""; flex: 1; border-top: 0.6pt solid var(--accent); opacity: 0.5; }
+  .eyebrow .num { font-family: "Lora", serif; font-size: 15pt; letter-spacing: 0; font-weight: 500; }
+
+  /* ---------- Key-points box ---------- */
+  .box {
+    background: var(--box);
+    border-radius: 8px;
+    padding: 14px;
+    margin: 5mm 0 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .box-title { font-size: 11.5pt; margin: 0 0 2mm; }
+  .box ul { margin: 0; }
+  .box li:last-child { margin-bottom: 0; }
+
+  /* ---------- Figures ---------- */
+  figure {
+    margin: 5mm 0 6mm;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  figure img { display: block; width: 100%; height: auto; border-radius: 6px; }
+  figcaption {
+    margin-top: 2mm;
+    font-size: 8.5pt;
+    line-height: 1.4;
+    color: var(--muted);
+    font-style: italic;
+  }
+  figure.narrow { width: 46%; margin-left: auto; margin-right: auto; }
+  figure.small { width: 66%; margin-left: auto; margin-right: auto; }
+  figure.medium { width: 80%; margin-left: auto; margin-right: auto; }
+
+  .fig-grid {
+    display: grid;
+    gap: 4mm;
+    margin: 4mm 0 5mm;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .fig-grid figure { margin: 0; }
+  .fig-grid.three { grid-template-columns: repeat(3, 1fr); }
+  .fig-grid.two { grid-template-columns: repeat(2, 1fr); }
+  /* Images are pre-cropped to their final aspect ratio (no object-fit),
+     so Chromium embeds the JPEGs as-is instead of re-encoding them. */
+
+  /* ---------- Cover ---------- */
+  .cover {
+    position: relative;
+    width: 210mm;
+    height: 297mm;
+    overflow: hidden;
+    background: var(--bg);
+  }
+  .cover .bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  /* The light fade behind the title is baked into 01-cimlap.jpg:
+     a CSS gradient overlay becomes a PDF soft mask that some viewers
+     paint opaque, hiding the photo. */
+  .cover-text {
+    position: absolute;
+    z-index: 2;
+    top: 24mm;
+    left: 22mm;
+    right: 22mm;
+  }
+  .cover .mono { width: 11mm; margin-bottom: 9mm; opacity: 0.85; }
+  .cover .kicker {
+    font-size: 8.5pt;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 5mm;
+  }
+  .cover h1 {
+    font-size: 30pt;
+    line-height: 1.12;
+    margin: 0 0 6mm;
+    font-weight: 500;
+  }
+  .cover .subtitle {
+    font-family: "Lora", serif;
+    font-style: italic;
+    font-size: 12.5pt;
+    line-height: 1.45;
+    max-width: 140mm;
+    margin: 0 0 9mm;
+    color: #3a3833;
+  }
+  .cover .author {
+    display: inline-block;
+    padding-top: 3mm;
+    border-top: 0.6pt solid var(--accent);
+    font-size: 10pt;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  /* ---------- Table of contents ---------- */
+  .toc h2 { margin-top: 6mm; }
+  .toc ol { list-style: none; padding: 0; margin: 0; counter-reset: toc; }
+  .toc li {
+    display: grid;
+    grid-template-columns: 16mm 1fr;
+    align-items: baseline;
+    padding: 4mm 0;
+    margin: 0;
+    border-bottom: 0.6pt solid rgba(110,93,79,0.35);
+  }
+  .toc .n { font-family: "Lora", serif; font-size: 14pt; color: var(--accent); }
+  .toc .t { font-size: 11pt; }
+  .toc .t small { display: block; font-size: 9pt; color: var(--muted); margin-top: 0.5mm; }
+  .toc-note {
+    margin-top: 14mm;
+    padding: 14px;
+    background: var(--box);
+    border-radius: 8px;
+    font-size: 9.5pt;
+  }
+  .toc-note p:last-child { margin: 0; }
+
+  /* ---------- Comparison table ---------- */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: "Inter", sans-serif;
+    font-size: 9pt;
+    line-height: 1.42;
+    margin: 4mm 0 6mm;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  th, td { text-align: left; vertical-align: top; padding: 1.8mm 3mm; }
+  thead th {
+    font-weight: 600;
+    color: var(--accent);
+    border-bottom: 1pt solid var(--accent);
+    font-size: 8.5pt;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  tbody td { border-bottom: 0.5pt solid rgba(110,93,79,0.35); }
+  tbody td:first-child { font-weight: 600; width: 24%; }
+  tbody td:last-child { background: rgba(237,232,223,0.6); }
+  thead th:last-child { background: var(--box); border-radius: 6px 6px 0 0; }
+
+  /* ---------- Steps ---------- */
+  ol.steps { list-style: none; padding: 0; counter-reset: step; }
+  ol.steps li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 12mm;
+    margin-bottom: 3.5mm;
+    break-inside: avoid;
+  }
+  ol.steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: -0.5mm;
+    width: 7.5mm;
+    height: 7.5mm;
+    border: 0.8pt solid var(--accent);
+    border-radius: 50%;
+    font-family: "Lora", serif;
+    font-size: 11pt;
+    line-height: 7.1mm;
+    text-align: center;
+    color: var(--accent);
+  }
+
+  .safety {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5mm;
+    margin: 3mm 0 4mm;
+    break-inside: avoid;
+  }
+  .safety > div { border-top: 0.8pt solid var(--accent); padding-top: 3mm; }
+  .safety p { font-weight: 600; margin-bottom: 2mm; }
+  .safety ul { margin: 0; }
+
+  /* ---------- Closing: prices & contact ---------- */
+  .prices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5mm;
+    margin: 4mm 0 5mm;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .price-card {
+    background: var(--box);
+    border-radius: 8px;
+    padding: 14px 16px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .price-card .dur {
+    font-size: 8.5pt;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .price-card .amt { font-family: "Lora", serif; font-size: 22pt; margin: 1mm 0 1.5mm; }
+  .price-card p { margin: 0; font-size: 9.5pt; color: var(--muted); }
+
+  .contact {
+    border-top: 0.8pt solid var(--accent);
+    padding-top: 1mm;
+    margin-top: 2mm;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 8mm;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .contact dl { display: grid; grid-template-columns: 22mm 1fr; gap: 1.5mm 3mm; margin: 2mm 0 0; }
+  .contact dt { color: var(--accent); font-weight: 600; font-size: 9pt; letter-spacing: 0.06em; text-transform: uppercase; padding-top: 0.6mm; }
+  .contact dd { margin: 0; white-space: nowrap; }
+  .contact .name { font-family: "Lora", serif; font-size: 13pt; margin: 3mm 0 0; }
+  .contact .disclaimer { grid-column: 1 / -1; }
+  .contact h3 { margin-top: 3mm; }
+  .signoff { font-family: "Lora", serif; font-style: italic; font-size: 12pt; margin: 4mm 0 0; }
+  .disclaimer { margin: 4mm 0 0; font-size: 8pt; color: var(--muted); font-style: italic; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<section class="cover">
+  <img class="bg" src="kepek/01-cimlap.jpg" alt="Talajon lévő, mintás matrac jutaszőnyegen, mellette összehajtott pléd és ülőpárna">
+  <div class="cover-text">
+    <img class="mono" src="kepek/00-monogram.webp" alt="Banka Dávid monogram">
+    <p class="kicker">Ajándék e-könyv</p>
+    <h1>Yumeiho kontra hagyományos masszázs: Miért számít a szimmetria?</h1>
+    <p class="subtitle">Közérthető útmutató a japán holisztikus szemléletről, az akupresszúráról és az ízületi mobilizációról az első alkalom előtt</p>
+    <span class="author">Banka Dávid — Masszázsterápia | Zugló</span>
+  </div>
+</section>
+
+<!-- ============ TOC ============ -->
+<section class="chapter toc">
+  <div class="eyebrow">Tartalom</div>
+  <h2>Mi vár rád ebben a könyvben?</h2>
+  <ol>
+    <li><span class="n">—</span><span class="t">Bevezető<small>Miért tér vissza a feszültség pár nappal a masszázs után?</small></span></li>
+    <li><span class="n">01</span><span class="t">A szimmetria és a súlypont titka</span></li>
+    <li><span class="n">02</span><span class="t">A japán holisztikus szemlélet gyökerei</span></li>
+    <li><span class="n">03</span><span class="t">A három alappillér és a kötőszövet a gyakorlatban</span></li>
+    <li><span class="n">—</span><span class="t">Összehasonlítás<small>Hagyományos lazító (svéd) masszázs kontra Yumeiho alapú kezelés</small></span></li>
+    <li><span class="n">04</span><span class="t">Mire számíts az első alkalmon?</span></li>
+    <li><span class="n">05</span><span class="t">Kétperces otthoni tükörpróba és első lépések</span></li>
+    <li><span class="n">—</span><span class="t">Meghívás<small>Találkozzunk személyesen</small></span></li>
+  </ol>
+  <div class="toc-note">
+    <p><strong>Kinek szól ez a könyv?</strong> Neked, ha még sosem jártál Yumeiho alapú kezelésen, és szeretnéd tudni, miben más, mint egy hagyományos masszázs, és mire számíthatsz az első alkalmon.</p>
+    <p>A kiadványban szereplő információk általános tájékoztatást szolgálnak. A masszázs nem helyettesíti az orvosi kivizsgálást és kezelést.</p>
+  </div>
+</section>
+
+<!-- ============ INTRO ============ -->
+<section class="chapter">
+  <div class="eyebrow">Bevezető</div>
+  <h2>Miért tér vissza a feszültség pár nappal a masszázs után?</h2>
+
+  <p class="lead">Ismerős az érzés? Egy hosszú nap a laptop fölött, és estére a vállad szinte a füledig húzódik. A nyakad merev, a derekad tompán sajog, ha sokáig ülsz.</p>
+  <p>Elmész egy jó masszázsra, és utána tényleg könnyebb. Aztán két-három nap múlva ugyanott tartasz, mintha semmi sem történt volna.</p>
+  <p>Ez nem a te hibád, és nem is feltétlenül a masszőré. Sokszor egyszerűen arról van szó, hogy a feszültség oka máshol van, mint ahol érzed.</p>
+
+  <h3>Hogyan jutottam el idáig</h3>
+  <p>Banka Dávid vagyok, masszázsterapeuta Zuglóban. Svédmasszőrként kezdtem, és több éven át dolgoztam ezen a területen. Szerettem, és ma is tisztelem ezt a módszert.</p>
+  <p>Idővel azonban én is észrevettem azt, amit valószínűleg te is: sok vendégem rendszeresen ugyanazzal a panasszal tért vissza. A lazítás jólesett, de a minta nem változott.</p>
+  <p>Közben a saját elakadásaimmal is szembe kellett néznem. Ez vezetett el a zen meditációhoz: több elvonuláson vettem részt, és egy ideig zen templomban is éltem.</p>
+
+  <figure class="small">
+    <img src="kepek/02-meditacio.jpg" alt="Hátulról látható férfi törökülésben meditál egy ülőpárnán, papírablakos, világos szobában">
+    <figcaption>A csend megtanított figyelni arra, hogyan tartom a testem.</figcaption>
+  </figure>
+
+  <p>A csendben ülés megtanított figyelni. Arra, hogyan tartom a testem, hol szorítok feleslegesen, és hogyan jelenik meg egy rossz hét a vállamban vagy a légzésemben.</p>
+  <p>Később elvégeztem egy kétéves családállítói képzést is. Ott azt láttam újra és újra, hogy a testi és a lelki állapot szorosan összefügg, és a mindennapi stressz a testben is megjelenhet.</p>
+
+  <h3>Tüneti lazítás vagy egyensúly-helyreállítás?</h3>
+  <p>Ezek a tapasztalatok vezettek el a Yumeiho módszerhez. Ennek a szemléletnek a lényegét egy egyszerű különbséggel lehet a legjobban megfogni:</p>
+  <ul>
+    <li><strong>Tüneti lazítás:</strong> ott oldjuk a feszülést, ahol fáj. Ez jólesik, de ha a kiváltó ok megmarad, a feszülés is visszatér.</li>
+    <li><strong>Egyensúly-helyreállítás:</strong> azt nézzük, miért feszül ott a test. Hogyan áll a medence, hogyan oszlik meg a súly, melyik oldal dolgozik többet.</li>
+  </ul>
+  <p>Gondolj egy autóra, amelynek el van állítva a futóműve. Újra és újra cserélheted a kopott gumit, de amíg a beállítás nem stimmel, az új gumi is ugyanott fog kopni.</p>
+  <p>Az én célom ezért nem csupán a pillanatnyi megkönnyebbülés. Azt szeretném, ha a kezelés hosszabb távon is támogatná a szabadabb mozgást és a jobb közérzetet. Ehhez, ha szükséges, személyre szabott mozgási és életmódbeli javaslatokat is adok.</p>
+  <p>Ebben a kis könyvben közérthetően elmesélem, mi áll ennek a szemléletnek a hátterében, és mire számíthatsz, ha először jössz el hozzám.</p>
+  <p>Fontos már az elején tisztázni: a masszázs nem helyettesíti az orvosi kivizsgálást és kezelést. A Yumeiho a megelőzést, a mozgásszervi egyensúlyt és a testtudatosságot támogatja.</p>
+
+  <div class="box">
+    <div class="box-title">Röviden, amit érdemes megjegyezni</div>
+    <ul>
+      <li>A feszültség gyakran nem ott keletkezik, ahol érzed, ezért a tüneti lazítás hatása hamar elmúlhat.</li>
+      <li>A Yumeiho szemlélet a test egészének egyensúlyát nézi, nem csak a fájó pontot.</li>
+      <li>A masszázs nem helyettesíti az orvost: a megelőzést és a jobb közérzetet támogatja.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 1 ============ -->
+<section class="chapter">
+  <div class="eyebrow"><span class="num">01</span> Fejezet</div>
+  <h2>A szimmetria és a súlypont titka</h2>
+
+  <p class="lead">A Yumeiho egyik alapgondolata egyszerű: a test akkor működik a legkönnyebben, ha a súlya egyenletesen oszlik meg. Ha ez az egyensúly elcsúszik, a test alkalmazkodik, és ennek ára lehet.</p>
+
+  <h3>Saionji Masayuki gondolata</h3>
+  <p>A módszer Saionji Masayuki japán mester nevéhez fűződik. Szemléletének középpontjában a <strong>testsúlyközpont-eltolódás</strong> áll.</p>
+  <p>Ez egyszerűen azt jelenti, hogy a tested súlypontja, amelynek nagyjából a medence közepén kellene lennie, idővel kissé oldalra, előre vagy hátra csúszhat.</p>
+  <p>Saionji úgy látta, hogy ez az apró eltolódás láncreakciót indíthat el. A test igyekszik megtartani az egyensúlyt, ezért bizonyos izmok folyamatosan túlórázni kezdenek.</p>
+
+  <figure class="medium">
+    <img src="kepek/03-testtartas.jpg" alt="Két álló alak vonalas rajza: balra vízszintes váll- és medencevonal, jobbra enyhén megbillent medence és kompenzáló gerincív">
+    <figcaption>Balra kiegyensúlyozott tartás, jobbra enyhén megbillent medence, amelyet a gerinc kis ívvel kompenzál.</figcaption>
+  </figure>
+
+  <h3>A medence mint alapozás</h3>
+  <p>Képzelj el egy házat, amelynek az alapja az egyik sarkánál pár centivel megsüllyedt. A falak nem dőlnek össze, de idővel repedések jelennek meg, az ajtók nehezebben záródnak.</p>
+  <p>A medence a tested alapozása. Ha az egyik oldala kicsit magasabban áll, vagy előre-hátra billen, a fölötte lévő gerinc is kénytelen alkalmazkodni.</p>
+  <ul>
+    <li><strong>A gerinc</strong> enyhén kompenzál: kis íveket vesz fel, hogy a fej mégis egyenesen maradjon.</li>
+    <li><strong>A vállak</strong> követik ezt a mozgást: az egyik gyakran magasabbra kerül.</li>
+    <li><strong>A nyak</strong> finomhangol, hogy a szemed vízszintesen nézzen. Ez sokszor állandó, apró feszüléssel jár.</li>
+  </ul>
+
+  <h3>A lábak terhelése</h3>
+  <p>Az eltolódás lefelé is hat. Ha a súlyod inkább az egyik lábadra esik, az a láb, a térd és a csípő több terhet visz, a másik oldal pedig kevesebbet dolgozik.</p>
+  <p>Ezt sokszor észre sem veszed. Hétköznapi jelei lehetnek:</p>
+  <ul>
+    <li>mindig ugyanarra a lábadra helyezkedsz, amikor állsz,</li>
+    <li>ugyanazt a lábadat teszed keresztbe, amikor ülsz,</li>
+    <li>az egyik cipőd sarka gyorsabban kopik.</li>
+  </ul>
+
+  <h3>Miért fontos ez a gyakorlatban?</h3>
+  <p>Ha a feszültség oka egy elcsúszott egyensúly, akkor a fájó pont lazítása csak az egyik fele a feladatnak. A másik fele az, hogy a test újra megtalálja a középpontját.</p>
+  <p>A Yumeiho kezelés ezért mindig az egész testtel foglalkozik: a medencével, a gerinccel, a vállakkal és a végtagokkal is. Nem diagnózist állít fel, hanem azt figyeli, hogyan tartod és hogyan mozgatod a tested.</p>
+
+  <div class="box">
+    <div class="box-title">Röviden, amit érdemes megjegyezni</div>
+    <ul>
+      <li>Saionji Masayuki szemlélete szerint a súlypont kis eltolódása az egész testtartásra hatással lehet.</li>
+      <li>A medence a test alapozása: ha billen, a gerinc, a vállak és a nyak is alkalmazkodnak.</li>
+      <li>Az egyoldalú lábterhelés hétköznapi jelei (állás, ülés, cipőkopás) segítenek észrevenni a mintát.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 2 ============ -->
+<section class="chapter">
+  <div class="eyebrow"><span class="num">02</span> Fejezet</div>
+  <h2>A japán holisztikus szemlélet gyökerei</h2>
+
+  <p class="lead">A Yumeiho nem a semmiből született. Egy nagyon régi hagyomány és egy modern, rendszerező gondolkodás találkozásából jött létre.</p>
+
+  <figure class="medium">
+    <img src="kepek/04-gyokerek.jpg" alt="Bal oldalon ködös hegyi völgy hajnalban, jobb oldalon letisztult kezelőtér talajon lévő matraccal">
+    <figcaption>A hegyi kolostorok hagyományától a mai, letisztult kezelőtérig.</figcaption>
+  </figure>
+
+  <h3>A kezdetek: a Shaolin-völgy hagyománya</h3>
+  <p>A módszer gyökerei a hagyomány szerint a kínai Shaolin-völgyhöz nyúlnak vissza. Az ottani szerzetesek évszázadokon át fejlesztettek ki fogásokat a test karbantartására.</p>
+  <p>Ezek a fogások nem a pihentetésről szóltak elsősorban. Az volt a céljuk, hogy a test erős, mozgékony és kiegyensúlyozott maradjon a kemény fizikai igénybevétel mellett is.</p>
+  <p>A tudást mesterről tanítványra adták át, sokáig szájhagyomány útján. Így jutott el Japánba is, ahol tovább csiszolódott.</p>
+
+  <h3>A japán rendszeresség</h3>
+  <p>Saionji Masayuki ezt a hagyományos tudást rendszerbe foglalta. Japán alapossággal válogatta, rendezte és egységes módszerré építette fel a fogásokat.</p>
+  <p>Így jött létre egy nagyjából <strong>100 fogásból</strong> álló rendszer. Ebben minden fogásnak megvan a helye és a célja, a testtájak szerint felépítve.</p>
+  <p>Ezt úgy képzeld el, mint egy jól megírt kottát. A hangok külön-külön is szólnak, de a dallamot az adja, ahogy egymásra épülnek.</p>
+
+  <h3>A test mint egység</h3>
+  <p>A szemlélet lényege, hogy a test egy összefüggő egész. A talpad, a csípőd, a gerinced és a nyakad nem külön alkatrészek, hanem egymásra ható láncszemek.</p>
+  <p>Ebben a gondolkodásban a <strong>holisztikus</strong> szó azt jelenti: az egészet nézzük, nem csak egy részt. Ide tartozik az is, hogyan élsz, hogyan mozogsz, és mennyi stressz ér a mindennapokban.</p>
+  <p>Ez rezonált bennem a zen gyakorlás és a családállítói munka után. Mindkettő arra tanított, hogy a látható tünet mögött gyakran egy tágabb összefüggés áll.</p>
+
+  <div class="box">
+    <div class="box-title">Röviden, amit érdemes megjegyezni</div>
+    <ul>
+      <li>A Yumeiho a hagyomány szerint a Shaolin-völgyi testkarbantartó fogásokból ered.</li>
+      <li>Saionji Masayuki japán rendszerességgel egy nagyjából 100 fogásos módszerré építette fel.</li>
+      <li>A szemlélet középpontjában a test egysége áll: minden rész hat a többire.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 3 ============ -->
+<section class="chapter">
+  <div class="eyebrow"><span class="num">03</span> Fejezet</div>
+  <h2>A három alappillér és a kötőszövet a gyakorlatban</h2>
+
+  <p class="lead">A Yumeiho kezelés három fő elemre épül. Ezeket érdemes külön megismerni, de a gyakorlatban egyetlen, egymásba fonódó, személyre szabott kezelés részei.</p>
+
+  <div class="fig-grid three">
+    <figure>
+      <img src="kepek/05-hatkezeles.jpg" alt="Tenyérrel végzett hátkezelés talajon lévő matracon">
+      <figcaption>Mélyizom-lazítás a háton, ruhán keresztül.</figcaption>
+    </figure>
+    <figure>
+      <img src="kepek/06-vall-nyak.jpg" alt="Váll-nyak kezelés ülő helyzetben">
+      <figcaption>Akupresszúra a váll-nyak tájékon.</figcaption>
+    </figure>
+    <figure>
+      <img src="kepek/07-kar-mobilizacio.jpg" alt="Kar mobilizációja matracon fekvő vendégnél">
+      <figcaption>A kar finom, kontrollált átmozgatása.</figcaption>
+    </figure>
+  </div>
+
+  <h3>1. pillér: Mélyizom-lazítás és a fascia</h3>
+  <p>A felszíni izmok alatt rétegesen további izmok húzódnak. A <strong>mélyizom-lazítás</strong> ezekre a mélyebb rétegekre is figyel, lassú, kitartott nyomással.</p>
+  <p>Ezeket az izmokat a <strong>fascia</strong> veszi körül. A fascia a test kötőszöveti hálózata: egy vékony, rugalmas burok, amely az izmokat, a szerveket és az ízületeket is körülöleli és összeköti.</p>
+  <p>Képzeld el úgy, mint egy narancs belső, fehér hártyáit. Minden gerezdet külön körülvesz, mégis az egész gyümölcsöt egyben tartja.</p>
+  <p>Ha a fascia valahol tartósan megfeszül, például hosszú ülés vagy egyoldalú terhelés miatt, az távolabbi területeken is húzást okozhat. Ahogy egy pulóver alján meghúzott szál a vállánál is ráncot vet.</p>
+  <p>Ezért előfordulhat, hogy a vállfeszülésedhez a hátad vagy akár a csípőd felől is közelítek. Nem tévedés: a hálózat összefügg.</p>
+
+  <h3>2. pillér: Akupresszúra</h3>
+  <p>Az <strong>akupresszúra</strong> olyan nyomásos technika, amely meghatározott pontokat ujjal, tenyérrel vagy könyökkel kezel. Tűk nélkül, csak a kéz erejével.</p>
+  <p>A keleti hagyományban ezek a pontok úgynevezett <strong>meridiánok</strong> mentén helyezkednek el. A meridiánt elképzelheted egy térkép útvonalaként, amely összeköti a test különböző tájait.</p>
+  <p>Hétköznapi tapasztalatként is ismered: amikor fáradtan ösztönösen megnyomod a halántékodat vagy a tarkódat, és ettől jobb lesz. Az akupresszúra ezt a természetes reflexet építi fel tudatos, rendszerezett módon.</p>
+  <p>A kezelés során ez kellemes, mély nyomásként érződik, amely segíthet oldani a feszes pontokat és támogatja az ellazulást.</p>
+
+  <h3>3. pillér: Nyújtások, kimozgatások és ízületi mobilizáció</h3>
+  <p>A harmadik elem a mozgás. A <strong>nyújtások</strong> és <strong>kimozgatások</strong> során én mozgatom a végtagjaidat, te pedig csak hagyod magad.</p>
+  <p>Az <strong>ízületi mobilizáció</strong> az ízületek finom, kontrollált átmozgatását jelenti a természetes mozgástartományukon belül. Nem erőltetés, hanem egy ajtó óvatos ki-be nyitogatása, amelynek a zsanérja kicsit beragadt.</p>
+  <p>Gondolj arra, milyen jó egy hosszú autóút után kinyújtózni. A mobilizáció ezt a felszabadító érzést segít elérni, a test olyan pontjain is, amelyeket egyedül nehéz megmozgatni.</p>
+  <p>Ide tartoznak a jellegzetes kar- és vállmobilizációk, a csípő és a gerinc finom átmozgatása, valamint a lábak nyújtása.</p>
+
+  <h3>Egy kezelés, nem három külön</h3>
+  <p>A három pillér nem egymás után, elkülönítve következik. Egy fogás során gyakran egyszerre van jelen a lazítás, a pontnyomás és a mozgatás is.</p>
+  <p>Hogy melyik kap nagyobb hangsúlyt, azt mindig az dönti el, amit az állapotfelmérésnél és a kezelés közben tapasztalok. Ezért mondom, hogy minden kezelés személyre szabott.</p>
+
+  <div class="box">
+    <div class="box-title">Röviden, amit érdemes megjegyezni</div>
+    <ul>
+      <li>A fascia egy összefüggő kötőszöveti háló, ezért egy feszülés távolabbi területekre is hathat.</li>
+      <li>Az akupresszúra tűk nélkül, nyomással dolgozik meghatározott pontokon.</li>
+      <li>A nyújtás és az ízületi mobilizáció finoman, a természetes mozgástartományon belül mozgat át, és mindhárom elem egy kezelésen belül, személyre szabva fonódik össze.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ COMPARISON ============ -->
+<section class="chapter">
+  <div class="eyebrow">Összehasonlítás</div>
+  <h2>Hagyományos lazító (svéd) masszázs kontra Yumeiho alapú kezelés</h2>
+
+  <p class="lead">Mindkét módszernek megvan a maga helye. A különbség leginkább abban áll, hogy mire fókuszálnak, és hogyan érik el a céljukat.</p>
+
+  <div class="fig-grid two">
+    <figure>
+      <img src="kepek/08-sved-masszazs.jpg" alt="Olajos hátmasszázs masszázságyon, lepedővel takart vendég">
+      <figcaption>Svéd masszázs: ágyon, olajjal.</figcaption>
+    </figure>
+    <figure>
+      <img src="kepek/09-yumeiho-matracon.jpg" alt="Yumeiho alapú kezelés matracon, ruhában">
+      <figcaption>Yumeiho: matracon, ruhában, olaj nélkül.</figcaption>
+    </figure>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>Szempont</th><th>Hagyományos lazító (svéd) masszázs</th><th>Yumeiho alapú kezelés</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Fő cél</td><td>Az izmok ellazítása, a pihenés és a feszültség pillanatnyi oldása</td><td>A test egyensúlyának, szimmetriájának támogatása és a szabadabb mozgás hosszabb távon</td></tr>
+      <tr><td>Környezet</td><td>Masszázságy, általában nyugodt, félhomályos szoba</td><td>Talajon lévő matrac, ahol a test teljes súlyával, stabilan fekszik, és a terapeuta testsúlyát is be tudja vonni</td></tr>
+      <tr><td>Ruházat és olaj</td><td>Fehérnemű, lepedővel takarva; masszázsolajjal</td><td>Kényelmes, laza póló és rugalmas nadrág; olaj nélkül, a ruhán keresztül</td></tr>
+      <tr><td>Fő technikák</td><td>Simítás, gyúrás, dörzsölés, ütögetés</td><td>Mélyizom-lazítás, akupresszúra, nyújtások, kimozgatások és ízületi mobilizáció</td></tr>
+      <tr><td>Megközelítés</td><td>Főként helyi: ott dolgozik, ahol a feszültség érezhető</td><td>Holisztikus: az egész testet nézi, a medence helyzetétől a nyakig, személyre szabva</td></tr>
+    </tbody>
+  </table>
+
+  <p>Ha egyszerűen kikapcsolódásra vágysz, a svéd masszázs remek választás. Ha visszatérő feszülésekkel küzdesz, és a háttérben álló egyensúlyra is figyelnél, a Yumeiho szemlélet adhat új nézőpontot.</p>
+
+  <div class="box">
+    <div class="box-title">Röviden, amit érdemes megjegyezni</div>
+    <ul>
+      <li>A svéd masszázs a pillanatnyi lazításra, a Yumeiho a test egyensúlyára fókuszál.</li>
+      <li>A Yumeiho kezelés matracon, ruhában, olaj nélkül zajlik.</li>
+      <li>A Yumeiho egy kezelésen belül ötvözi a lazítást, a pontnyomást és a mobilizációt.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 4 ============ -->
+<section class="chapter">
+  <div class="eyebrow"><span class="num">04</span> Fejezet</div>
+  <h2>Mire számíts az első alkalmon?</h2>
+
+  <p class="lead">Az első alkalom előtt természetes, ha van benned egy kis bizonytalanság. Ebben a fejezetben lépésről lépésre végigvezetlek rajta, hogy nyugodtan, felkészülten érkezz.</p>
+
+  <h3>A kezelés menete</h3>
+  <ol class="steps">
+    <li><strong>Beszélgetés.</strong> Nyugodtan leülünk, és elmeséled, mi hozott hozzám. Hol érzel feszülést, mióta, mit csinálsz napközben, mozogsz-e rendszeresen. Ilyenkor kérdezek az egészségi állapotodról is, hogy biztonságosan dolgozhassunk.</li>
+    <li><strong>Állapotfelmérés.</strong> Megfigyelem a testtartásodat állva és fekve: a vállak és a medence magasságát, a lábak helyzetét, az esetleges aszimmetriákat. Ez nem orvosi diagnózis, hanem egy térkép ahhoz, hol érdemes dolgoznunk.</li>
+    <li><strong>Személyre szabott kezelés.</strong> A felmérés alapján az egész testedet kezelem, a lazítást, a pontnyomást és a mobilizációt ötvözve. A végén, ha szükséges, adok néhány egyszerű mozgási vagy életmódbeli javaslatot is.</li>
+  </ol>
+
+  <div class="fig-grid two">
+    <figure>
+      <img src="kepek/10-beszelgetes.jpg" alt="Terapeuta és vendég beszélget egy kis asztalnál, teáscsészékkel">
+      <figcaption>Minden alkalom egy nyugodt beszélgetéssel kezdődik.</figcaption>
+    </figure>
+    <figure>
+      <img src="kepek/11-allapotfelmeres.jpg" alt="Kezek a vendég hátán, ülő helyzetben">
+      <figcaption>Az állapotfelmérés során a tartást és a feszes területeket figyelem.</figcaption>
+    </figure>
+  </div>
+
+  <h3>Gyakorlati tudnivalók</h3>
+  <ul>
+    <li><strong>Matrac a talajon.</strong> A kezelés nem masszázságyon, hanem egy kényelmes, talajon lévő matracon zajlik. Így a tested stabilan fekszik, én pedig a saját testsúlyommal, egyenletesen tudok dolgozni.</li>
+    <li><strong>Laza ruha.</strong> Hozz vagy viselj kényelmes, laza pólót és rugalmas nadrágot, például szabadidő- vagy jóganadrágot. Farmer és szűk ruha nem ideális.</li>
+    <li><strong>Olaj nélkül.</strong> A kezelés olajmentes, a ruhán keresztül történik. Nem kell vetkőznöd, és utána nem kell rögtön zuhanyoznod.</li>
+    <li><strong>Étkezés.</strong> Érdemes könnyebb étkezés után, nem teli gyomorral érkezni.</li>
+  </ul>
+
+  <h3>Fájni fog?</h3>
+  <p>Ez az egyik leggyakoribb kérdés, ezért egyenesen válaszolok: a cél nem a fájdalom elviselése.</p>
+  <p>Egy feszesebb terület kezelése átmenetileg lehet kellemetlen, olyan „jól eső fájós” érzés. De soha nem kell összeszorított foggal kibírnod.</p>
+  <p>Az intenzitást bármikor jelezheted, és én ehhez igazítom a nyomást. A test akkor tud igazán ellazulni, ha biztonságban érzi magát, nem pedig védekezik.</p>
+
+  <h3>Az apró ízületi hangok</h3>
+  <p>A mobilizáció közben néha hallhatsz egy-egy halk roppanást vagy pattanást. Ez teljesen hétköznapi jelenség, és nem jelenti azt, hogy bármi „helyre ugrott” vagy megsérült volna.</p>
+  <p>Gyakran egyszerűen az ízületi folyadékban lévő gázbuborékok hangja ez. Ugyanaz, mint amikor reggel nyújtózkodsz, és megropogtatod az ujjaidat. Ha nem hallasz semmit, az is teljesen rendben van.</p>
+
+  <h3>Biztonsági tudnivalók</h3>
+  <p>A biztonságod az első. Kérlek, a bejelentkezéskor vagy legkésőbb az alkalom elején jelezd, ha az alábbiak bármelyike érint.</p>
+  <div class="safety">
+    <div>
+      <p>Előzetes egyeztetés szükséges, ha:</p>
+      <ul>
+        <li>lázas vagy,</li>
+        <li>akut fertőzésed van (például nátha, influenza),</li>
+        <li>friss sérülésed van, vagy nemrég műtéten estél át.</li>
+      </ul>
+    </div>
+    <div>
+      <p>Orvosi tanács kérése javasolt, ha:</p>
+      <ul>
+        <li>ismert betegséged van (például szív- és érrendszeri, csontritkulás, gerincprobléma),</li>
+        <li>várandós vagy,</li>
+        <li>új, erős vagy szokatlan panaszt tapasztalsz.</li>
+      </ul>
+    </div>
+  </div>
+  <p>A masszázs nem helyettesíti az orvosi kivizsgálást. Ha bizonytalan vagy, mindig az orvosod véleménye az irányadó, és szívesen átbeszéljük telefonon is, mi a legjobb megoldás számodra.</p>
+
+  <div class="box">
+    <div class="box-title">Röviden, amit érdemes megjegyezni</div>
+    <ul>
+      <li>A menet: beszélgetés, állapotfelmérés, majd személyre szabott kezelés matracon, laza ruhában, olaj nélkül.</li>
+      <li>A cél nem a fájdalom: az intenzitást bármikor jelezheted, és az apró ízületi hangok természetesek.</li>
+      <li>Láz, akut fertőzés, friss sérülés vagy műtét esetén egyeztess előre; ismert betegség, várandósság vagy új panasz esetén kérd az orvosod tanácsát.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 5 ============ -->
+<section class="chapter">
+  <div class="eyebrow"><span class="num">05</span> Fejezet</div>
+  <h2>Kétperces otthoni tükörpróba és első lépések</h2>
+
+  <p class="lead">Nem kell szakértőnek lenned ahhoz, hogy észrevegy néhány jelet a saját testtartásodon. Ez a kis próba csak megfigyelés: nem kell semmit erőltetned, nyújtanod vagy kipróbálnod.</p>
+  <p>Fontos: ez nem diagnózis, és senkinek sem tökéletesen szimmetrikus a teste. A cél csak annyi, hogy jobban figyelj magadra.</p>
+
+  <figure class="narrow">
+    <img src="kepek/12-tukorproba.jpg" alt="Tükör előtt álló alak vonalas rajza, a váll és a fej magasságában segédvonalakkal, mellette két megfordított cipő">
+    <figcaption>A tükörpróba három lépése: vállmagasság, fejtartás, cipőtalp.</figcaption>
+  </figure>
+
+  <h3>Előkészület</h3>
+  <ul>
+    <li>Állj egy egész alakos tükör elé, mezítláb, kényelmes, testhez állóbb ruhában.</li>
+    <li>A lábaid csípőszélességben legyenek, a karjaid lazán lógjanak.</li>
+    <li>Végy két-három nyugodt lélegzetet, és hagyd, hogy a tested felvegye a megszokott tartását. Ne húzd ki magad direkt.</li>
+  </ul>
+
+  <h3>1. Vállmagasság (kb. 30 másodperc)</h3>
+  <p>Nézd meg a vállaidat a tükörben. Egy vonalban vannak, vagy az egyik kissé magasabban áll?</p>
+  <p>Figyeld meg azt is, hogy a karjaid egyforma távolságra lógnak-e a törzsedtől. Ha az egyik oldalon nagyobb a rés, az is egy apró aszimmetria jele lehet.</p>
+
+  <h3>2. Fejtartás (kb. 30 másodperc)</h3>
+  <p>Nézz egyenesen a tükörbe. Egyenesen áll a fejed, vagy enyhén az egyik oldalra billen?</p>
+  <p>Ha van rá lehetőséged, kérj meg valakit, hogy oldalról készítsen rólad egy fotót. Figyeld meg, hogy a füled nagyjából a vállad fölött van-e, vagy a fejed előrébb tolódik. Ez a képernyő előtt töltött órák után nagyon gyakori.</p>
+
+  <h3>3. Cipőtalp kopása (kb. 1 perc)</h3>
+  <p>Vedd elő a legtöbbet hordott cipődet, és fordítsd meg. A cipőtalpad sokat elárul arról, hogyan terheled a lábaidat.</p>
+  <ul>
+    <li>Egyformán kopott a két talp, vagy az egyik láthatóan jobban?</li>
+    <li>A sarok külső vagy belső széle kopott jobban?</li>
+    <li>Ugyanaz a minta látszik mindkét cipőn, vagy eltérő?</li>
+  </ul>
+  <p>Ha jelentős különbséget látsz a két oldal között, az arra utalhat, hogy a súlyodat nem egyenletesen osztod el.</p>
+
+  <h3>Mit kezdj azzal, amit láttál?</h3>
+  <p>Bármit is tapasztaltál, nincs ok aggódásra. Ezek a megfigyelések csak segítenek jobban megérteni a tested szokásait.</p>
+  <p>Néhány egyszerű első lépés, amit már ma elkezdhetsz:</p>
+  <ul>
+    <li><strong>Váltogasd a megszokott mozdulatokat.</strong> Ha mindig ugyanarra a lábadra helyezkedsz vagy ugyanazt a lábadat teszed keresztbe, próbáld tudatosan a másikat is.</li>
+    <li><strong>Tarts mozgószüneteket.</strong> Óránként állj fel pár percre, sétálj egyet, körzítsd meg finoman a vállaidat.</li>
+    <li><strong>Figyeld a táskádat.</strong> Ha mindig ugyanazon a válladon hordod, váltogasd az oldalakat.</li>
+  </ul>
+  <p>Ha a próba során fájdalmat érzel, vagy új, erős panaszt tapasztalsz, ne a masszázzsal kezdd: először kérd ki az orvosod véleményét.</p>
+
+  <div class="box">
+    <div class="box-title">Röviden, amit érdemes megjegyezni</div>
+    <ul>
+      <li>A tükörpróba csak megfigyelés: vállmagasság, fejtartás és cipőtalp-kopás.</li>
+      <li>Senkinek sem tökéletesen szimmetrikus a teste; a cél a tudatosabb figyelem.</li>
+      <li>Apró hétköznapi változtatásokkal már ma elkezdheted támogatni a tested egyensúlyát.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ CLOSING ============ -->
+<section class="chapter">
+  <div class="eyebrow">Meghívás</div>
+  <h2>Találkozzunk személyesen</h2>
+
+  <p class="lead">Remélem, ez a kis könyv segített jobban megérteni, miért számít a szimmetria, és mit adhat egy Yumeiho alapú kezelés.</p>
+  <p>Az utam a svéd masszázstól a zen csendjén és a családállításon át vezetett el idáig. Mindebből egy dolgot tanultam meg biztosan: a test és a lélek együtt mozdul.</p>
+  <p>Ha szeretnéd a saját testeden is megtapasztalni ezt a szemléletet, szívesen várlak Zuglóban, egy nyugodt, figyelmes kezelésre.</p>
+
+  <figure>
+    <img src="kepek/13-kezeloszoba.jpg" alt="A kezelőszoba üresen, előkészített matraccal, papírlámpával és növénnyel">
+  </figure>
+
+  <h3>Kezelési lehetőségek</h3>
+  <div class="prices">
+    <div class="price-card">
+      <div class="dur">60 perc</div>
+      <div class="amt">19 000 Ft</div>
+      <p>Teljes testes Yumeiho alapú kezelés. Jó kezdés, ha szeretnéd megismerni a módszert.</p>
+    </div>
+    <div class="price-card">
+      <div class="dur">90 perc</div>
+      <div class="amt">25 000 Ft</div>
+      <p>Teljes testes Yumeiho alapú kezelés. Több idő a részletesebb munkára és az alaposabb kimozgatásra.</p>
+    </div>
+  </div>
+
+  <div class="contact">
+    <div>
+      <h3>Bejelentkezés</h3>
+      <p>A kezelésekre előzetes telefonos bejelentkezéssel tudlak fogadni. Hívj bizalommal, és együtt megtaláljuk a számodra megfelelő időpontot.</p>
+      <p class="signoff">Várlak szeretettel,<br>Dávid</p>
+    </div>
+    <div>
+      <p class="name">Banka Dávid — Masszázsterápia</p>
+      <dl>
+        <dt>Cím</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=1141+Budapest+Szugl%C3%B3+utca+125+D">1141 Budapest, Szugló utca 125 D</a></dd>
+        <dt>Telefon</dt><dd><a href="tel:+36301365368">+36 30 136 5368</a></dd>
+        <dt>E-mail</dt><dd><a href="mailto:bnka.david@gmail.com">bnka.david@gmail.com</a></dd>
+      </dl>
+    </div>
+    <p class="disclaimer">A kiadványban szereplő információk általános tájékoztatást szolgálnak, és nem helyettesítik az orvosi kivizsgálást, diagnózist vagy kezelést.</p>
+  </div>
+</section>
+
+</body>
+</html>

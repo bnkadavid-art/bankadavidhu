@@ -1,0 +1,14 @@
+import { chromium } from 'playwright';
+import fs from 'fs';
+import { pathToFileURL } from 'url';
+const E = 'c:/Projects/Web/bankadavidhu/Github/bankadavidhu/ebook/Yumeiho kontra hagyomanyos masszazs';
+const out = E + '/yumeiho-utmutato-banka-david.pdf';
+const browser = await chromium.launch();
+const page = await browser.newPage();
+await page.goto(pathToFileURL(E + '/yumeiho-utmutato.html').href, { waitUntil: 'networkidle' });
+await page.evaluate(() => document.fonts.ready);
+const fonts = await page.evaluate(() => [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family + ' ' + f.weight + ' ' + f.style).filter((v, i, a) => a.indexOf(v) === i));
+console.log('fonts loaded:', fonts.join(', '));
+await page.pdf({ path: out, printBackground: true, preferCSSPageSize: true });
+await browser.close();
+console.log('pdf', Math.round(fs.statSync(out).size / 1024) + 'KB');

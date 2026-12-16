@@ -15,6 +15,8 @@ public/                 ← everything served to visitors (Wrangler assets direc
 ├─ favicon.svg
 ├─ favicon.ico
 └─ img/                 ← photos (WebP), logo, apple-touch-icon, og-image
+ebook/                  ← newsletter lead-magnet e-books (not deployed)
+└─ Yumeiho kontra hagyomanyos masszazs/   ← HTML → A4 PDF, own CLAUDE.md
 wrangler.jsonc          ← Cloudflare Workers static-assets config (assets + routes)
 CLAUDE.md, README.md    ← repo docs (not deployed)
 ```
@@ -50,6 +52,7 @@ Every page is a self-contained HTML file with its own inline CSS, copying the `:
 - All visible text is **Hungarian** (`<html lang="hu">`). Keep new copy in Hungarian and match the existing tone (informal "te" form toward clients).
 - Don't reword the client's copy or the testimonials unless asked. They are the client's own text.
 - Contact details (address, phone, email, prices) appear in several places: the top bar, the booking section, the CTA `tel:` links and the JSON-LD block in `<head>` of `index.html`, **plus** the landing page, `/aszf/` (prices table, provider details) and `/adatkezeles/`. Update all of them together; `grep -r "19 000\|136 5368\|bnka" public/` finds them.
+- The **e-book** in `ebook/` repeats the prices and contact details too (closing section of its `.html` and `.md`). Update it as well, then rebuild its PDF: `grep -r "19 000\|136 5368\|bnka" public/ ebook/` covers both. See `ebook/*/CLAUDE.md`.
 
 ## Page structure
 
