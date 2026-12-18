@@ -52,6 +52,7 @@ Every page is a self-contained HTML file with its own inline CSS, copying the `:
 - All visible text is **Hungarian** (`<html lang="hu">`). Keep new copy in Hungarian and match the existing tone (informal "te" form toward clients).
 - Don't reword the client's copy or the testimonials unless asked. They are the client's own text.
 - Contact details (address, phone, email, prices) appear in several places: the top bar, the booking section, the CTA `tel:` links and the JSON-LD block in `<head>` of `index.html`, **plus** the landing page, `/aszf/` (prices table, provider details) and `/adatkezeles/`. Update all of them together; `grep -r "19 000\|136 5368\|bnka" public/` finds them.
+- Social and map links: Facebook and Instagram are in every page footer, plus the `#kapcsolat` block and the JSON-LD `sameAs` on `/`. The Google Maps link points to the business's Maps place (top bar and `#kapcsolat` on `/`, the landing page, and the e-book's last page). Online booking is Minup (`app.minup.io/book/banka-david-masszazs`), linked from the `/` header button.
 - The **e-book** in `ebook/` repeats the prices and contact details too (closing section of its `.html` and `.md`). Update it as well, then rebuild its PDF: `grep -r "19 000\|136 5368\|bnka" public/ ebook/` covers both. See `ebook/*/CLAUDE.md`.
 
 ## Page structure
@@ -129,6 +130,7 @@ Paths below are relative to `public/`, which is also how `index.html` references
 **bankadavid.hu → www redirect** is a **Cloudflare Redirect Rule** on the `bankadavid.hu` zone, set up in the dashboard (Rules → Redirect Rules), **not** in this repo, so `wrangler deploy` doesn't touch it. The rule: hostname equals `bankadavid.hu` → dynamic 301 to `concat("https://www.bankadavid.hu", http.request.uri.path)`, preserving the query string. Redirect Rules run before the Worker. The bare domain stays in `routes` only so it gets a proxied DNS record for the rule to act on.
 
 - Wrangler is installed **globally** (not a project dependency), under Node 22 managed by **fnm**. If `wrangler` isn't found, check `fnm current` or use `npx wrangler`.
+- `public/.assetsignore` keeps `.wrangler/` from being published. Wrangler drops its cache in the current folder, so running it from `public/` once leaked `.wrangler/cache/wrangler-account.json` to the live site.
 - Commands, run from the repo root:
   - `wrangler whoami`: check the logged-in Cloudflare account
   - `wrangler deploy --dry-run`: check what would be uploaded
