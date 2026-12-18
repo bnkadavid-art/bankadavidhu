@@ -11,6 +11,8 @@ public/                 ← everything served to visitors (Wrangler assets direc
 ├─ adatkezeles/         ← privacy policy (DRAFT, noindex)
 ├─ aszf/                ← terms and conditions / ÁSZF (DRAFT, noindex)
 ├─ css/motion.css       ← shared CSS-only animations (linked from every page)
+├─ css/consent.css      ← cookie consent banner styles (linked from every page)
+├─ js/consent.js        ← cookie consent banner + Google Tag Manager (the only JavaScript)
 ├─ fonts/               ← self-hosted WOFF2 + fonts.css
 ├─ favicon.svg
 ├─ favicon.ico
@@ -25,10 +27,10 @@ Only files inside `public/` are deployed. Never put docs, config or secrets ther
 
 ## Stack
 
-- Plain HTML and CSS in `public/index.html`. **No JavaScript (client or Worker), no build step, no package.json.**
+- Plain HTML and CSS in `public/index.html`. **No build step, no package.json, no Worker script.** The only JavaScript is `js/consent.js` (see "Analytics & consent"); the site must keep working fully without it.
 - Fonts are **self-hosted** in `public/fonts/` (`fonts.css` + WOFF2). Every page links `fonts.css` and preloads the two `latin-400` files.
   - Faces: DM Sans 400/500/600 and Playfair Display 400, each in `latin` and `latin-ext`. `latin-ext` is required for Hungarian ő/ű. Bold `<strong>` renders with DM Sans 600.
-  - **Never load Google Fonts or any other third-party resource.** The privacy policy states the site loads nothing from outside.
+  - **Never load Google Fonts or any other third-party resource.** The privacy policy states the site loads nothing from outside without consent. The only exception is Google Tag Manager, and only after the visitor accepts cookies.
   - To add a weight or style, copy the WOFF2 from a pinned `@fontsource/<family>` package (both subsets) and add `@font-face` blocks with the same `unicode-range` values. OFL license files sit next to the fonts.
 - Images are WebP files in `public/img/`. Nothing is inlined as base64 (the original export did that and was 1.4 MB).
 
@@ -42,8 +44,8 @@ Every page is a self-contained HTML file with its own inline CSS, copying the `:
   - `noindex`, so it doesn't compete with the homepage. Uses root-absolute paths (`/img/...`) because it sits in a subfolder.
   - Ads **final URL** must include the trailing slash: `https://www.bankadavid.hu/masszazs-zuglo/` (without it Cloudflare answers with a 307 redirect first).
   - Google Ads healthcare policy: keep the soft wording (*segíthet, támogatja, oldja*). Never claim cures or guaranteed results, and keep the medical disclaimer in the FAQ.
-  - No tracking or conversion tag, by the owner's decision. Adding one would need a cookie consent banner (Consent Mode v2) and a privacy-policy update.
-- **`/adatkezeles/`**: privacy policy. **DRAFT**, with `[...]` placeholders, a visible "TERVEZET" banner and `noindex`. Once reviewed, fill in the placeholders and remove both the banner and `noindex`. It states that the site uses no cookies or tracking; keep that true or update the text.
+  - Google Tag Manager runs here too, after consent (see "Analytics & consent"). Ads conversion tags would also need the `ad_*` consent signals granted, a banner text change and a privacy-policy update.
+- **`/adatkezeles/`**: privacy policy. **DRAFT**, with `[...]` placeholders, a visible "TERVEZET" banner and `noindex`. Once reviewed, fill in the placeholders and remove both the banner and `noindex`. It states that cookies are used only with consent and only for Google Analytics; keep that true or update the text.
 - **`/aszf/`**: terms and conditions (ÁSZF). **DRAFT**, with the same banner, `noindex` and `[...]` placeholders. Placeholders cover business details, VAT status, payment methods, the cancellation window and fee, minors, and the withdrawal-right section (45/2014 Korm. rendelet), which needs a lawyer. It repeats the **prices** and the contraindications from the FAQ, so keep them in sync with the main page.
 - All four pages link to each other in the footer (Főoldal / ÁSZF / Adatkezelési tájékoztató).
 
@@ -54,6 +56,17 @@ Every page is a self-contained HTML file with its own inline CSS, copying the `:
 - Contact details (address, phone, email, prices) appear in several places: the top bar, the booking section, the CTA `tel:` links and the JSON-LD block in `<head>` of `index.html`, **plus** the landing page, `/aszf/` (prices table, provider details) and `/adatkezeles/`. Update all of them together; `grep -r "19 000\|136 5368\|bnka" public/` finds them.
 - Social and map links: Facebook and Instagram are in every page footer, plus the `#kapcsolat` block and the JSON-LD `sameAs` on `/`. The Google Maps link points to the business's Maps place (top bar and `#kapcsolat` on `/`, the landing page, and the e-book's last page). Online booking is Minup (`app.minup.io/book/banka-david-masszazs`), linked from the `/` header button.
 - The **e-book** in `ebook/` repeats the prices and contact details too (closing section of its `.html` and `.md`). Update it as well, then rebuild its PDF: `grep -r "19 000\|136 5368\|bnka" public/ ebook/` covers both. See `ebook/*/CLAUDE.md`.
+
+## Analytics & consent
+
+Google Tag Manager container **`GTM-T9HL8CG8`** (it holds the GA4 property) is loaded by `js/consent.js` on every page, **only after the visitor clicks "Elfogadom"** in the cookie banner. Before that, nothing is requested from Google.
+
+- `js/consent.js` sets Google Consent Mode v2 defaults to `denied`. Accepting grants `analytics_storage` only; the `ad_*` signals stay denied.
+- The choice is stored in `localStorage` (`consent-analytics`: `granted` / `denied`). The script also adds a "Süti-beállítások" link to the footer (`footer .legal` on `/`, `footer nav` elsewhere) that reopens the banner. Revoking deletes the `_ga*` cookies and reloads the page.
+- Each page links `css/consent.css` and `<script src="js/consent.js" defer>` after `motion.css` (root-absolute on subpages). A new page needs both, or it would track without asking / show no banner.
+- The banner sits at `z-index: 20`, above the phone call bar. Both buttons have equal weight (rejecting must be as easy as accepting).
+- The privacy policy (`/adatkezeles/` §2 and §5) describes this. Update it if the container starts doing anything else (e.g. Ads conversion tracking, remarketing).
+- Testing: run `wrangler dev`, then with puppeteer check that a fresh visit makes **no** requests to `google*` domains, that accepting loads `gtm.js` and sets `_ga`, and that revoking removes it. Test hits from localhost show up in GA.
 
 ## Page structure
 
@@ -147,6 +160,7 @@ Paths below are relative to `public/`, which is also how `index.html` references
 - `img/rolam.webp` has black bars baked into the top and bottom of the photo.
 - Privacy policy draft: fill in the controller details, retention periods and how health info is recorded, then have it reviewed.
 - ÁSZF draft: fill in the placeholders, verify the Budapesti Békéltető Testület contact details, and have a lawyer finalize the withdrawal-right section.
+- Minup online booking in both drafts: fill in Minup's operator (company name, seat), whether bookings confirm automatically (when the contract is formed, ÁSZF §4), whether reminders are sent, and whether guests can cancel via a link in the confirmation (ÁSZF §6).
 
 ## Verifying changes
 

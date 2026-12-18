@@ -97,6 +97,8 @@
     }
   </style>
   <link rel="stylesheet" href="/css/motion.css">
+  <link rel="stylesheet" href="/css/consent.css">
+  <script src="/js/consent.js" defer></script>
 </head>
 <body>
   <header>
@@ -125,22 +127,25 @@
     </ul>
 
     <h2>2. A weboldal látogatása</h2>
-    <p>A weboldal <strong>nem használ sütiket (cookie-kat)</strong>, nem alkalmaz látogatottság-mérő, hirdetéskövető vagy remarketing eszközt, és nem tartalmaz űrlapot. Minden tartalmat (képeket, betűtípusokat) saját tárhelyről szolgálunk ki; az oldal külső szolgáltatótól (pl. Google) nem tölt be semmit.</p>
-    <p>A weboldal megjelenítéséhez ugyanakkor technikai okból az alábbi adatok kerülnek kezelésre:</p>
+    <p>A weboldal <strong>sütiket (cookie-kat) csak a hozzájárulásoddal használ</strong>, kizárólag látogatottság-mérésre (Google Analytics, lásd lent). Hirdetéskövető vagy remarketing sütit nem alkalmaz, és nem tartalmaz űrlapot. Minden tartalmat (képeket, betűtípusokat) saját tárhelyről szolgálunk ki; hozzájárulásod nélkül az oldal külső szolgáltatótól (pl. Google) nem tölt be semmit.</p>
+    <p>A weboldal használata során az alábbi adatok kerülnek kezelésre:</p>
     <ul>
       <li><strong>Tárhely és tartalomkiszolgálás (Cloudflare):</strong> az oldalt a Cloudflare, Inc. szolgálja ki. A kiszolgáló a kérés teljesítéséhez és a biztonságos működéshez (pl. támadások kiszűrése) automatikusan kezeli a látogató IP-címét, böngészőjének adatait és a lekérés időpontját. Jogalap: jogos érdek (GDPR 6. cikk (1) f) – a weboldal biztonságos működtetése.</li>
+      <li><strong>Látogatottság-mérés (Google Analytics, Google Tag Manageren keresztül):</strong> csak akkor töltődik be, ha az oldal alján megjelenő sávban az „Elfogadom” gombra kattintasz. A Google Ireland Ltd. (Gordon House, Barrow Street, Dublin 4, Írország) sütik (<code>_ga</code>, <code>_ga_…</code>) segítségével méri, hogyan használják a látogatók az oldalt: például a megtekintett oldalakat, az eszköz és a böngésző típusát, a hozzávetőleges földrajzi helyet és azt, honnan érkezett a látogató. Cél: a weboldal fejlesztése. Jogalap: hozzájárulásod (GDPR 6. cikk (1) a). A sütik legfeljebb 2 évig maradnak a böngésződben; az adatokat a Google [2 / 14] hónapig őrzi meg. Hozzájárulásodat bármikor visszavonhatod az oldal alján található „Süti-beállítások” hivatkozással.</li>
+      <li><strong>A süti-döntésed tárolása:</strong> azt, hogy elfogadtad vagy elutasítottad a sütiket, a böngésződ helyi tárolójában (localStorage) rögzítjük, hogy ne kérdezzünk meg minden oldalon újra. Ez az adat nem jut el hozzánk, és a böngésző adatainak törlésével eltávolítható. Ez a weboldal működéséhez szükséges, ezért nem igényel hozzájárulást.</li>
     </ul>
-    <p>A Cloudflare az Egyesült Államokban is kezelhet adatokat; az adattovábbítás az EU–USA adatvédelmi keretrendszer (Data Privacy Framework) és/vagy az Európai Bizottság általános szerződési feltételei alapján történik.</p>
+    <p>A Cloudflare és a Google az Egyesült Államokban is kezelhet adatokat; az adattovábbítás az EU–USA adatvédelmi keretrendszer (Data Privacy Framework) és/vagy az Európai Bizottság általános szerződési feltételei alapján történik.</p>
     <p>A „Megnyitás térképen” hivatkozás a Google Térképet nyitja meg; ha rákattintasz, a Google saját adatkezelési szabályai vonatkoznak rád.</p>
+    <p>Az „Időpontfoglalás” gomb a Minup online időpontfoglaló oldalát (app.minup.io), a Facebook és Instagram hivatkozás pedig a Meta Platforms oldalait nyitja meg. Ezek külső oldalak: a weboldalunk semmit nem tölt be tőlük, de ha megnyitod őket, az ott használt sütikre és technikai adatokra az adott szolgáltató saját adatkezelési tájékoztatója vonatkozik. Az online foglalás során megadott adataidat a 3. pont szerint kezeljük.</p>
 
     <h2>3. Időpont-egyeztetés és kapcsolattartás</h2>
-    <p>Ha telefonon vagy e-mailben időpontot egyeztetsz vagy kérdést teszel fel, az alábbi adatokat kezeljük:</p>
+    <p>Ha online (a Minup foglalóoldalán), telefonon vagy e-mailben időpontot foglalsz, vagy kérdést teszel fel, az alábbi adatokat kezeljük:</p>
     <div class="table-wrap">
       <table>
         <tr><th>Adat</th><th>Cél</th><th>Jogalap</th><th>Megőrzés</th></tr>
         <tr>
-          <td data-label="Adat">Név, telefonszám, e-mail-cím</td>
-          <td data-label="Cél">Időpont egyeztetése, kapcsolattartás, időpont módosítása</td>
+          <td data-label="Adat">Név, telefonszám, e-mail-cím; online foglalásnál a foglalóűrlapon megadott további adatok (pl. megjegyzés)</td>
+          <td data-label="Cél">Időpont foglalása és visszaigazolása[, emlékeztető küldése], kapcsolattartás, időpont módosítása</td>
           <td data-label="Jogalap">Szerződés megkötése és teljesítése (GDPR 6. cikk (1) b)</td>
           <td data-label="Megőrzés">[pl. az utolsó kezeléstől számított 1 év]</td>
         </tr>
@@ -167,14 +172,16 @@
       <li><strong>Rögzítés:</strong> [pl. „Ezeket az adatokat nem rögzítjük írásban.” VAGY „Ezeket papíralapú / elektronikus kezelési lapon rögzítjük, zárt helyen tároljuk.”]</li>
       <li><strong>Megőrzés:</strong> [pl. az utolsó kezeléstől számított 1 év, vagy a hozzájárulás visszavonásáig]</li>
     </ul>
+    <p>Kérjük, az online foglalóűrlap megjegyzés rovatába ne írj egészségi állapotodra vonatkozó adatot; ezeket a kezelés előtt személyesen beszéljük át.</p>
 
     <h2>5. Kik férhetnek hozzá az adatokhoz?</h2>
     <p>A személyes adatokhoz kizárólag az adatkezelő fér hozzá. Adatfeldolgozók:</p>
     <ul>
       <li><strong>Cloudflare, Inc.</strong> – a weboldal kiszolgálása (lásd 2. pont)</li>
       <li><strong>Google LLC</strong> – e-mail-szolgáltatás (Gmail)</li>
+      <li><strong>Google Ireland Ltd.</strong> – látogatottság-mérés (Google Analytics), csak hozzájárulás esetén (lásd 2. pont)</li>
       <li>[könyvelő neve, címe – ha van]</li>
-      <li>[időpontfoglaló vagy naptáralkalmazás – ha van]</li>
+      <li><strong>Minup</strong> [üzemeltető cégneve, székhelye] – online időpontfoglaló rendszer: a foglalások tárolása, visszaigazolás[ és emlékeztető] küldése</li>
     </ul>
     <p>Személyes adatot harmadik félnek nem adunk el, és marketingcélra nem használunk.</p>
 
