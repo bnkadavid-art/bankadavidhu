@@ -154,7 +154,7 @@
       letter-spacing: .16em;
       margin-top: 5px;
     }
-    nav { display: flex; gap: 26px; font-size: 13px; align-items: center; }
+    nav { display: flex; gap: 26px; font-size: 13px; align-items: center; margin-left: auto; }
 
     /* ---------- Hero ---------- */
     .hero { display: grid; grid-template-columns: 1fr .83fr; min-height: 650px; }
@@ -324,7 +324,7 @@
     }
 
     @media (max-width: 800px) {
-      /* Compact header: contact bar is repeated in #kapcsolat, booking CTA moves to the call bar */
+      /* Compact header: contact bar is repeated in #kapcsolat; booking button sits next to the brand, nav wraps below */
       .top { display: none; }
       header { padding: 14px 5% 0; gap: 0 16px; }
       nav {
@@ -337,7 +337,8 @@
       }
       nav::-webkit-scrollbar { display: none; }
       nav a { flex: none; padding: 13px 0; }
-      nav .btn { display: none; }
+      header > .btn { padding: 15px 14px; font-size: 11px; letter-spacing: .02em; }
+      nav { order: 1; }
 
       /* Readable small text and comfortable tap targets */
       .eyebrow { font-size: 11px; }
@@ -424,8 +425,8 @@
       <a href="#arak">Árak</a>
       <a href="#velemenyek">Vélemények</a>
       <a href="#gyik">GYIK</a>
-      <a class="btn" href="#kapcsolat">Időpontfoglalás</a>
     </nav>
+    <a class="btn" href="https://app.minup.io/book/banka-david-masszazs" target="_blank" rel="noopener">Időpontfoglalás</a>
   </header>
 
   <main>

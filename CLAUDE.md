@@ -100,7 +100,7 @@ All pages were checked at 360/390px with phone emulation. Keep these when changi
 - **No horizontal page scroll.** Wide content (tables) either scrolls inside its own wrapper or stacks. `/adatkezeles/` stacks table rows below 480px using `td[data-label]`, so new cells need a `data-label`.
 - **Tap targets ≥ ~44px tall.** Nav links, footer links, `.link`, and contact links outside running text get vertical padding. FAQ spacing is on `summary`, not `details`, so the whole row is tappable. Links inside sentences are exempt.
 - **Text ≥ 11px.** Body text is 15px. Only the uppercase `.eyebrow` (11px) and `.brand small` (10px) go lower.
-- **Main page header:** `.top` contact bar hidden (details are repeated in `#kapcsolat`). The nav is one scrollable row with no visible scrollbar, and the nav "Időpontfoglalás" button is hidden because the call bar replaces it.
+- **Main page header:** `.top` contact bar hidden (details are repeated in `#kapcsolat`). The "Időpontfoglalás" button (online booking, Minup) sits outside `<nav>`, next to the brand on the first row; the nav wraps below as one scrollable row with no visible scrollbar.
 - **Sticky `.callbar`** (CSS-only, `position: fixed`, safe-area padding) on `/` and `/masszazs-zuglo/`. `body` gets `padding-bottom: 76px` so it never covers the footer.
 - **Hero:** on `/` the photo comes first (`order: -1`, 4:3 crop). On the landing page the text and call button stay first. The "Rólam"/"Ki vagyok?" photo uses a 4:3 crop on phones (`object-position: 50% 30%`), which also hides the bars baked into the image.
 - Every page sets `text-size-adjust: 100%` and has `:focus-visible` outlines for `a` and `summary`.
