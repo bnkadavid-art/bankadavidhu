@@ -40,7 +40,7 @@ Every page is a self-contained HTML file with its own inline CSS, copying the `:
 
 - **`/`** (`public/index.html`): main site. Uses relative paths (`img/...`).
 - **`/masszazs-zuglo/`**: Google Ads landing page for the keyword **"masszázs Zugló"**.
-  - Its only goal is a phone call: no nav menu, a call button in the hero, under each price, in "Ki vagyok?" and in the final section, plus a CSS-only sticky call bar at ≤800px.
+  - Its goal is a booking, mainly by phone: no nav menu, a call button in the hero, under each price, in "Ki vagyok?" and in the final section, plus a CSS-only sticky call bar at ≤800px. Each call button has a secondary "Online foglalás" button (Minup) next to it; the header and the sticky bar stay phone-only.
   - `noindex`, so it doesn't compete with the homepage. Uses root-absolute paths (`/img/...`) because it sits in a subfolder.
   - Ads **final URL** must include the trailing slash: `https://www.bankadavid.hu/masszazs-zuglo/` (without it Cloudflare answers with a 307 redirect first).
   - Google Ads healthcare policy: keep the soft wording (*segíthet, támogatja, oldja*). Never claim cures or guaranteed results, and keep the medical disclaimer in the FAQ.
@@ -54,8 +54,10 @@ Every page is a self-contained HTML file with its own inline CSS, copying the `:
 - All visible text is **Hungarian** (`<html lang="hu">`). Keep new copy in Hungarian and match the existing tone (informal "te" form toward clients).
 - Don't reword the client's copy or the testimonials unless asked. They are the client's own text.
 - Contact details (address, phone, email, prices) appear in several places: the top bar, the booking section, the CTA `tel:` links and the JSON-LD block in `<head>` of `index.html`, **plus** the landing page, `/aszf/` (prices table, provider details) and `/adatkezeles/`. Update all of them together; `grep -r "19 000\|136 5368\|bnka" public/` finds them.
-- Social and map links: Facebook and Instagram are in every page footer, plus the `#kapcsolat` block and the JSON-LD `sameAs` on `/`. The Google Maps link points to the business's Maps place (top bar and `#kapcsolat` on `/`, the landing page, and the e-book's last page). Online booking is Minup (`app.minup.io/book/banka-david-masszazs`), linked from the `/` header button.
-- The **e-book** in `ebook/` repeats the prices and contact details too (closing section of its `.html` and `.md`). Update it as well, then rebuild its PDF: `grep -r "19 000\|136 5368\|bnka" public/ ebook/` covers both. See `ebook/*/CLAUDE.md`.
+- Social and map links: Facebook, Instagram and YouTube (`youtube.com/channel/UCJ8nyAFtWx4066i8Mqi8Eog`) are in every page footer, plus the `#kapcsolat` block and the JSON-LD `sameAs` on `/`. The Google Maps link is the short place link `https://maps.app.goo.gl/JvGfcpnZ1qeKUcAP6` (top bar and `#kapcsolat` on `/`, the landing page). The e-book's last page still has the older long Maps URL.
+- Booking: phone (`tel:`) or online via Minup (`app.minup.io/book/banka-david-masszazs`, `target="_blank"`). On `/` Minup is the header "Időpontfoglalás" button, and every "Időpontot egyeztetek" CTA (hero, `#arak`, `#kapcsolat`) is an `.actions` pair: phone `.btn` + `.btn.btn-outline` "Online foglalás". The landing page does the same (see above).
+- QR codes: `#kapcsolat` on `/` and the final section of the landing page show two QR codes (`.qr`): online booking (`img/qrcode-idopontfoglalo-480.png`, a 480px copy of the 2295px original) and Google Maps (`img/qrcode-gmaps.png`). Each is also a link. They are hidden at ≤800px (nobody scans their own phone screen). If the booking or Maps URL changes, the QR images must be regenerated too.
+- The **e-book** in `ebook/` repeats the prices and contact details too (closing section of its `.html` and `.md`). **Only touch the e-book (or any other document) when the owner explicitly asks**; when asked, update it, then rebuild its PDF: `grep -r "19 000\|136 5368\|bnka" public/ ebook/` covers both. See `ebook/*/CLAUDE.md`.
 
 ## Analytics & consent
 

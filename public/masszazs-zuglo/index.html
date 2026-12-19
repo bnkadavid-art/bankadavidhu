@@ -76,6 +76,8 @@
     }
     .btn:hover { opacity: .82; }
     .btn-light { background: var(--paper); color: var(--ink); }
+    .btn-outline { background: transparent; color: var(--olive); box-shadow: inset 0 0 0 1px var(--olive); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
     /* ---------- Fejléc ---------- */
     header {
@@ -272,6 +274,10 @@
       align-items: end;
     }
     .final address { font-style: normal; }
+    .final .btn-outline { color: var(--paper); box-shadow: inset 0 0 0 1px var(--paper); }
+    .qr { display: flex; gap: 24px; margin-bottom: 28px; }
+    .qr a { display: block; width: 132px; font-size: 12px; text-align: center; }
+    .qr img { display: block; width: 132px; height: 132px; padding: 8px; background: #fff; margin-bottom: 10px; }
     .link {
       display: flex;
       justify-content: space-between;
@@ -315,6 +321,8 @@
       .review-grid small { font-size: 12px; }
       .brand small { font-size: 10px; }
       .link { font-size: 13px; padding-bottom: 10px; }
+      /* QR codes are for scanning from a computer screen; on a phone the buttons/links do the job */
+      .qr { display: none; }
       footer { font-size: 13px; gap: 4px 20px; padding-top: 14px; padding-bottom: 14px; }
       footer a { display: inline-block; padding: 12px 0; }
       footer nav { row-gap: 0; }
@@ -366,8 +374,11 @@
           <span>60 perc · <strong>19 000 Ft</strong></span>
           <span>90 perc · <strong>25 000 Ft</strong></span>
         </div>
-        <a class="btn" href="tel:+36301365368">Hívj most: +36 30 136 5368</a>
-        <span class="cta-note">Időpont-egyeztetés telefonon · 1141 Budapest, Szugló utca 125 D</span>
+        <div class="actions">
+          <a class="btn" href="tel:+36301365368">Hívj most: +36 30 136 5368</a>
+          <a class="btn btn-outline" href="https://app.minup.io/book/banka-david-masszazs" target="_blank" rel="noopener">Online foglalás</a>
+        </div>
+        <span class="cta-note">Időpont-egyeztetés telefonon vagy online · 1141 Budapest, Szugló utca 125 D</span>
       </div>
       <img src="/img/hero.webp"
            srcset="/img/hero-720.webp 720w, /img/hero-800.webp 800w, /img/hero.webp 1086w"
@@ -449,14 +460,20 @@
           <h3>Teljes testes masszázs</h3>
           <strong>19 000 Ft</strong>
           <p>Személyre szabott, teljes testes kezelés.</p>
-          <a class="btn" href="tel:+36301365368">Időpontot kérek</a>
+          <div class="actions">
+            <a class="btn" href="tel:+36301365368">Időpontot kérek</a>
+            <a class="btn btn-outline" href="https://app.minup.io/book/banka-david-masszazs" target="_blank" rel="noopener">Online foglalás</a>
+          </div>
         </article>
         <article class="price">
           <span class="eyebrow">90 perc</span>
           <h3>Teljes testes masszázs</h3>
           <strong>25 000 Ft</strong>
           <p>Több idő az egyes területek alaposabb kezelésére.</p>
-          <a class="btn" href="tel:+36301365368">Időpontot kérek</a>
+          <div class="actions">
+            <a class="btn" href="tel:+36301365368">Időpontot kérek</a>
+            <a class="btn btn-outline" href="https://app.minup.io/book/banka-david-masszazs" target="_blank" rel="noopener">Online foglalás</a>
+          </div>
         </article>
       </div>
     </section>
@@ -489,7 +506,10 @@
         <h2>Banka Dávid</h2>
         <p>Okleveles Yumeiho masszázsterapeuta vagyok. Szakmai utamat svédmasszőrként kezdtem, és több éven át ezen a területen dolgoztam.</p>
         <p>Célom, hogy a kezelés ne csupán pillanatnyi megkönnyebbülést nyújtson, hanem hosszabb távon is támogassa a szabadabb mozgást és a jobb közérzetet.</p>
-        <a class="btn" href="tel:+36301365368">Hívj most: +36 30 136 5368</a>
+        <div class="actions">
+          <a class="btn" href="tel:+36301365368">Hívj most: +36 30 136 5368</a>
+          <a class="btn btn-outline" href="https://app.minup.io/book/banka-david-masszazs" target="_blank" rel="noopener">Online foglalás</a>
+        </div>
       </div>
     </section>
 
@@ -522,12 +542,25 @@
       <div>
         <span class="eyebrow">Időpontfoglalás</span>
         <h2>Idő magadra.</h2>
-        <p>A kezelések előzetes telefonos bejelentkezéssel vehetők igénybe.</p>
-        <a class="btn btn-light" href="tel:+36301365368">+36 30 136 5368</a>
+        <p>A kezelések előzetes bejelentkezéssel vehetők igénybe: telefonon vagy online időpontfoglalással.</p>
+        <div class="actions">
+          <a class="btn btn-light" href="tel:+36301365368">+36 30 136 5368</a>
+          <a class="btn btn-outline" href="https://app.minup.io/book/banka-david-masszazs" target="_blank" rel="noopener">Online foglalás</a>
+        </div>
       </div>
       <div>
+        <div class="qr">
+          <a href="https://app.minup.io/book/banka-david-masszazs" target="_blank" rel="noopener">
+            <img src="/img/qrcode-idopontfoglalo-480.png" width="480" height="480" loading="lazy" decoding="async" alt="QR-kód az online időpontfoglaláshoz">
+            Online időpontfoglalás
+          </a>
+          <a href="https://maps.app.goo.gl/JvGfcpnZ1qeKUcAP6">
+            <img src="/img/qrcode-gmaps.png" width="1320" height="1320" loading="lazy" decoding="async" alt="QR-kód a Google Térképhez">
+            Útvonal a térképen
+          </a>
+        </div>
         <address><strong>Banka Dávid</strong><br>1141 Budapest, Szugló utca 125 D</address>
-        <a class="link" href="https://www.google.com/maps/place/Banka+D%C3%A0vid+-+Massz%C3%A1zster%C3%A1pia+Zugl%C3%B3/@47.5228503,19.1230129,526m/data=!3m1!1e3!4m15!1m8!3m7!1s0x4741db6bd19977f1:0xc280bbcd7f1d3f4e!2sBudapest,+Szugl%C3%B3+u.+125D,+1141!3b1!8m2!3d47.522721!4d19.1231368!16s%2Fg%2F11rx8hphnd!3m5!1s0x4741db71be9d5d01:0x8f25c83a04f52871!8m2!3d47.522721!4d19.1231368!16s%2Fg%2F11_2flfyg4">Megnyitás térképen <span>→</span></a>
+        <a class="link" href="https://maps.app.goo.gl/JvGfcpnZ1qeKUcAP6">Megnyitás térképen <span>→</span></a>
       </div>
     </section>
   </main>
@@ -540,6 +573,7 @@
       <a href="/adatkezeles/">Adatkezelési tájékoztató</a>
       <a href="https://www.facebook.com/p/Massz%C3%A1zster%C3%A1pia-Banka-D%C3%A1vid-61587439470442/" target="_blank" rel="noopener">Facebook</a>
       <a href="https://www.instagram.com/bnka.david/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.youtube.com/channel/UCJ8nyAFtWx4066i8Mqi8Eog" target="_blank" rel="noopener">YouTube</a>
     </nav>
   </footer>
 
