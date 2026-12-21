@@ -5,7 +5,7 @@
     { "name": "01-cimlap", "type": "ai", "aspect": "A4", "prompt": "vertical top-down flat lay of a cork foam roller and two massage balls on a sage green yoga mat on light oak floor" },
     { "name": "02-eszkozok", "type": "ai", "aspect": "3:2", "prompt": "flat lay of self-massage tools arranged neatly on linen: smooth foam roller, small firm rubber ball, peanut-shaped double ball, soft spiky ball" },
     { "name": "03-technika-01..10", "type": "foto", "aspect": "4:3", "note": "Valódi fotók Dávidról, 10 technika: talp, vádli, comb külső és hátsó oldala, farizom, hát felső része, lapockák között, mellkas, alkar, nyak labdával. Generált kép itt nem ajánlott: a testhelyzetek pontatlanok lennének." },
-    { "name": "04-pihenes", "type": "ai", "aspect": "2:1", "prompt": "person lying on their back on a yoga mat resting after self-massage, arms relaxed at sides, top-down view, framed from the chin down" },
+    { "name": "04-pihenes", "type": "ai", "aspect": "2:1", "prompt": "a sage green yoga mat on a light oak floor with a cork foam roller and a neatly folded towel resting on it after a home workout, top-down view, no people" },
     { "name": "05-mikor-ne", "type": "svg", "aspect": "1:1", "note": "Ikonos lista: mikor ne hengerezz (friss sérülés, gyulladás, visszér, láz stb., a weboldal GYIK ellenjavallataival egyezően)." }
   ]
 }

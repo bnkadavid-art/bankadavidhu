@@ -61,11 +61,14 @@ if (args.batch) {
   fail('Használat: --prompt "..." --out fájl.jpg   VAGY   --batch promptok.json --outdir mappa');
 }
 
-let done = 0, skipped = 0;
+let done = 0, skipped = 0, failed = 0;
 for (const job of jobs) {
   if (!args.force && (await exists(job.out))) { skipped++; console.log(`kihagyva (létezik): ${job.out}`); continue; }
   if (args.dry) { console.log(`[dry] ${job.out}\n      seed=${job.seed}\n      ${job.prompt}\n`); continue; }
-  const { bytes, ext } = await generate(job.prompt, job.seed);
+  // Egy hibás kép (pl. a Cloudflare NSFW-szűrője) ne állítsa le a teljes köteget.
+  let r;
+  try { r = await generate(job.prompt, job.seed); } catch (e) { failed++; console.error(`HIBA: ${job.out}\n  ${e.message}`); continue; }
+  const { bytes, ext } = r;
   const out = job.out.replace(/\.\w+$/, `.${ext}`);
   await mkdir(dirname(resolve(out)), { recursive: true });
   await writeFile(out, bytes);
@@ -73,7 +76,8 @@ for (const job of jobs) {
   done++;
   console.log(`kész: ${out} (${Math.round(bytes.length / 1024)} KB)`);
 }
-console.log(`\nÖsszesen: ${done} generálva, ${skipped} kihagyva, ${jobs.length} feladat.`);
+console.log(`\nÖsszesen: ${done} generálva, ${skipped} kihagyva, ${failed} hibás, ${jobs.length} feladat.`);
+if (failed) process.exitCode = 1;
 
 async function generate(prompt, seed) {
   const url = `https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/ai/run/${MODEL}`;
@@ -91,18 +95,18 @@ async function generate(prompt, seed) {
       continue;
     }
     const type = res.headers.get('content-type') ?? '';
-    if (!res.ok) fail(`HTTP ${res.status}: ${await res.text()}`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}: ${await res.text()}`);
     if (type.includes('application/json')) {
       // flux-1-schnell: { result: { image: "<base64 JPEG>" }, success: true }
       const json = await res.json();
       const b64 = json?.result?.image;
-      if (!b64) fail(`Váratlan válasz: ${JSON.stringify(json).slice(0, 500)}`);
+      if (!b64) throw new Error(`Váratlan válasz: ${JSON.stringify(json).slice(0, 500)}`);
       return { bytes: Buffer.from(b64, 'base64'), ext: 'jpg' };
     }
     // Más modellek (pl. SDXL) nyers PNG-t adnak vissza.
     return { bytes: Buffer.from(await res.arrayBuffer()), ext: type.includes('png') ? 'png' : 'jpg' };
   }
-  fail('Túl sok újrapróbálás.');
+  throw new Error('Túl sok újrapróbálás.');
 }
 
 function seedFor(name, i) {

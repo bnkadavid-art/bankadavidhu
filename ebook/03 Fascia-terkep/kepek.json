@@ -1,0 +1,29 @@
+[
+ {
+  "src": "../Yumeiho kontra hagyomanyos masszazs/kepek/00-monogram.webp",
+  "out": "00-monogram.webp"
+ },
+ {
+  "src": "../Yumeiho kontra hagyomanyos masszazs/kepek/13-kezeloszoba.jpg",
+  "out": "99-kezeloszoba.jpg"
+ },
+ {
+  "src": "_generalt/01-cimlap-v2.jpg",
+  "out": "01-cimlap.jpg",
+  "cover": true
+ },
+ {
+  "src": "_generalt/02-nyak-v2.jpg",
+  "out": "02-nyak.jpg",
+  "aspect": "3:2",
+  "fx": 0.5,
+  "fy": 0.3
+ },
+ {
+  "src": "_generalt/04-otthon-v1.jpg",
+  "out": "04-otthon.jpg",
+  "aspect": "4:3",
+  "fx": 0.5,
+  "fy": 0.3
+ }
+]

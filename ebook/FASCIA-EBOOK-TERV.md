@@ -2,7 +2,7 @@
 
 Hét ingyenes e-könyv (lead magnet) a **Banka Dávid – Masszázsterápia | Zugló** hírlevélhez, a fascia témája köré építve. Az első e-könyv (`Yumeiho kontra hagyomanyos masszazs/`) mintájára készülnek: HTML → A4 PDF, magyarul, tegező formában, Dávid hangján (E/1).
 
-> **Állapot:** terv. A weboldal nem változik ezzel a tervvel. A képgenerálás a Cloudflare API beállítása után indítható (lásd „Képgenerálás”).
+> **Állapot (2026-12-21):** mind a 7 kötet elkészült **tervezetként** (szöveg, képek, ábrák, PDF), Dávid jóváhagyására vár. Részletek: „8. Elkészült”. A weboldal nem változott.
 
 ---
 
@@ -38,19 +38,23 @@ Hét ingyenes e-könyv (lead magnet) a **Banka Dávid – Masszázsterápia | Zu
 
 **Megjelenés** – az első e-könyv layout-specifikációja szerint (lásd `Yumeiho kontra hagyomanyos masszazs/CLAUDE.md`): A4, 20 mm margó, Lora + Inter, háttér `#F8F6F2`, szöveg `#242422`, doboz `#EDE8DF`, kiemelés `#6E5D4F`, lábléc „Banka Dávid — Masszázsterápia | Zugló” + oldalszám.
 
-**Fájlok kötetenként** (a meglévő mintára):
+**Fájlok kötetenként** (a megvalósítás szerint):
 
 ```
-ebook/<Kötet címe ékezet nélkül>/
+ebook/0N <Kötet címe ékezet nélkül>/
 ├─ CLAUDE.md             ← kötet-specifikus jegyzetek
-├─ <slug>.html           ← layout forrás
-├─ <slug>.md             ← ugyanaz szövegként (hírlevél, blog)
+├─ <slug>.html           ← forrás: csak ezt szerkeszd
+├─ <slug>.md             ← a HTML-ből generálva (hírlevél, blog)
 ├─ <slug>-banka-david.pdf
-├─ _generalt/            ← nyers AI képek + .json (prompt, seed) – forrás, ne szerkeszd
-├─ kepek/                ← vágott, végleges képek (NN-nev.jpg)
-├─ abrak/                ← SVG ábrák
-└─ _build/               ← prep/cover/build/render/sheet szkriptek (az első kötetből másolva)
+├─ kepek.json            ← melyik változat, milyen vágással
+├─ _generalt/            ← nyers AI képek + .json (prompt) – forrás, ne szerkeszd
+├─ kepek/                ← vágott, végleges képek
+└─ abrak/                ← SVG ábrák (generálva)
+
+ebook/_tools/            ← közös: sablon/ebook.css, build/ szkriptek, cf-image.mjs, promptok/
 ```
+
+A kötetenkénti `_build/` helyett egy közös eszközkészlet van (`_tools/README.md`): egy stíluslap, egy ábragenerátor és egy build-szkript mind a hét kötetre, így a sorozat egységes marad. A `.md` a HTML-ből generálódik, így a kettő mindig egyezik.
 
 **Képek – háromféle forrás**
 - `ai`: Cloudflare Workers AI-jal generált hangulatképek (szoba, kezek, tárgyak, hátulról látott emberek).
@@ -93,6 +97,8 @@ node cf-image.mjs --batch promptok/01-mi-az-a-fascia.json --outdir "../<kötet m
 - A már létező fájlokat kihagyja (nem fizetsz kétszer); `--force` felülír.
 - Minden kép mellé `.json` kerül (prompt, seed, modell), így bármelyik reprodukálható.
 - Mennyiség: összesen **27 AI kép**, 3 változattal ~81 generálás. A Workers AI-nak van ingyenes napi kerete; az aktuális díjakat a Cloudflare Workers AI árazási oldalán ellenőrizd az első köteg előtt.
+- A `flux-1-schnell` nem fogad `seed`-et, ezért a változatok véletlenek (a `.json`-ban `seed: null`). A Cloudflare NSFW-szűrője néha letilt ártalmatlan promptokat is („bare back”, „lying on their back”); ilyenkor a szkript továbblép, a promptot át kell fogalmazni.
+- Borító: a négyzetes kép az oldal alsó részére kerül, felette papírszín és beégetett átmenet a címnek (`_tools/build/kepek.mjs`), így nem kell oldalról vágni.
 - Felbontás: a 1024×1024-es kép A4 borítóra vágva ~720×1024 px – képernyőn jó, nyomtatásra kevés. Ha nyomtatott változat is kell, borítóhoz nagyobb felbontású modellt próbálj (nézd meg a Workers AI modellkatalógust).
 - A promptok angolul vannak, mert a FLUX modellek angolul pontosabbak.
 
@@ -244,8 +250,31 @@ node cf-image.mjs --batch promptok/01-mi-az-a-fascia.json --outdir "../<kötet m
 
 ---
 
-## Indítás később
+## 8. Elkészült (2026-12-21)
 
-A Cloudflare beállítás után elég ennyit mondani Claude-nak:
+| # | Mappa | Oldal | PDF | Plusz |
+|---|---|---|---|---|
+| 1 | `01 Mi az a fascia/` | 14 | 1,1 MB | |
+| 2 | `02 Ulomunka es a fascia/` | 12 | 1,0 MB | `hirlevel-7-nap.md` (7 e-mail) |
+| 3 | `03 Fascia-terkep/` | 12 | 1,2 MB | |
+| 4 | `04 Onmasszazs labdaval es hengerrel/` | 12 | 0,9 MB | |
+| 5 | `05 Sportolok es a fascia/` | 10 | 1,1 MB | |
+| 6 | `06 Stressz a testben/` | 10 | 1,0 MB | |
+| 7 | `07 Fascia-mitoszok/` | 9 | 0,7 MB | `posztok.md` (10 poszt) |
 
-> „Kezdjük az 1. fascia e-könyvet a `ebook/FASCIA-EBOOK-TERV.md` alapján: előbb egy próbakép, aztán a szöveg.”
+- 50 AI kép (2 változat képenként, kézzel válogatva; minden terapeutás képen férfi kéz), 44 SVG ábra (`_tools/build/abrak.mjs`).
+- Mind a hét PDF oldalanként átnézve: nincs árva oldal, az ő/ű rendben, a lábléc minden oldalon (a borító kivételével), a záróoldal linkjei (Maps, telefon, e-mail, Minup) működnek. Az árak és elérhetőségek egyeznek a weboldallal.
+- A sorozatajánló lánc: 1→2→3→4→5→6→7→1.
+
+**Eltérések a tervtől**
+- **Valódi fotók helyett piktogramok.** A 4. kötet 10 technikája és a 2. kötet labdás gyakorlata egyelőre egységes stílusú SVG piktogramot kap. A fotózás után a képek a `kepek.json`-on át cserélhetők (lásd a 4. kötet `CLAUDE.md`-jét).
+- **Rövidebb kötetek.** A 4., 5. és 6. kötet 10–12 oldal a tervezett 12–20 helyett: a tartalom teljes, a képek kisebbek, hogy ne maradjon árva oldal. A 4. kötet a fotókkal valószínűleg 14–16 oldalra nő.
+- **A 3. kötet térképei** oldalpár helyett egy-egy oldalon vannak (térkép felül, a négy blokk alatta), így közösségimédia-posztként is egyben kivághatók.
+- **A 7. kötet** két mítoszt tesz egy oldalra (10 oldal helyett 5); a poszt-szövegek külön fájlban vannak (`posztok.md`), nem a `.md` végén.
+- **A sorozat számozása:** a borítókon „Fascia-sorozat 1–7.”; a Yumeiho e-könyv külön áll (a 2. stratégiai pont „1. kötet” elnevezése helyett, hogy ne legyen két 1. kötet).
+
+**Kiadás előtt még kell**
+- Dávid átnézi és jóváhagyja mind a hét kötetet, különösen a 6.-at (stressz) és a 3. kötet „ahonnan eredhet” részeit.
+- A `bnka.david@gmail.com` cím ellenőrzése (lásd 7. pont).
+- A 6. kötetben szereplő Lelki Elsősegély-szám (116-123) ellenőrzése kiadás előtt.
+- A 7. pont többi nyitott kérdése (terjesztés, hírlevél-szolgáltató, fotózás) változatlanul nyitott.

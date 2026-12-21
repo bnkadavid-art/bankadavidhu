@@ -18,7 +18,10 @@ public/                 ← everything served to visitors (Wrangler assets direc
 ├─ favicon.ico
 └─ img/                 ← photos (WebP), logo, apple-touch-icon, og-image
 ebook/                  ← newsletter lead-magnet e-books (not deployed)
-└─ Yumeiho kontra hagyomanyos masszazs/   ← HTML → A4 PDF, own CLAUDE.md
+├─ Yumeiho kontra hagyomanyos masszazs/   ← HTML → A4 PDF, own CLAUDE.md
+├─ FASCIA-EBOOK-TERV.md                   ← plan + status of the 7-volume fascia series
+├─ 01 … 07 <title>/                       ← fascia volumes (drafts), each with its own CLAUDE.md
+└─ _tools/                                ← shared fascia toolchain: CSS, build, SVG, AI images (README.md)
 wrangler.jsonc          ← Cloudflare Workers static-assets config (assets + routes)
 CLAUDE.md, README.md    ← repo docs (not deployed)
 ```

@@ -1,0 +1,43 @@
+[
+ {
+  "src": "../Yumeiho kontra hagyomanyos masszazs/kepek/00-monogram.webp",
+  "out": "00-monogram.webp"
+ },
+ {
+  "src": "../Yumeiho kontra hagyomanyos masszazs/kepek/13-kezeloszoba.jpg",
+  "out": "99-kezeloszoba.jpg"
+ },
+ {
+  "src": "_generalt/01-cimlap-v2.jpg",
+  "out": "01-cimlap.jpg",
+  "cover": true
+ },
+ {
+  "src": "_generalt/02-gornyedes-v1.jpg",
+  "out": "02-gornyedes.jpg",
+  "aspect": "3:2",
+  "fx": 0.5,
+  "fy": 0.1
+ },
+ {
+  "src": "_generalt/04-asztal-v2.jpg",
+  "out": "04-asztal.jpg",
+  "aspect": "3:2",
+  "fx": 0.5,
+  "fy": 0.6
+ },
+ {
+  "src": "_generalt/05-szunet-v2.jpg",
+  "out": "05-szunet.jpg",
+  "aspect": "4:3",
+  "fx": 0.5,
+  "fy": 0.35
+ },
+ {
+  "src": "_generalt/06-seta-v1.jpg",
+  "out": "06-seta.jpg",
+  "aspect": "2:1",
+  "fx": 0.5,
+  "fy": 0.6
+ }
+]
