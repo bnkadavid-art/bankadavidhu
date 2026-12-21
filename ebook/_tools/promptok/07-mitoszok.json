@@ -1,0 +1,10 @@
+{
+  "ebook": "Fascia-mítoszok: 10 tévhit, amit érdemes elengedni",
+  "style": "editorial photograph, soft natural window light, warm muted earth tones of beige, warm brown and deep olive, calm minimal composition, shallow depth of field, subtle film grain, no text, no letters, no logos, no watermark, no tattoos, no jewelry",
+  "images": [
+    { "name": "01-cimlap", "type": "ai", "aspect": "A4", "prompt": "vertical minimalist still life, a single massage ball on a white linen sheet with strong soft side light and a long shadow" },
+    { "name": "02-mitosz-01..10", "type": "svg", "aspect": "1:1", "note": "10 kis ikon, mítoszonként egy (azonos vonalvastagság, barna #6E5D4F)." },
+    { "name": "03-finom-nyomas", "type": "ai", "aspect": "3:2", "prompt": "close-up of a male massage therapist's gentle masculine hands applying light, slow pressure to a client's forearm on a linen sheet, no faces" },
+    { "name": "04-henger-vs-kez", "type": "ai", "aspect": "2:1", "prompt": "split composition: on the left a foam roller on a yoga mat, on the right a male massage therapist's open masculine hands resting on a linen sheet, same warm light, no faces" }
+  ]
+}

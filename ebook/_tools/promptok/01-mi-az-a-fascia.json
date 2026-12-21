@@ -1,0 +1,13 @@
+{
+  "ebook": "Mi az a fascia, és miért érzed, hogy be vagy állva?",
+  "style": "editorial photograph, soft natural window light, warm muted earth tones of beige, warm brown and deep olive, calm minimal composition, shallow depth of field, subtle film grain, no text, no letters, no logos, no watermark, no tattoos, no jewelry",
+  "images": [
+    { "name": "01-cimlap", "type": "ai", "aspect": "A4", "prompt": "vertical composition, close-up of a male massage therapist's large masculine hands resting gently on a client's upper back, short clean unpolished nails, warm beige linen sheet, warm wooden treatment room, golden afternoon light, earthy palette of beige, warm brown and olive, view from above, faces not visible" },
+    { "name": "02-pulover", "type": "ai", "aspect": "3:2", "prompt": "macro photograph of a loosely knitted beige wool sweater being gently pulled at one corner, the interconnected web of fibers stretching across the fabric" },
+    { "name": "03-halo", "type": "svg", "aspect": "3:4", "note": "Testsziluett finom, összefüggő vonalhálóval: a fascia mint a teljes testet átszövő hálózat." },
+    { "name": "04-ulo-munka", "type": "ai", "aspect": "4:3", "prompt": "person sitting at a desk in a quiet home office seen from behind, rolling stiff shoulders, laptop, late afternoon light, face not visible" },
+    { "name": "05-lancok", "type": "svg", "aspect": "3:4", "note": "Feszültségláncok: váll ↔ csípő ↔ talp, nyilakkal (miért máshol érzed, mint ahol kezdődik)." },
+    { "name": "06-kezeles", "type": "ai", "aspect": "2:1", "prompt": "close crop of a male massage therapist's masculine hands working slowly along a client's shoulder blade on a floor massage mat, linen, no faces" },
+    { "name": "07-kezeloszoba", "type": "reuse", "aspect": "4:1", "note": "Az első e-könyv kepek/13-kezeloszoba.jpg képe (zárófejezet)." }
+  ]
+}

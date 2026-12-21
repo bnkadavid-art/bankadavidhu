@@ -1,0 +1,10 @@
+{
+  "ebook": "Fascia-térkép: hol kezdődik valójában a fájdalom?",
+  "style": "editorial photograph, soft natural window light, warm muted earth tones of beige, warm brown and deep olive, calm minimal composition, shallow depth of field, subtle film grain, no text, no letters, no logos, no watermark, no tattoos, no jewelry",
+  "images": [
+    { "name": "01-cimlap", "type": "ai", "aspect": "A4", "prompt": "vertical composition, artistic photograph of a person's bare upper back with soft shadows of fine flowing lines like a topographic map falling across the skin, seen from behind, head out of frame" },
+    { "name": "02-nyak", "type": "ai", "aspect": "3:2", "prompt": "person seen from behind holding the back of their stiff neck with one hand, sitting on a sofa, warm lamp light, face not visible" },
+    { "name": "03-terkep-1..6", "type": "svg", "aspect": "3:4", "note": "6 térkép (elöl/hátul sziluett, kiemelt láncok): 1) merev nyak → mellkas, lapockák; 2) derék → csípő, comb hátsó oldala; 3) váll → kar, alkar; 4) térd → comb, csípő; 5) talp → vádli, hátsó lánc; 6) állkapocs → nyak, vállöv." },
+    { "name": "04-otthon", "type": "ai", "aspect": "4:3", "prompt": "person gently stretching the side of their body next to a sofa at home, seen from behind, relaxed, soft daylight, face not visible" }
+  ]
+}

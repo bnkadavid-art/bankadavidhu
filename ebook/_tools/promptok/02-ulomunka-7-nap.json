@@ -1,0 +1,13 @@
+{
+  "ebook": "Ülőmunka és a fascia: 7 nap a hátad kedvéért",
+  "style": "editorial photograph, soft natural window light, warm muted earth tones of beige, warm brown and deep olive, calm minimal composition, shallow depth of field, subtle film grain, no text, no letters, no logos, no watermark, no tattoos, no jewelry",
+  "images": [
+    { "name": "01-cimlap", "type": "ai", "aspect": "A4", "prompt": "vertical composition, office worker standing up from a desk and stretching both arms overhead, seen from behind, bright apartment window, plants, face not visible" },
+    { "name": "02-gornyedes", "type": "ai", "aspect": "3:2", "prompt": "person hunched over a laptop at a kitchen table, side view, face turned away from camera, rounded upper back, soft evening light" },
+    { "name": "03-nap1..nap7", "type": "svg", "aspect": "1:1", "note": "7 egyszerű piktogram a napi gyakorlatokhoz (labda a falnál, mellkasnyitás, légzés, csípőhajlító-nyújtás, nyak, talp-labda, séta)." },
+    { "name": "04-asztal", "type": "ai", "aspect": "3:2", "prompt": "ergonomic home desk setup, laptop raised on a wooden stand, separate keyboard, simple chair, plant, natural light, no people" },
+    { "name": "05-szunet", "type": "ai", "aspect": "4:3", "prompt": "person standing by an open window holding a glass of water during a work break, seen from behind, relaxed shoulders, morning light" },
+    { "name": "06-seta", "type": "ai", "aspect": "2:1", "prompt": "person walking alone on a leafy European city park path in autumn, seen from behind, golden light, wide shot" },
+    { "name": "07-labda-fal", "type": "foto", "aspect": "3:4", "note": "Valódi fotó: Dávid bemutatja a labdás gyakorlatot a falnál." }
+  ]
+}

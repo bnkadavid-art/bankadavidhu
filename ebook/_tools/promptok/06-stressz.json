@@ -1,0 +1,12 @@
+{
+  "ebook": "Stressz a testben: a fascia és az idegrendszer kapcsolata",
+  "style": "editorial photograph, soft natural window light, warm muted earth tones of beige, warm brown and deep olive, calm minimal composition, shallow depth of field, subtle film grain, no text, no letters, no logos, no watermark, no tattoos, no jewelry",
+  "images": [
+    { "name": "01-cimlap", "type": "ai", "aspect": "A4", "prompt": "vertical composition, person sitting by a window holding a warm cup of tea with relaxed shoulders, side view, face mostly in soft shadow, misty morning outside" },
+    { "name": "02-feszultseg", "type": "ai", "aspect": "3:2", "prompt": "close-up of a tense hand gripping a pen over papers on a desk late in the evening, desk lamp light, no face" },
+    { "name": "03-rekeszizom", "type": "svg", "aspect": "3:4", "note": "Egyszerű ábra: a rekeszizom be- és kilégzéskor, a has és a bordák mozgása." },
+    { "name": "04-allkapocs", "type": "svg", "aspect": "1:1", "note": "Állkapocs, nyak és vállöv kapcsolata, pontokkal a 3 rövid rutinhoz." },
+    { "name": "05-hasi-legzes", "type": "ai", "aspect": "2:1", "prompt": "person lying on their back on a blanket with both hands resting on the belly, breathing calmly, top-down view, framed from the chin down" },
+    { "name": "06-este", "type": "ai", "aspect": "4:1", "prompt": "calm bedroom in the evening with a warm bedside lamp, folded wool blanket and a book on the bed, no people, wide panoramic shot" }
+  ]
+}

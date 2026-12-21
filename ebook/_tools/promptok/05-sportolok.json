@@ -1,0 +1,12 @@
+{
+  "ebook": "Futók, edzők, hétvégi sportolók: fascia és regeneráció",
+  "style": "editorial photograph, soft natural window light, warm muted earth tones of beige, warm brown and deep olive, calm minimal composition, shallow depth of field, subtle film grain, no text, no letters, no logos, no watermark, no tattoos, no jewelry",
+  "images": [
+    { "name": "01-cimlap", "type": "ai", "aspect": "A4", "prompt": "vertical composition, close-up of a runner's hands tying running shoe laces on a park path at sunrise, dew on the grass" },
+    { "name": "02-futo", "type": "ai", "aspect": "2:1", "prompt": "runner on an autumn park path seen from behind in mid-stride, slight motion blur, early morning mist" },
+    { "name": "03-edzoterem", "type": "ai", "aspect": "3:2", "prompt": "quiet gym corner with a kettlebell, a folded towel and a water bottle on a wooden floor, window light, no people" },
+    { "name": "04-ciklus", "type": "svg", "aspect": "1:1", "note": "Körkörös diagram: terhelés → fáradás → regeneráció → alkalmazkodás; hol segíthet a masszázs és az önmasszázs." },
+    { "name": "05-hengerezes", "type": "ai", "aspect": "4:3", "prompt": "close-up of an athlete's calf resting on a foam roller on a park bench after a run, running shoes, no face" },
+    { "name": "06-kezeles", "type": "ai", "aspect": "3:2", "prompt": "close crop of a male massage therapist's masculine hands working on an athlete's calf on a treatment mat, linen sheet, no faces" }
+  ]
+}
