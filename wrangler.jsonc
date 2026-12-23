@@ -2,7 +2,7 @@
   "name": "bankadavidhu",
   "compatibility_date": "2026-12-15",
   "assets": {
-    "directory": "./public"
+    "directory": "."
   },
   "routes": [
     { "pattern": "www.bankadavid.hu", "custom_domain": true },
