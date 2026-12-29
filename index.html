@@ -24,7 +24,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="preload" as="image" href="img/hero.webp" imagesrcset="img/hero-720.webp 720w, img/hero-800.webp 800w, img/hero.webp 1086w" imagesizes="(max-width:800px) 100vw, 46vw" fetchpriority="high">
+  <link rel="preload" as="image" href="img/banka-david-fejkezeles.webp" fetchpriority="high">
   <link rel="preload" href="fonts/playfair-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="fonts/fonts.css">
@@ -176,7 +176,23 @@
       object-fit: cover;
       display: block;
     }
-    .hero img { object-position: 50% 55%; }
+    .hero img { object-position: 50% 10%; }
+
+    .audience { padding: clamp(36px, 5vw, 76px) 7%; background: #f7f4ed; }
+    .audience h2 { font-size: clamp(32px, 3.4vw, 52px); text-wrap: balance; }
+    .situations { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3vw; margin-top: 32px; }
+    .situations article { border-top: 1px solid #b5a99a; padding-top: 18px; }
+    .situations h3 { font-size: clamp(23px, 1.95vw, 30px); }
+    .situations p { margin: 10px 0 0; }
+    .audience > p { margin: 28px 0 0; color: var(--brown); font-weight: 500; }
+    @media (max-width: 1050px) {
+      .situations { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .situations { grid-template-columns: 1fr; gap: 16px; margin-top: 22px; }
+      .situations article { padding-top: 14px; }
+      .situations p { margin-top: 6px; }
+    }
 
     /* ---------- Rólam ---------- */
     .about {
@@ -186,36 +202,41 @@
       padding: 80px 8%;
       align-items: start;
     }
-    .about .photo { height: auto; aspect-ratio: 3 / 4; max-height: 740px; }
+    .about .photo { height: auto; aspect-ratio: 1199 / 1312; max-height: 740px; object-position: 50% 15%; }
 
     /* ---------- Kezelések ---------- */
     .services { background: var(--brown); color: var(--paper); padding: 85px 8%; }
     .unified {
       display: grid;
-      grid-template-columns: .9fr 1fr 1fr;
+      grid-template-columns: 1.25fr 1fr;
       gap: 28px;
       align-items: start;
       margin-top: 45px;
     }
-    .unified h3 { font-size: clamp(25px, 2.7vw, 38px); }
-    .unified img { width: 100%; height: auto; aspect-ratio: 4 / 4.5; object-fit: cover; }
+    .unified p:first-child { margin-top: 0; }
 
-    /* ---------- Yumeiho ---------- */
+    .unified img { width: 100%; height: auto; max-width: 440px; justify-self: center; }
+
+    /* ---------- Módszereim ---------- */
     .detail {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8%;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 42px 8%;
       padding: 90px 8%;
-      align-items: start;
+      overflow-wrap: anywhere;
     }
-    .detail ul { padding-left: 18px; line-height: 2; }
-    .detail h3 { margin-top: 30px; }
-    .method-photo {
-      width: 100%;
-      height: auto;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-      margin-top: 20px;
+    .detail > .methods-title { grid-column: 1 / -1; }
+    .methods-title p { max-width: 68ch; font-size: clamp(18px, 1.5vw, 22px); font-weight: 500; }
+    .detail p:last-child { margin-bottom: 0; }
+    .between { padding: clamp(44px, 6vw, 88px) 8%; background: #e2d9c9; }
+    .between h2 { max-width: 25ch; text-wrap: balance; }
+    .between p { max-width: 72ch; }
+    .between blockquote {
+      margin: 32px 0 0;
+      max-width: 44ch;
+      color: var(--brown);
+      font: 400 clamp(23px, 2.4vw, 36px)/1.35 'Playfair Display', Georgia, serif;
+      text-wrap: balance;
     }
 
     /* ---------- A kezelés menete ---------- */
@@ -231,17 +252,16 @@
       gap: 8%;
       padding: 85px 8%;
     }
-    .price {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      border-top: 1px solid #b5a99a;
-      padding: 25px 0;
-    }
-    .price h3 { font-size: 25px; margin-top: 8px; }
-    .price strong { font-size: 24px; white-space: nowrap; font-weight: 400; }
-    .prices .actions { margin-top: 18px; }
+    .prices { row-gap: 32px; }
+    .price { border-top: 1px solid #b5a99a; padding: 26px 0; }
+    .price .eyebrow { display: block; color: var(--brown); margin-bottom: 12px; }
+    .price h3 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 25px; }
+    .price strong { font: 400 24px 'DM Sans', sans-serif; white-space: nowrap; }
+    .phone-contact summary { cursor: pointer; min-height: 44px; padding: 11px 0; font-weight: 500; }
+    .phone-contact a { display: inline-block; padding: 10px 0; font-size: 19px; text-decoration: underline; text-underline-offset: 4px; }
+    .first-visit { grid-column: 1 / -1; padding: clamp(20px, 4vw, 40px); background: #e2d9c9; }
+    .first-visit h3 { font-size: 26px; }
+    .first-visit p { max-width: 78ch; margin: 12px 0 0; }
 
     .faq details { border-top: 1px solid #b5a99a; }
     .faq details:last-child { border-bottom: 1px solid #b5a99a; }
@@ -303,8 +323,9 @@
       padding: 85px 8%;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8%;
+      gap: 40px 8%;
     }
+    .room-photo { grid-column: 1 / -1; width: 100%; height: auto; display: block; }
     .booking .btn { background: var(--paper); color: var(--ink); }
     .booking .btn-outline { background: transparent; color: var(--paper); box-shadow: inset 0 0 0 1px var(--paper); }
     .qr { display: flex; gap: 24px; margin-top: 36px; }
@@ -330,6 +351,9 @@
       header { flex-wrap: wrap; }
     }
 
+    @media (max-width: 800px) {
+      .unified { grid-template-columns: 1fr; }
+    }
     @media (max-width: 800px) {
       /* Compact header: contact bar is repeated in #kapcsolat; booking button sits next to the brand, nav wraps below */
       .top { display: none; }
@@ -367,17 +391,15 @@
       .hero-copy { padding: 36px 7% 48px; }
       h1 { font-size: clamp(38px, 10.5vw, 56px); }
       /* Photo first on phones, landscape crop so the headline stays close */
-      .hero img { order: -1; height: auto; aspect-ratio: 4 / 3; }
+      .hero img { order: -1; height: auto; aspect-ratio: 9 / 10; }
 
       /* Landscape crop: halves the height and cuts off the bars baked into the photo */
-      .about .photo { aspect-ratio: 4 / 3; max-height: none; object-position: 50% 30%; }
+      .about .photo { aspect-ratio: 4 / 3; max-height: none; object-position: 50% 10%; }
 
       .services, .detail, .process, .about, .booking, .prices, .faq, .reviews {
         padding: 55px 7%;
       }
 
-      .unified { grid-template-columns: 1fr 1fr; }
-      .unified > div { grid-column: 1 / -1; }
 
       .review-grid { grid-template-columns: 1fr; }
       .price h3 { font-size: 21px; }
@@ -410,7 +432,6 @@
     @media (max-width: 480px) {
       .brand span { font-size: 20px; }
       .unified { gap: 12px; }
-      .unified img { aspect-ratio: 3 / 4; }
     }
     .audience { padding: clamp(36px, 5vw, 76px) 7%; background: #f7f4ed; }
     .audience h2 { font-size: clamp(32px, 3.4vw, 52px); text-wrap: balance; }
@@ -471,20 +492,40 @@
   <main>
     <section class="hero">
       <div class="hero-copy intro">
-        <span class="eyebrow">Masszázsterápia · Yumeiho alapú kezelés</span>
-        <h1>Szabadabb mozgás.<br>Könnyedebb mindennapok.</h1>
-        <p>Személyre szabott manuális kezelések a testi feszültségek oldásáért és a mozgásszervi egyensúly támogatásáért.</p>
+        <span class="eyebrow">Masszázsterápia · Yumeiho · Fascia</span>
+        <h1 style="text-wrap: balance">Hogy újra jól érezd magad a testedben.</h1>
+        <p>A masszázs során a Yumeiho, a mélyizom-masszázs és a fasciális kezelés technikáit kombinálom, figyelembe véve a tested egyéni szükségleteit.<br><br><strong>✓ Teljes egészében ruhában<br>✓ Egyéni állapotfelméréssel</strong></p>
         <div class="actions">
-          <a class="btn" href="tel:+36301365368">Időpontot egyeztetek</a>
-          <a class="btn btn-outline" href="https://app.minup.io/book/banka-david-masszazs" target="_blank" rel="noopener">Online foglalás</a>
+          <a class="btn" href="https://app.minup.io/book/banka-david-masszazs" target="_blank" rel="noopener">Online időpontfoglalás</a>
+          <a class="btn btn-outline" href="tel:+36301365368">Telefonos egyeztetés</a>
         </div>
       </div>
-      <img src="img/hero.webp"
-           srcset="img/hero-720.webp 720w, img/hero-800.webp 800w, img/hero.webp 1086w"
-           sizes="(max-width:800px) 100vw, 46vw"
-           width="1086" height="1448"
+      <img src="img/banka-david-fejkezeles.webp" width="1091" height="1442"
            fetchpriority="high"
-           alt="Ruhában végzett Yumeiho kezelés matracon">
+           alt="Banka Dávid a matracon fekvő vendég fejét tartja masszázs közben">
+    </section>
+
+    <section class="audience">
+      <h2>Mikor érdemes eljönnöd hozzám?</h2>
+      <div class="situations">
+        <article>
+          <h3>Ülőmunka</h3>
+          <p>A számítógép előtt vagy a volán mögött töltött órák után megfeszül a nyakad vagy a derekad.</p>
+        </article>
+        <article>
+          <h3>Fizikai munka</h3>
+          <p>Sokat emelsz, hajolsz vagy egész nap talpon vagy. Estére elfárad a hátad vagy a lábad.</p>
+        </article>
+        <article>
+          <h3>Sport</h3>
+          <p>Rendszeresen sportolsz, de két edzés között is feszesnek érzed az izmaidat.</p>
+        </article>
+        <article>
+          <h3>Stressz</h3>
+          <p>Már vége a munkának, mégis azon kapod magad, hogy felhúzod a vállad vagy összeszorítod az állkapcsod.</p>
+        </article>
+      </div>
+      <p>Akkor is szívesen látlak, ha egyszerűen csak szeretnél egy kis időt magadra.</p>
     </section>
 
     <section class="audience" aria-labelledby="panaszok">
@@ -506,93 +547,97 @@
 
     <section class="about" id="rolam">
       <div>
-        <img class="photo reveal-img" src="img/rolam.webp" width="612" height="658"
+        <img class="photo reveal-img" src="img/banka-david-portre.webp" width="1199" height="1312"
              loading="lazy" decoding="async"
-             alt="Banka Dávid masszázs közben">
+             alt="Banka Dávid portréja">
       </div>
       <div>
         <span class="eyebrow">01 / Rólam</span>
-        <h2 class="reveal">A test több, mint izmok és ízületek.</h2>
-        <p class="lead reveal">Banka Dávid vagyok, okleveles Yumeiho masszázsterapeuta.</p>
-        <p>Szakmai utamat svédmasszőrként kezdtem, és több éven át ezen a területen dolgoztam. Idővel egyre inkább foglalkoztatott, hogyan függ össze a test működése a lelki állapotunkkal.</p>
-        <p>Saját elakadásaim megértése vezetett a zen meditációhoz. Több elvonuláson vettem részt, és egy ideig zen templomban is éltem. Ezek a tapasztalatok, valamint a kétéves családállítói képzésem nagyban formálták azt a holisztikus szemléletet, amellyel ma az emberi testhez közelítek.</p>
-        <p>Hiszem, hogy testi és lelki állapotunk szorosan összefügg: a mindennapi stressz és megterhelés a testünkben is megjelenhet.</p>
-        <p>Célom, hogy a kezelés ne csupán pillanatnyi megkönnyebbülést nyújtson, hanem hosszabb távon is támogassa a szabadabb mozgást és a jobb közérzetet. Ehhez szükség szerint személyre szabott mozgási és életmódbeli javaslatokat is adok.</p>
+        <h2 class="reveal">Számomra a masszázs a figyelemmel kezdődik.</h2>
+        <p class="lead reveal">Banka Dávid vagyok, masszőr.</p>
+        <p>Svédmasszőrként kezdtem dolgozni. Idővel feltűnt, hogy bár a vendégeim a masszázs után megkönnyebbültek, sokan újra és újra ugyanazokkal a panaszokkal tértek vissza hozzám.</p>
+        <p>Egyre többet foglalkoztatott, mi állhat a visszatérő feszültségek hátterében, és mit tehetnék még értük.</p>
+        <p>Ez a kérdés vezetett el a Yumeihóhoz, majd az oktatóim által kidolgozott FasciaModum módszeréhez.</p>
+        <p>Az évek során a technikáim mellett a szemléletem is sokat változott. Ma már egy feszes váll vagy egy fájó derék esetén az is érdekel, hogyan mozog az ember, milyen munkát végez, és milyen fizikai vagy lelki terhelés éri a mindennapokban.</p>
+        <p>Az oktatóim tudása és emberi hozzáállása különösen nagy hatással volt rám. Tőlük tanultam meg, hogy sokszor többet ér egy jól megválasztott fogás, mint a nagyobb erőkifejtés.</p>
+        <p>Évek óta meditálok, ami a türelmemet és a figyelmemet is formálta.</p>
+        <p><strong>A kezelés során ugyanolyan fontos számomra, amit te érzel, mint amit én a kezemmel tapasztalok.</strong></p>
+        <p><strong>Szakmai háttér</strong><br>
+          Svédmasszőr<br>
+          Yumeiho – 3. dan<br>
+          FasciaModum – I. és II. szint</p>
       </div>
     </section>
 
     <section class="services" id="kezelesek">
       <span class="eyebrow">02 / Masszázsterápia</span>
-      <h2 class="reveal">Figyelem a test egészére.</h2>
+      <h2 class="reveal">Ahogyan dolgozom.</h2>
       <div class="unified">
         <div>
-          <h3>Yumeiho alapú masszázsterápia</h3>
-          <p>Testtartás-orientált manuális kezelés, amely a testet egységként szemléli. A nyújtások, kimozgatások és fasciális fogások egyetlen, személyre szabott kezelés részei.</p>
-          <a class="link" href="#yumeiho">A módszerről <span>→</span></a>
+          <p>Van, hogy egy feszesebb területhez egyetlen kezelés során háromszor-négyszer is visszatérek. Dolgozom rajta egy keveset, majd időt hagyok neki, és közben a test más területeivel foglalkozom.</p>
+          <p>Masszázs közben figyelem, hogyan változik a légzésed, az izmaid tónusa, mennyire szabadon mozdulnak az ízületeid, és mit érzek a kezem alatt. Ezek az apró változások segítenek eldönteni, hogyan folytassam a kezelést.</p>
+          <p>Fontos számomra, hogy a kezelés közben el tudj lazulni. A mélyebb fogások olykor intenzívebb érzéssel járhatnak, de az erősséget mindig a tested reakcióihoz és a visszajelzéseidhez igazítom.</p>
+          <p><strong>A masszázs során nem kell fájdalmat elviselned ahhoz, hogy eredményes legyen.</strong></p>
+          <a class="link" href="#yumeiho">A módszerekről <span>→</span></a>
         </div>
-        <img class="reveal-img" src="img/vall-nyak.webp"
-             srcset="img/vall-nyak-480.webp 480w, img/vall-nyak.webp 720w"
-             sizes="(max-width:480px) 45vw, (max-width:800px) 43vw, 28vw"
-             width="720" height="668"
-             loading="lazy" decoding="async"
-             alt="Váll és nyak kezelése">
-        <img class="reveal-img" src="img/hat.webp"
-             srcset="img/hat-720.webp 720w, img/hat.webp 1182w"
-             sizes="(max-width:480px) 45vw, (max-width:800px) 43vw, 28vw"
-             width="1182" height="1182"
-             loading="lazy" decoding="async"
-             alt="Manuális fogás a hát területén">
+        <img class="reveal-img" src="img/banka-david-hatmasszazs.webp"
+             width="1091" height="1442" loading="lazy" decoding="async"
+             alt="Banka Dávid a matracon fekvő vendég hátát masszírozza ruhán keresztül">
       </div>
     </section>
 
     <section class="detail" id="yumeiho">
-      <div>
-        <span class="eyebrow">03 / Yumeiho</span>
-        <h2 class="reveal">Egyensúly és mozgás.</h2>
-        <p>A Yumeiho egy keleti eredetű, testtartás-orientált manuális módszer, amely a testet egységként szemléli. Célja a mozgásszervi egyensúly támogatása, a felgyülemlett feszültségek oldása és a szabadabb mozgás elősegítése.</p>
-        <p>A kezelés ruhában történik, nyújtásokból, kimozgatásokból, mobilizációból és a mélyebb kötőszöveti rétegeket is érintő manuális fogásokból épül fel.</p>
-        <img class="method-photo reveal-img" src="img/kar-mobilizacio.webp"
-             srcset="img/kar-mobilizacio-800.webp 800w, img/kar-mobilizacio.webp 1254w"
-             sizes="(max-width:800px) 86vw, 38vw"
-             width="1254" height="1254"
-             loading="lazy" decoding="async"
-             alt="Kar mobilizációja kezelés közben">
+      <div class="methods-title">
+        <span class="eyebrow">03 / Módszereim</span>
+        <h2 class="reveal">Yumeiho és FasciaModum</h2>
+        <p>Nem kell ismerned a módszereket, és választanod sem kell közülük. Elég, ha elmondod, miért érkeztél, a többit nyugodtan rám bízhatod.</p>
       </div>
       <div>
-        <h3>Miben segíthet?</h3>
-        <ul>
-          <li>A testtartás támogatásában</li>
-          <li>A hát-, nyak- és deréktáji feszültségek oldásában</li>
-          <li>A mozgástartomány javításában</li>
-          <li>A regeneráció támogatásában</li>
-          <li>A merevség és izomfeszültség csökkentésében</li>
-        </ul>
-        <h3 id="fascia">A kötőszövet szerepe a kezelésben</h3>
-        <p>A fascia a test kötőszöveti hálózatának része. A Yumeiho alapú kezelés során alkalmazott fasciális fogások a kötőszöveti feszültségek oldását és a mozgás komfortját célozzák. Ezek nem külön szolgáltatást jelentenek, hanem a személyre szabott kezelés részét képezik.</p>
+        <h3>Yumeiho</h3>
+        <p>A Yumeiho a testet összefüggő rendszerként szemléli. Eszköztárába különböző masszázsfogások, nyújtások és ízületi kimozgatások tartoznak.</p>
+        <p>A kezelés során a teljes testtel foglalkozom, így olyan területekre is figyelmet fordítok, amelyek távolabb esnek attól, ahol a feszültséget érzed.</p>
+        <p>Az ízületi kimozgatásokat szükség szerint alkalmazom. Előfordulhat, hogy az első alkalommal egyáltalán nem kerül rájuk sor.</p>
       </div>
+      <div>
+        <h3 id="fascia">FasciaModum</h3>
+        <p>A fascia egy olyan kötőszöveti hálózat, amely átszövi és összekapcsolja testünk különböző részeit.</p>
+        <p>Az oktatóim által kidolgozott FasciaModum szintén a teljes testtel foglalkozik. A két módszer közötti különbség elsősorban az alkalmazott technikákban és a fogások mélységében rejlik. Itt nagyobb hangsúlyt kap a kötőszövetekkel végzett munka.</p>
+      </div>
+      <a class="link" style="grid-column:1/-1;justify-self:start;min-height:44px" href="modszerek.html">További információk <span aria-hidden="true">→</span></a>
+    </section>
+
+    <section class="between">
+      <h2>Az is számít, ami két kezelés között történik.</h2>
+      <p>A kezelés mellett arról is beszélgethetünk, milyen változtatásokat tudnál beépíteni a mindennapjaidba. Van, akinek a rendszeres mozgás, másnak több pihenés vagy az ellazulás megtanulása jelenthet segítséget.</p>
+      <blockquote>„Örülök, ha visszatérsz hozzám. De annak is, ha egyszer azért nem jössz, mert már jól vagy.”</blockquote>
     </section>
 
     <section class="process dark" id="folyamat">
       <div>
         <span class="eyebrow">04 / A kezelés menete</span>
-        <h2 class="reveal">Minden test más.</h2>
-        <p>A kezelés intenzitását és technikáit az egyéni igényekhez igazítom.</p>
+        <h2 class="reveal">Mire számíthatsz az első alkalommal?</h2>
       </div>
       <div class="steps">
         <article class="reveal">
           <span class="eyebrow">01</span>
-          <h3>Beszélgetés</h3>
-          <p>Átbeszéljük a fő panaszokat és az aktuális igényeket.</p>
+          <h3>Érkezés előtt</h3>
+          <p>Az első találkozásunk előtt egy rövid állapotfelmérő kérdőív kitöltésére kérlek. A válaszaidat előzetesen átnézem, így már az érkezésed előtt fel tudok készülni a kezelésedre.</p>
         </article>
         <article class="reveal">
           <span class="eyebrow">02</span>
-          <h3>Állapotfelmérés</h3>
-          <p>Figyelembe vesszük a test aktuális állapotát és a kezelés célját.</p>
+          <h3>Beszélgetés és állapotfelmérés</h3>
+          <p>Átbeszéljük, milyen panasszal érkezel, mióta tapasztalod, milyen munkát végzel és mennyit mozogsz. Megfigyelem a testtartásodat, a járásodat és egyes mozgásaidat.</p>
+          <p>Az első alkalommal erre több időt szánunk. A későbbi találkozások során már azt is meg tudjuk nézni, mi változott az előző kezelés óta.</p>
         </article>
         <article class="reveal">
           <span class="eyebrow">03</span>
-          <h3>Személyre szabott kezelés</h3>
-          <p>Az alkalmazott fogások és az intenzitás az egyéni igényekhez igazodnak.</p>
+          <h3>Masszázs</h3>
+          <p>A kezelés teljes egészében ruhában, matracon vagy masszázságyon történik. Kényelmes, szabad mozgást biztosító öltözetet érdemes hoznod.</p>
+        </article>
+        <article class="reveal">
+          <span class="eyebrow">04</span>
+          <h3>Kezelés után</h3>
+          <p>Megbeszéljük a tapasztalataidat, és szükség esetén olyan egyszerű mozgás- vagy életmódbeli javaslatokat adok, amelyeket a mindennapjaidba is beilleszthetsz.</p>
         </article>
       </div>
     </section>
@@ -600,28 +645,30 @@
     <section class="prices" id="arak">
       <div>
         <span class="eyebrow">05 / Árak</span>
-        <h2 class="reveal">Idő a testedre.</h2>
-        <p>Mindkét alkalom teljes testes, személyre szabott kezelés. Az alkalmazott technikákat az aktuális állapotodhoz és igényeidhez igazítom.</p>
+        <h2 class="reveal">Személyre szabott masszázs</h2>
+        <p>Mindkét kezelés teljes testes, ruhában végzett masszázs. Az alkalmazott technikákat minden alkalommal az aktuális állapotodhoz igazítom.</p>
       </div>
       <div>
         <article class="price reveal">
-          <div>
-            <span class="eyebrow">60 perc</span>
-            <h3>Teljes testes masszázs</h3>
-          </div>
-          <strong>18 000 Ft</strong>
+          <span class="eyebrow">Első alkalomra ajánlott</span>
+          <h3>60 perc <strong>18 000 Ft</strong></h3>
+          <p>Teljes testes masszázs, kiemelt figyelemmel azokra a területekre, amelyek az adott alkalommal több törődést igényelnek.</p>
+          <a class="btn" href="https://app.minup.io/book/banka-david-masszazs" target="_blank" rel="noopener" aria-label="Időpontot foglalok – 60 perc, időtartam kiválasztása a Minupban">Időpontot foglalok</a>
         </article>
         <article class="price reveal">
-          <div>
-            <span class="eyebrow">90 perc</span>
-            <h3>Teljes testes masszázs</h3>
-          </div>
-          <strong>25 000 Ft</strong>
+          <h3>90 perc <strong>25 000 Ft</strong></h3>
+          <p>Több idő jut az egyes területek alaposabb átdolgozására, a mélyebb fogásokra, valamint szükség szerint a nyújtásokra és kimozgatásokra.</p>
+          <a class="btn" href="https://app.minup.io/book/banka-david-masszazs" target="_blank" rel="noopener" aria-label="Időpontot foglalok – 90 perc, időtartam kiválasztása a Minupban">Időpontot foglalok</a>
         </article>
-        <div class="actions">
-          <a class="btn" href="tel:+36301365368">Időpontot egyeztetek</a>
-          <a class="btn btn-outline" href="https://app.minup.io/book/banka-david-masszazs" target="_blank" rel="noopener">Online foglalás</a>
-        </div>
+        <details class="phone-contact">
+          <summary>Telefonos egyeztetés</summary>
+          <a href="tel:+36301365368">+36 30 136 5368</a>
+        </details>
+      </div>
+      <div class="first-visit">
+        <h3>Az első alkalomról</h3>
+        <p>Az első találkozásunkkor részletesebb állapotfelmérést végzek, amelyért külön díjat nem számítok fel.</p>
+        <p>Kérlek, az első alkalommal a választott időtartamon felül további <strong>15 percet</strong> szánj a találkozásunkra.</p>
       </div>
     </section>
 
@@ -650,37 +697,94 @@
 
     <section class="faq" id="gyik">
       <div>
-        <span class="eyebrow">07 / Gyakori kérdések</span>
-        <h2 class="reveal">Az első alkalom előtt.</h2>
+        <span class="eyebrow">07 / Tudnivalók</span>
+        <h2 class="reveal">Gyakori kérdések</h2>
       </div>
       <div>
         <details>
-          <summary>Ruhában történik a kezelés?</summary>
-          <p>Igen. A kezelés kényelmes ruhában, a talajon elhelyezett matracon történik. Érdemes laza pólóban és rugalmas nadrágban érkezni.</p>
+          <summary>Hogyan készüljek az első alkalomra?</summary>
+          <p>Az első találkozásunk előtt kérlek, töltsd ki az állapotfelmérő kérdőívet, hogy előzetesen fel tudjak készülni a kezelésedre. Hozz magaddal kényelmes váltóruhát, és figyelj a megfelelő folyadékbevitelre.</p>
         </details>
         <details>
-          <summary>Mindenki ugyanazt a kezelést kapja?</summary>
-          <p>Nem. Az első alkalom rövid beszélgetéssel és állapotfelméréssel kezdődik. A fogásokat, az intenzitást és a hangsúlyos területeket az egyéni igényekhez igazítom.</p>
+          <summary>Mikor érkezzek?</summary>
+          <p>Érdemes 5 perccel a foglalt időpont előtt érkezned, hogy kényelmesen át tudj öltözni.</p>
         </details>
         <details>
-          <summary>Fájdalmas a kezelés?</summary>
-          <p>Egy-egy feszesebb, érzékenyebb terület kezelése átmenetileg kellemetlen lehet. A cél azonban nem a fájdalom elviselése. Bármikor jelezheted, ha egy fogás túl intenzív, és ennek megfelelően változtatok rajta.</p>
+          <summary>Hol tudok parkolni?</summary>
+          <p>A közelben van lehetőség ingyenes parkolásra. <a href="https://maps.app.goo.gl/TRDsCCoSAmyePoHk9">Mutasd a parkolót a Google Térképen</a></p>
         </details>
         <details>
-          <summary>A 60 vagy a 90 perces kezelést válasszam?</summary>
-          <p>Mindkét alkalom teljes testes kezelés. A 90 perces változat több időt biztosít az egyes területek alaposabb kezelésére. Ha bizonytalan vagy, telefonon egyeztetünk.</p>
+          <summary>Milyen ruhában érkezzek?</summary>
+          <p>A masszázs teljes egészében ruhában történik. Kényelmes pólót, hosszú, rugalmas nadrágot és tiszta zoknit érdemes hoznod. A helyszínen lehetőséged van átöltözni.</p>
         </details>
         <details>
-          <summary>Van olyan eset, amikor nem ajánlott a masszázs?</summary>
-          <p>Láz, akut fertőzés, friss sérülés vagy műtét esetén előzetes egyeztetés szükséges. Ismert betegség, várandósság vagy új, erős panasz esetén kérj orvosi tanácsot a kezelés előtt. A masszázs nem helyettesíti az orvosi kivizsgálást.</p>
+          <summary>Matracra vagy masszázságyra kell feküdnöm?</summary>
+          <p>Mindkettőn dolgozom, akár egy kezelésen belül is. Előfordulhat, hogy a masszázst a talajon elhelyezett matracon kezdjük, majd a masszázságyon folytatjuk.</p>
+          <p>Ha nehézséget okoz a földre lefeküdni vagy onnan felállni, a teljes kezelés történhet masszázságyon is.</p>
+        </details>
+        <details>
+          <summary>A 60 vagy a 90 perces masszázst válasszam?</summary>
+          <p>Tapasztalataim szerint a legtöbb vendégem számára a 60 perces masszázs elegendő. Első alkalommal is ezt ajánlom. Ilyenkor a masszázst részletesebb állapotfelmérés előzi meg, így összesen körülbelül 75 perccel számolj.</p>
+          <p>A 90 perces kezelés során több idő jut az egyes területek alaposabb átdolgozására.</p>
+        </details>
+        <details>
+          <summary>Kell választanom a Yumeiho és a FasciaModum között?</summary>
+          <p>Nem szükséges ismerned a különböző módszereket. Elég, ha elmondod, miért érkeztél. Az állapotfelmérés és a visszajelzéseid alapján választom meg az alkalmazott technikákat.</p>
+        </details>
+        <details>
+          <summary>Fájdalmas a masszázs?</summary>
+          <p>Egy-egy feszesebb területen a mélyebb fogások intenzívebb érzéssel járhatnak. Bármikor jelezheted, ha valami kellemetlen, és ennek megfelelően változtatok a fogások erősségén.</p>
+          <p>A masszázs során nem kell fájdalmat elviselned ahhoz, hogy eredményes legyen.</p>
+        </details>
+        <details>
+          <summary>Minden alkalommal történik ízületi kimozgatás?</summary>
+          <p>Nem. Az ízületi kimozgatásokat csak akkor alkalmazom, ha az aktuális állapotod indokolja, és számodra is elfogadható. Ha tartasz tőlük, nyugodtan jelezd.</p>
+        </details>
+        <details>
+          <summary>Hány alkalomra lesz szükségem?</summary>
+          <p>Ezt előre nem lehet pontosan megmondani. Sok múlik azon, milyen panasszal érkezel, mióta áll fenn, és hogyan reagál a tested a kezelésre.</p>
+          <p>Az is számít, mennyit mozogsz, hogyan ülsz munka vagy autóvezetés közben, mennyit pihensz, és hogyan kezeled a stresszt.</p>
+          <p>A tapasztalataid alapján közösen megbeszéljük, hogy szükséged van-e további kezelésre, és ha igen, milyen gyakorisággal.</p>
+        </details>
+        <details>
+          <summary>Mire számíthatok a masszázs után?</summary>
+          <p>Van, aki energikusabban távozik, más elfárad, és aznap különösen jólesik neki a pihenés. Másnap enyhe, izomlázszerű érzés is előfordulhat.</p>
+          <p>Azt szoktam javasolni, hogy a következő 24 órában figyeld meg, hogyan változik a közérzeted és a mozgásod.</p>
+          <p>Figyelj a megfelelő folyadékbevitelre, és aznap az intenzív edzés helyett inkább könnyű sétát, óvatos nyújtást vagy átmozgató tornát válassz, ha jólesik.</p>
+          <p>Erős, fokozódó vagy tartós fájdalom esetén kérj orvosi tanácsot.</p>
+        </details>
+        <details>
+          <summary>Kapok otthon végezhető gyakorlatokat is?</summary>
+          <p>Amennyiben indokoltnak látom, mutatok néhány egyszerű, otthon is végezhető gyakorlatot. Ha úgy ítélem meg, hogy személyre szabott mozgásterápiára lenne szükséged, gyógytornász felkeresését javaslom.</p>
+        </details>
+        <details>
+          <summary>Mikor nem ajánlott a masszázs?</summary>
+          <p>Láz, akut fertőzés, friss sérülés vagy műtét esetén a kezelést el kell halasztani, illetve szükség lehet előzetes orvosi egyeztetésre.</p>
+          <p>Várandósság, ismert betegség vagy újonnan jelentkező, erős panasz esetén kérj orvosi tanácsot a kezelés előtt.</p>
+          <p>A masszázs nem helyettesíti az orvosi kivizsgálást és kezelést.</p>
+        </details>
+        <details>
+          <summary>Hogyan tudok fizetni?</summary>
+          <p>A masszázs díját készpénzzel vagy banki átutalással rendezheted.</p>
+        </details>
+        <details>
+          <summary>Hogyan mondhatom le vagy módosíthatom az időpontomat?</summary>
+          <p>Ha legalább 24 órával a kezdés előtt lemondod az időpontodat, a lemondás díjmentes. Ha a kezdésig kevesebb mint 24 óra van hátra, a lemondási díj a kezelés árának 50%-a.</p>
+          <p>Ha közbejön valami, kérlek, jelezd minél hamarabb telefonon a <a href="tel:+36301365368">+36 30 136 5368</a> számon vagy <a href="mailto:bnka.david@gmail.com">e-mailben</a>.</p>
+        </details>
+        <details>
+          <summary>Mit tegyek, ha kések?</summary>
+          <p>Kérlek, <a href="tel:+36301365368">hívj fel</a>, amint látod, hogy késni fogsz. Ha az időm engedi, megtartjuk a teljes masszázst. Egyébként a kezelés a késés idejével rövidül. A díj mindkét esetben változatlan.</p>
         </details>
       </div>
     </section>
 
     <section class="booking" id="kapcsolat">
+      <img class="room-photo" src="img/kezeloszoba.webp" width="1536" height="1024"
+           loading="lazy" decoding="async" alt="A kezelőszoba meleg fényekkel és a szőnyegre terített masszázsmatraccal">
       <div>
         <span class="eyebrow">08 / Kapcsolat</span>
-        <h2>Idő magadra.</h2>
+        <h2>Ahol találkozunk.</h2>
         <p>A kezelések előzetes bejelentkezéssel vehetők igénybe: telefonon vagy online időpontfoglalással.</p>
         <div class="actions">
           <a class="btn" href="tel:+36301365368">+36 30 136 5368</a>
@@ -699,9 +803,14 @@
       </div>
       <div>
         <p><strong>Banka Dávid</strong><br>1141 Budapest, Szugló utca 125/ D - A épület</p>
+        <p>A kapunál a <strong>175-ös kapucsengőt</strong> keresd. Jelenleg a Buday-Leiszen név szerepel rajta.</p>
+        <p>A kapun belépve az első lehetőségnél fordulj jobbra. A kezelőhelyiséget a <strong>földszinten, a 4-es ajtónál</strong> találod.<br>
+          <a class="link" href="https://maps.app.goo.gl/3yg14oYD9EzEax4F8">A bejárati kapu a térképen <span>→</span></a>
+        </p>
         <p><a href="mailto:bnka.david@gmail.com">bnka.david@gmail.com</a></p>
         <p><a href="https://www.facebook.com/p/Massz%C3%A1zster%C3%A1pia-Banka-D%C3%A1vid-61587439470442/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/bnka.david/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/channel/UCJ8nyAFtWx4066i8Mqi8Eog" target="_blank" rel="noopener">YouTube</a></p>
-        <a class="link" href="https://maps.app.goo.gl/JvGfcpnZ1qeKUcAP6">Megnyitás térképen <span>→</span></a>
+        <a class="link" href="https://maps.app.goo.gl/JvGfcpnZ1qeKUcAP6">A kezelés helyszíne <span>→</span></a>
+        <br><a class="link" href="https://maps.app.goo.gl/TRDsCCoSAmyePoHk9">Ingyenes parkolás a közelben <span>→</span></a>
       </div>
     </section>
   </main>
