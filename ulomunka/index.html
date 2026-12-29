@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Nyak-, váll- és hátmasszázs Zuglóban | Banka Dávid</title>
-  <meta name="description" content="Egész nap a monitor előtt ülsz? A ruhában végzett teljes testes masszázs során külön időt szánunk a nyakadra, a válladra és a hátadra. 60 perc 18 000 Ft, 90 perc 25 000 Ft.">
+  <meta name="description" content="Nyak-, váll- és hátmasszázs Zuglóban – 60 perc 18 000 Ft, 90 perc 25 000 Ft. Első alkalommal 15 perc díjmentes állapotfelmérés.">
   <!-- Google Ads landing page: kept out of organic search so it doesn't compete with the homepage -->
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#24231f">
@@ -20,7 +20,7 @@
   <meta property="og:url" content="https://www.bankadavid.hu/masszazs-zuglo/">
   <meta property="og:image" content="https://www.bankadavid.hu/img/og-image.jpg">
 
-  <link rel="preload" as="image" href="/img/hero.webp" imagesrcset="/img/hero-720.webp 720w, /img/hero-800.webp 800w, /img/hero.webp 1086w" imagesizes="(max-width:800px) 100vw, 46vw" fetchpriority="high">
+  <link rel="preload" as="image" href="/img/vall-nyak.webp" imagesrcset="/img/vall-nyak-480.webp 480w, /img/vall-nyak.webp 720w" imagesizes="(max-width:800px) 100vw, 46vw" fetchpriority="high">
   <link rel="preload" href="/fonts/playfair-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/fonts/fonts.css">
@@ -338,6 +338,15 @@
       .hero h1 { font-size: clamp(32px, 9.5vw, 48px); }
       .actions .btn { flex: 1 1 220px; text-align: center; }
     }
+    .prices .offers { display:grid; gap:28px; grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:32px; }
+    .offer { border-top:1px solid #aa9d89; padding-top:20px; }
+    .offer h3 { display:flex; justify-content:space-between; align-items:center; font-size:26px; }
+    .offer h3 span { font:500 21px 'DM Sans',sans-serif; white-space:nowrap; }
+    .offer p { margin:10px 0 16px; }
+    .options { display:grid; gap:10px; }
+    .options .btn { padding:14px 6px; text-align:center; font-size:15px; }
+    .by-phone { text-align:center; padding:12px; text-decoration:underline; text-underline-offset:4px; }
+    @media(max-width:800px){ .prices .offers {grid-template-columns:1fr} }
   </style>
   <link rel="stylesheet" href="/css/motion.css">
   <link rel="stylesheet" href="/css/consent.css">
@@ -357,7 +366,7 @@
       <div class="hero-copy intro">
         <span class="eyebrow">Budapest XIV. · Szugló utca 125/D</span>
         <h1>Nyak-, váll- és hátmasszázs Zuglóban</h1>
-        <p>Egész nap a monitor előtt ülsz? A ruhában végzett teljes testes masszázs során külön időt szánunk a nyakadra, a válladra és a hátadra.</p>
+        <p>Hosszú ülés után megfeszül a nyakad vagy a lapockáid között érzed a feszültséget? A teljes testes masszázs során külön időt szánunk a nyakadra, a válladra és a hátadra.</p>
         <div class="price-anchor">
           <span>60 perc · <strong>18 000 Ft</strong></span>
           <span>90 perc · <strong>25 000 Ft</strong></span>
@@ -365,16 +374,16 @@
         <div class="extra">Első alkalommal <strong>+15 perc állapotfelmérés</strong> külön díj nélkül.</div>
         <div class="actions">
           <a class="btn" href="tel:+36301365368">Hívj most: +36 30 136 5368</a>
-          <a class="btn btn-outline" href="https://app.minup.io/book/banka-david-masszazs" target="_blank" rel="noopener">Online foglalás</a>
+          <a class="btn btn-outline" href="#arak">Időpontot választok</a>
         </div>
-        <span class="cta-note">Az online foglalásnál a Minup oldalán választhatsz időtartamot és szabad időpontot.</span>
+        <span class="cta-note">Válaszd ki az időtartamot, majd a Minupban a szabad időpontot.</span>
       </div>
-      <img src="/img/hero.webp"
-           srcset="/img/hero-720.webp 720w, /img/hero-800.webp 800w, /img/hero.webp 1086w"
+      <img src="/img/vall-nyak.webp"
+           srcset="/img/vall-nyak-480.webp 480w, /img/vall-nyak.webp 720w"
            sizes="(max-width:800px) 100vw, 46vw"
-           width="1086" height="1448"
+           width="720" height="668"
            fetchpriority="high"
-           alt="Ruhában végzett Yumeiho kezelés matracon">
+           alt="Váll és nyak kezelése">
     </section>
 
     <section class="trust" aria-label="Röviden">
@@ -393,12 +402,12 @@
           <li>A lapockáid között vagy a derekadban érzed a hosszú ülést.</li>
         </ul>
       </div>
-      <img class="reveal-img" src="/img/vall-nyak.webp"
-           srcset="/img/vall-nyak-480.webp 480w, /img/vall-nyak.webp 720w"
+      <img class="reveal-img" src="/img/hero.webp"
+           srcset="/img/hero-720.webp 720w, /img/hero-800.webp 800w, /img/hero.webp 1086w"
            sizes="(max-width:480px) 45vw, (max-width:800px) 43vw, 28vw"
-           width="720" height="668"
+           width="1086" height="1448"
            loading="lazy" decoding="async"
-           alt="Váll és nyak kezelése">
+           alt="Ruhában végzett Yumeiho kezelés matracon">
       <img class="reveal-img" src="/img/hat.webp"
            srcset="/img/hat-720.webp 720w, /img/hat.webp 1182w"
            sizes="(max-width:480px) 45vw, (max-width:800px) 43vw, 28vw"
@@ -439,27 +448,28 @@
     </section>
 
     <section class="prices" id="arak">
-      <span class="eyebrow">Árak</span>
-      <h2>Mennyi időt foglaljak?</h2>
-      <div class="price-grid">
-        <article class="price">
-          <span class="eyebrow">60 perc</span>
-          <h3>Teljes testes masszázs</h3>
-          <strong>18 000 Ft</strong>
-          <p>Elsőre ezt ajánlom. Az állapotfelméréssel együtt 75 perccel számolj.</p>
-          <div class="actions">
-            <a class="btn" href="tel:+36301365368">Időpontot kérek</a>
-            <a class="btn btn-outline" href="https://app.minup.io/book/banka-david-masszazs" target="_blank" rel="noopener">Online foglalás</a>
+      <div>
+        <span class="eyebrow">Árak és foglalás</span>
+        <h2>Teljes testes masszázs</h2>
+        <p>Első alkalommal a masszázson felül 15 percet szánunk az állapotfelmérésre, külön díj nélkül.</p>
+      </div>
+      <div class="offers">
+        <article class="offer">
+          <h3>60 perc <span>18 000 Ft</span></h3>
+          <p>Első alkalomra ezt ajánlom.</p>
+          <div class="options">
+            <a class="btn" href="https://app.minup.io/book/banka-david-masszazs/locations/ea29ef13-0836-4800-9e92-a1bfda77dacc/services/92365" target="_blank" rel="noopener">Első alkalom · 75 perc</a>
+            <a class="btn btn-outline" href="https://app.minup.io/book/banka-david-masszazs/locations/ea29ef13-0836-4800-9e92-a1bfda77dacc/services/91883" target="_blank" rel="noopener">Visszatérő vendég · 60 perc</a>
+            <a class="by-phone" href="tel:+36301365368">Telefonos foglalás</a>
           </div>
         </article>
-        <article class="price">
-          <span class="eyebrow">90 perc</span>
-          <h3>Teljes testes masszázs</h3>
-          <strong>25 000 Ft</strong>
-          <p>Több idő jut egy-egy területre. Első alkalommal összesen 105 percet tervezz.</p>
-          <div class="actions">
-            <a class="btn" href="tel:+36301365368">Időpontot kérek</a>
-            <a class="btn btn-outline" href="https://app.minup.io/book/banka-david-masszazs" target="_blank" rel="noopener">Online foglalás</a>
+        <article class="offer">
+          <h3>90 perc <span>25 000 Ft</span></h3>
+          <p>Több idő jut egy-egy területre.</p>
+          <div class="options">
+            <a class="btn" href="https://app.minup.io/book/banka-david-masszazs/locations/ea29ef13-0836-4800-9e92-a1bfda77dacc/services/92368" target="_blank" rel="noopener">Első alkalom · 105 perc</a>
+            <a class="btn btn-outline" href="https://app.minup.io/book/banka-david-masszazs/locations/ea29ef13-0836-4800-9e92-a1bfda77dacc/services/92071" target="_blank" rel="noopener">Visszatérő vendég · 90 perc</a>
+            <a class="by-phone" href="tel:+36301365368">Telefonos foglalás</a>
           </div>
         </article>
       </div>
@@ -503,7 +513,7 @@
         </details>
         <details>
           <summary>A 60 vagy a 90 perces kezelést válasszam?</summary>
-          <p>Mindkét alkalom teljes testes kezelés. A 90 perces változat több időt biztosít az egyes területek alaposabb kezelésére. Ha bizonytalan vagy, telefonon egyeztetünk.</p>
+          <p>Elsőre a 60 percet ajánlom. Ha szeretnéd, hogy több idő jusson egy-egy területre, válaszd a 90 percet. Ha először jössz, az „Első alkalom” gombbal foglalj, így az állapotfelmérésre is jut 15 perc.</p>
         </details>
         <details>
           <summary>Van olyan eset, amikor nem ajánlott a masszázs?</summary>
