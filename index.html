@@ -208,14 +208,14 @@
     .services { background: var(--brown); color: var(--paper); padding: 85px 8%; }
     .unified {
       display: grid;
-      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-columns: 1.25fr 1fr;
       gap: 28px;
       align-items: start;
       margin-top: 45px;
     }
     .unified p:first-child { margin-top: 0; }
 
-    .unified img { width: 100%; height: auto; aspect-ratio: 4 / 4.5; object-fit: cover; }
+    .unified img { width: 100%; height: auto; max-width: 440px; justify-self: center; }
 
     /* ---------- Módszereim ---------- */
     .detail {
@@ -349,9 +349,8 @@
       header { flex-wrap: wrap; }
     }
 
-    @media (max-width: 1050px) {
-      .unified { grid-template-columns: 1fr 1fr; }
-      .unified > div { grid-column: 1 / -1; }
+    @media (max-width: 800px) {
+      .unified { grid-template-columns: 1fr; }
     }
     @media (max-width: 800px) {
       /* Compact header: contact bar is repeated in #kapcsolat; booking button sits next to the brand, nav wraps below */
@@ -431,7 +430,6 @@
     @media (max-width: 480px) {
       .brand span { font-size: 20px; }
       .unified { gap: 12px; }
-      .unified img { aspect-ratio: 3 / 4; }
     }
   </style>
   <link rel="stylesheet" href="css/motion.css">
@@ -534,18 +532,9 @@
           <p><strong>A masszázs során nem kell fájdalmat elviselned ahhoz, hogy eredményes legyen.</strong></p>
           <a class="link" href="#yumeiho">A módszerekről <span>→</span></a>
         </div>
-        <img class="reveal-img" src="img/vall-nyak.webp"
-             srcset="img/vall-nyak-480.webp 480w, img/vall-nyak.webp 720w"
-             sizes="(max-width:480px) 45vw, (max-width:800px) 43vw, 28vw"
-             width="720" height="668"
-             loading="lazy" decoding="async"
-             alt="Váll és nyak kezelése">
-        <img class="reveal-img" src="img/hat.webp"
-             srcset="img/hat-720.webp 720w, img/hat.webp 1182w"
-             sizes="(max-width:480px) 45vw, (max-width:800px) 43vw, 28vw"
-             width="1182" height="1182"
-             loading="lazy" decoding="async"
-             alt="Manuális fogás a hát területén">
+        <img class="reveal-img" src="img/banka-david-hatmasszazs.webp"
+             width="1091" height="1442" loading="lazy" decoding="async"
+             alt="Banka Dávid a matracon fekvő vendég hátát masszírozza ruhán keresztül">
       </div>
     </section>
 
