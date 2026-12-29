@@ -237,17 +237,14 @@
       gap: 8%;
       padding: 85px 8%;
     }
-    .price {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      border-top: 1px solid #b5a99a;
-      padding: 25px 0;
-    }
-    .price h3 { font-size: 25px; margin-top: 8px; }
-    .price strong { font-size: 24px; white-space: nowrap; font-weight: 400; }
-    .prices .actions { margin-top: 18px; }
+    .prices { row-gap: 32px; }
+    .price { border-top: 1px solid #b5a99a; padding: 26px 0; }
+    .price .eyebrow { display: block; color: var(--brown); margin-bottom: 12px; }
+    .price h3 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 25px; }
+    .price strong { font: 400 24px 'DM Sans', sans-serif; white-space: nowrap; }
+    .first-visit { grid-column: 1 / -1; padding: clamp(20px, 4vw, 40px); background: #e2d9c9; }
+    .first-visit h3 { font-size: 26px; }
+    .first-visit p { max-width: 78ch; margin: 12px 0 0; }
 
     .faq details { border-top: 1px solid #b5a99a; }
     .faq details:last-child { border-bottom: 1px solid #b5a99a; }
@@ -580,28 +577,27 @@
     <section class="prices" id="arak">
       <div>
         <span class="eyebrow">05 / Árak</span>
-        <h2 class="reveal">Idő a testedre.</h2>
-        <p>Mindkét alkalom teljes testes, személyre szabott kezelés. Az alkalmazott technikákat az aktuális állapotodhoz és igényeidhez igazítom.</p>
+        <h2 class="reveal">Személyre szabott masszázs</h2>
+        <p>Mindkét kezelés teljes testes, ruhában végzett masszázs. Az alkalmazott technikákat minden alkalommal az aktuális állapotodhoz igazítom.</p>
       </div>
       <div>
         <article class="price reveal">
-          <div>
-            <span class="eyebrow">60 perc</span>
-            <h3>Teljes testes masszázs</h3>
-          </div>
-          <strong>18 000 Ft</strong>
+          <span class="eyebrow">Első alkalomra ajánlott</span>
+          <h3>60 perc <strong>18 000 Ft</strong></h3>
+          <p>Teljes testes masszázs, kiemelt figyelemmel azokra a területekre, amelyek az adott alkalommal több törődést igényelnek.</p>
+          <a class="btn" href="https://app.minup.io/book/banka-david-masszazs" target="_blank" rel="noopener" aria-label="Időpontot foglalok – 60 perc, időtartam kiválasztása a Minupban">Időpontot foglalok</a>
         </article>
         <article class="price reveal">
-          <div>
-            <span class="eyebrow">90 perc</span>
-            <h3>Teljes testes masszázs</h3>
-          </div>
-          <strong>25 000 Ft</strong>
+          <h3>90 perc <strong>25 000 Ft</strong></h3>
+          <p>Több idő jut az egyes területek alaposabb átdolgozására, a mélyebb fogásokra, valamint szükség szerint a nyújtásokra és kimozgatásokra.</p>
+          <a class="btn" href="https://app.minup.io/book/banka-david-masszazs" target="_blank" rel="noopener" aria-label="Időpontot foglalok – 90 perc, időtartam kiválasztása a Minupban">Időpontot foglalok</a>
         </article>
-        <div class="actions">
-          <a class="btn" href="tel:+36301365368">Időpontot egyeztetek</a>
-          <a class="btn btn-outline" href="https://app.minup.io/book/banka-david-masszazs" target="_blank" rel="noopener">Online foglalás</a>
-        </div>
+        <a class="link" href="tel:+36301365368">Telefonos egyeztetés</a>
+      </div>
+      <div class="first-visit">
+        <h3>Az első alkalomról</h3>
+        <p>Az első találkozásunkkor részletesebb állapotfelmérést végzek, amelyért külön díjat nem számítok fel.</p>
+        <p>Kérlek, az első alkalommal a választott időtartamon felül további <strong>15 percet</strong> szánj a találkozásunkra.</p>
       </div>
     </section>
 
