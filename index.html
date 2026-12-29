@@ -178,6 +178,22 @@
     }
     .hero img { object-position: 50% 10%; }
 
+    .audience { padding: clamp(36px, 5vw, 76px) 7%; background: #f7f4ed; }
+    .audience h2 { font-size: clamp(32px, 3.4vw, 52px); text-wrap: balance; }
+    .situations { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3vw; margin-top: 32px; }
+    .situations article { border-top: 1px solid #b5a99a; padding-top: 18px; }
+    .situations h3 { font-size: clamp(23px, 1.95vw, 30px); }
+    .situations p { margin: 10px 0 0; }
+    .audience > p { margin: 28px 0 0; color: var(--brown); font-weight: 500; }
+    @media (max-width: 1050px) {
+      .situations { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .situations { grid-template-columns: 1fr; gap: 16px; margin-top: 22px; }
+      .situations article { padding-top: 14px; }
+      .situations p { margin-top: 6px; }
+    }
+
     /* ---------- Rólam ---------- */
     .about {
       display: grid;
@@ -449,9 +465,9 @@
   <main>
     <section class="hero">
       <div class="hero-copy intro">
-        <span class="eyebrow">Masszázsterápia · Yumeiho alapú kezelés</span>
+        <span class="eyebrow">Masszázsterápia · Yumeiho · Fascia</span>
         <h1 style="text-wrap: balance">Hogy újra jól érezd magad a testedben.</h1>
-        <p>Minden alkalommal abból indulunk ki, hogyan érzed magad, milyen terhelés éri a tested, és mire van éppen szükséged.<br><br>A kezelés során a Yumeiho, a mélyizom-masszázs és a fasciális technikák fogásait ötvözöm.<br><br><strong>✓ Ruhában végzett masszázs<br>✓ Állapotfelmérés minden alkalommal</strong></p>
+        <p>A Yumeiho, a mélyizom-masszázs és a fasciális technikák fogásait ötvözöm, az aktuális állapotodhoz igazítva.<br><br><strong>✓ Teljes egészében ruhában<br>✓ Egyéni állapotfelméréssel</strong></p>
         <div class="actions">
           <a class="btn" href="https://app.minup.io/book/banka-david-masszazs" target="_blank" rel="noopener">Online időpontfoglalás</a>
           <a class="btn btn-outline" href="tel:+36301365368">Telefonos egyeztetés</a>
@@ -460,6 +476,29 @@
       <img src="img/banka-david-fejkezeles.webp" width="1091" height="1442"
            fetchpriority="high"
            alt="Banka Dávid a matracon fekvő vendég fejét tartja masszázs közben">
+    </section>
+
+    <section class="audience">
+      <h2>Mikor érdemes eljönnöd hozzám?</h2>
+      <div class="situations">
+        <article>
+          <h3>Ülőmunka</h3>
+          <p>A számítógép előtt vagy a volán mögött töltött órák után megfeszül a nyakad vagy a derekad.</p>
+        </article>
+        <article>
+          <h3>Fizikai munka</h3>
+          <p>Sokat emelsz, hajolsz vagy egész nap talpon vagy. Estére elfárad a hátad vagy a lábad.</p>
+        </article>
+        <article>
+          <h3>Sport</h3>
+          <p>Rendszeresen sportolsz, de két edzés között is feszesnek érzed az izmaidat.</p>
+        </article>
+        <article>
+          <h3>Stressz</h3>
+          <p>Már vége a munkának, mégis azon kapod magad, hogy felhúzod a vállad vagy összeszorítod az állkapcsod.</p>
+        </article>
+      </div>
+      <p>Akkor is szívesen látlak, ha egyszerűen csak szeretnél egy kis időt magadra.</p>
     </section>
 
     <section class="about" id="rolam">
@@ -529,8 +568,7 @@
       <div class="choice">
         <h3>Melyiket válaszd?</h3>
         <p>Ezt nyugodtan rám bízhatod.</p>
-        <p>Egy fizikailag megterhelő hét, a tartós ülőmunka, a kevés mozgás vagy egy stresszesebb időszak egyaránt befolyásolhatja, hogyan érzed magad a testedben.</p>
-        <p>Ezért akkor is az aktuális állapotodból indulok ki, ha már régóta jársz hozzám. Lehet, hogy az egyik alkalommal mélyebb fogásokra van szükséged, a következőn pedig egy jóval finomabb kezelés esik jobban.</p>
+        <p>Akkor is megkérdezem, hogy vagy aznap, ha régóta jársz hozzám. Lehet, hogy legutóbb a mélyebb fogások estek jól, most pedig egy finomabb masszázsra vágysz.</p>
         <p><strong>Neked elegendő a kezelés időtartamát kiválasztanod.</strong></p>
       </div>
     </section>
