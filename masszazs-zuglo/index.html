@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Masszázs Zugló — Yumeiho alapú masszázsterápia | Banka Dávid</title>
-  <meta name="description" content="Személyre szabott, ruhában végzett Yumeiho alapú masszázs Zuglóban. 60 perc 18 000 Ft, 90 perc 25 000 Ft. Időpont telefonon: +36 30 136 5368.">
+  <title>Masszázs Zuglóban | Banka Dávid</title>
+  <meta name="description" content="Teljes testes masszázs kényelmes ruhában, olaj nélkül. A Szugló utcában várlak, ahol matracon vagy masszázságyon is dolgozhatunk. 60 perc 18 000 Ft, 90 perc 25 000 Ft.">
   <!-- Google Ads landing page: kept out of organic search so it doesn't compete with the homepage -->
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#24231f">
@@ -193,29 +193,6 @@
     }
     .price p { margin: 0 0 8px; }
 
-    /* ---------- Vélemények ---------- */
-    .reviews { background: var(--ink); color: var(--paper); padding: 80px 8%; }
-    .review-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0 5%;
-      margin-top: 32px;
-    }
-    .review-grid figure {
-      margin: 0;
-      border-top: 1px solid #777064;
-      padding: 24px 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .review-grid blockquote {
-      font: clamp(20px, 1.9vw, 27px)/1.35 'Playfair Display', Georgia, serif;
-      margin: 0 0 20px;
-    }
-    .review-grid figcaption { font-size: 13px; }
-    .review-grid small { display: block; opacity: .75; }
-
     /* ---------- Rólam ---------- */
     .about {
       display: grid;
@@ -310,15 +287,15 @@
       .trust { grid-template-columns: 1fr; gap: 12px; padding: 24px 7%; }
       .benefits { grid-template-columns: 1fr 1fr; padding: 55px 7%; gap: 16px; }
       .benefits > div { grid-column: 1 / -1; }
-      .process, .prices, .reviews, .about, .final { padding: 55px 7%; }
+      .process, .prices, .about, .final { padding: 55px 7%; }
       .faq { padding: 0 7% 55px; }
-      .price-grid, .review-grid { grid-template-columns: 1fr; }
+      .price-grid { grid-template-columns: 1fr; }
       /* Landscape crop: halves the height and cuts off the bars baked into the photo */
       .about img { aspect-ratio: 4 / 3; max-height: none; object-position: 50% 30%; }
 
       /* Readable small text and comfortable tap targets */
       .eyebrow { font-size: 11px; }
-      .review-grid small { font-size: 12px; }
+
       .brand small { font-size: 10px; }
       .link { font-size: 13px; padding-bottom: 10px; }
       /* QR codes are for scanning from a computer screen; on a phone the buttons/links do the job */
@@ -350,6 +327,17 @@
       .benefits { gap: 12px; }
       .benefits img { aspect-ratio: 3 / 4; }
     }
+    .hero-copy .extra { margin: 0 0 20px; font-size: 15px; }
+    .hero h1, .benefits h2, .process h2 { overflow-wrap: anywhere; text-wrap: balance; }
+    .benefits li { line-height: 1.55; margin-bottom: 12px; }
+    .consent { max-height: 90vh; overflow: auto; }
+    @media (max-width: 800px) {
+      .hero-copy { padding: 28px 6%; }
+      .hero-copy p { margin: 16px 0; font-size: 16px; }
+      .hero-copy .eyebrow { margin-bottom: 14px; }
+      .hero h1 { font-size: clamp(32px, 9.5vw, 48px); }
+      .actions .btn { flex: 1 1 220px; text-align: center; }
+    }
   </style>
   <link rel="stylesheet" href="/css/motion.css">
   <link rel="stylesheet" href="/css/consent.css">
@@ -367,18 +355,19 @@
   <main>
     <section class="hero">
       <div class="hero-copy intro">
-        <span class="eyebrow">Masszázs Zugló · Yumeiho alapú kezelés</span>
-        <h1>Masszázs Zuglóban, személyre szabva.</h1>
-        <p>Feszes hát, merev nyak? Ruhában végzett, Yumeiho alapú manuális kezelés a testi feszültségek oldásáért és a szabadabb mozgásért.</p>
+        <span class="eyebrow">Budapest XIV. · Szugló utca 125/D</span>
+        <h1>Masszázs Zuglóban</h1>
+        <p>Teljes testes masszázs kényelmes ruhában, olaj nélkül. A Szugló utcában várlak, ahol matracon vagy masszázságyon is dolgozhatunk.</p>
         <div class="price-anchor">
           <span>60 perc · <strong>18 000 Ft</strong></span>
           <span>90 perc · <strong>25 000 Ft</strong></span>
         </div>
+        <div class="extra">Első alkalommal <strong>+15 perc állapotfelmérés</strong> külön díj nélkül.</div>
         <div class="actions">
           <a class="btn" href="tel:+36301365368">Hívj most: +36 30 136 5368</a>
           <a class="btn btn-outline" href="https://app.minup.io/book/banka-david-masszazs" target="_blank" rel="noopener">Online foglalás</a>
         </div>
-        <span class="cta-note">Időpont-egyeztetés telefonon vagy online · 1141 Budapest, Szugló utca 125/ D - A épület</span>
+        <span class="cta-note">Az online foglalásnál a Minup oldalán választhatsz időtartamot és szabad időpontot.</span>
       </div>
       <img src="/img/hero.webp"
            srcset="/img/hero-720.webp 720w, /img/hero-800.webp 800w, /img/hero.webp 1086w"
@@ -389,21 +378,20 @@
     </section>
 
     <section class="trust" aria-label="Röviden">
-      <div><strong>Okleveles terapeuta</strong>Yumeiho masszázsterapeuta, svédmasszőri előzménnyel</div>
-      <div><strong>Kezelés ruhában</strong>Kényelmes ruhában, matracon</div>
-      <div><strong>Zugló, XIV. kerület</strong>1141 Budapest, Szugló utca 125/ D - A épület</div>
+      <div><strong>Banka Dávid</strong>Yumeiho 3. dan · FasciaModum I–II.</div>
+      <div><strong>Kezelés ruhában</strong>Matracon vagy masszázságyon</div>
+      <div><strong>Zugló, XIV. kerület</strong>1141 Budapest, Szugló utca 125/D, A épület</div>
     </section>
 
     <section class="benefits">
       <div>
-        <span class="eyebrow">Miben segíthet?</span>
-        <h2>Ha a tested jelez.</h2>
+        <span class="eyebrow">A masszázsról</span>
+        <h2>Mikor érdemes eljönnöd?</h2>
         <ul>
-          <li>A hát-, nyak- és deréktáji feszültségek oldásában</li>
-          <li>A merevség és izomfeszültség csökkentésében</li>
-          <li>A mozgástartomány javításában</li>
-          <li>A testtartás támogatásában</li>
-          <li>A regeneráció támogatásában</li>
+          <li>Estére megfeszül a nyakad és a vállad.</li>
+          <li>Sok állás vagy emelés után elfárad a hátad.</li>
+          <li>Edzés után feszesnek érzed a combod és a vádlid.</li>
+          <li>Egyszerűen csak szeretnél egy kis időt magadra.</li>
         </ul>
       </div>
       <img class="reveal-img" src="/img/vall-nyak.webp"
@@ -423,8 +411,8 @@
     <section class="process">
       <div>
         <span class="eyebrow">Hogyan zajlik?</span>
-        <h2>Minden test más.</h2>
-        <p>A kezelés intenzitását és technikáit az egyéni igényekhez igazítom. Nyújtások, kimozgatások és fasciális fogások egyetlen, személyre szabott kezelésben.</p>
+        <h2>Az első találkozásunk</h2>
+        <p>Mondd el, melyik mozdulat esik nehezedre, vagy hol érzed magad feszesnek. Ez alapján választok a Yumeiho és a FasciaModum fogásaiból.</p>
         <img class="reveal-img" src="/img/kar-mobilizacio.webp"
              srcset="/img/kar-mobilizacio-800.webp 800w, /img/kar-mobilizacio.webp 1254w"
              sizes="(max-width:800px) 86vw, 38vw"
@@ -441,25 +429,25 @@
         <article>
           <span class="eyebrow">02</span>
           <h3>Állapotfelmérés</h3>
-          <p>Figyelembe vesszük a test aktuális állapotát és a kezelés célját.</p>
+          <p>Megfigyelem a járásodat, a testtartásodat és néhány mozdulatodat.</p>
         </article>
         <article>
           <span class="eyebrow">03</span>
           <h3>Személyre szabott kezelés</h3>
-          <p>Az alkalmazott fogások és az intenzitás az egyéni igényekhez igazodnak.</p>
+          <p>Bármikor szólj, ha változtatnál a nyomás erősségén.</p>
         </article>
       </div>
     </section>
 
     <section class="prices" id="arak">
       <span class="eyebrow">Árak</span>
-      <h2>Idő a testedre.</h2>
+      <h2>Mennyi időt foglaljak?</h2>
       <div class="price-grid">
         <article class="price">
           <span class="eyebrow">60 perc</span>
           <h3>Teljes testes masszázs</h3>
           <strong>18 000 Ft</strong>
-          <p>Személyre szabott, teljes testes kezelés.</p>
+          <p>Elsőre ezt ajánlom. Az állapotfelméréssel együtt 75 perccel számolj.</p>
           <div class="actions">
             <a class="btn" href="tel:+36301365368">Időpontot kérek</a>
             <a class="btn btn-outline" href="https://app.minup.io/book/banka-david-masszazs" target="_blank" rel="noopener">Online foglalás</a>
@@ -469,7 +457,7 @@
           <span class="eyebrow">90 perc</span>
           <h3>Teljes testes masszázs</h3>
           <strong>25 000 Ft</strong>
-          <p>Több idő az egyes területek alaposabb kezelésére.</p>
+          <p>Több idő jut egy-egy területre. Első alkalommal összesen 105 percet tervezz.</p>
           <div class="actions">
             <a class="btn" href="tel:+36301365368">Időpontot kérek</a>
             <a class="btn btn-outline" href="https://app.minup.io/book/banka-david-masszazs" target="_blank" rel="noopener">Online foglalás</a>
@@ -478,24 +466,7 @@
       </div>
     </section>
 
-    <section class="reviews">
-      <span class="eyebrow">Vendégvélemények</span>
-      <h2>Akik már jártak nálam.</h2>
-      <div class="review-grid">
-        <figure>
-          <blockquote>„Bátran ajánlom mindenkinek! Jártam már sok helyen masszázson,de maradok Dávidnál 🙂”</blockquote>
-          <figcaption>Aniko Muller <small>Facebook-ajánlás</small></figcaption>
-        </figure>
-        <figure>
-          <blockquote>„Mindenkinek ajánlom, sokkal hatékonyabb, mint a svéd masszázs”</blockquote>
-          <figcaption>Norbert Müller <small>Facebook-ajánlás</small></figcaption>
-        </figure>
-        <figure>
-          <blockquote>„Profi munkát végez, megbízható, rugalmas, csak ajánlani tudom!!”</blockquote>
-          <figcaption>Árpád Tóth <small>Facebook-ajánlás</small></figcaption>
-        </figure>
-      </div>
-    </section>
+
 
     <section class="about">
       <img class="reveal-img" src="/img/rolam.webp" width="612" height="658"
@@ -504,8 +475,8 @@
       <div>
         <span class="eyebrow">Ki vagyok?</span>
         <h2>Banka Dávid</h2>
-        <p>Okleveles Yumeiho masszázsterapeuta vagyok. Szakmai utamat svédmasszőrként kezdtem, és több éven át ezen a területen dolgoztam.</p>
-        <p>Célom, hogy a kezelés ne csupán pillanatnyi megkönnyebbülést nyújtson, hanem hosszabb távon is támogassa a szabadabb mozgást és a jobb közérzetet.</p>
+        <p>Svédmasszőrként kezdtem. A visszatérő feszültségek okai érdekeltek, így jutottam el a Yumeihóhoz, később a FasciaModumhoz.</p>
+        <p>Amit te érzel a masszázs közben, ugyanolyan fontos nekem, mint amit én a kezemmel tapasztalok.</p>
         <div class="actions">
           <a class="btn" href="tel:+36301365368">Hívj most: +36 30 136 5368</a>
           <a class="btn btn-outline" href="https://app.minup.io/book/banka-david-masszazs" target="_blank" rel="noopener">Online foglalás</a>
@@ -520,8 +491,12 @@
       </div>
       <div>
         <details>
+          <summary>Hogyan találom meg a bejáratot?</summary>
+          <p>A Szugló utca 125/D A épületénél keresd a 175-ös kapucsengőt. A kapun belépve az első lehetőségnél fordulj jobbra. A földszinten, a 4-es ajtónál találsz.</p>
+        </details>
+        <details>
           <summary>Ruhában történik a kezelés?</summary>
-          <p>Igen. A kezelés kényelmes ruhában, a talajon elhelyezett matracon történik. Érdemes laza pólóban és rugalmas nadrágban érkezni.</p>
+          <p>Igen. Hozz kényelmes pólót, rugalmas hosszúnadrágot és tiszta zoknit. Ha nehézséget okoz a földre lefeküdni, masszázságyon is dolgozhatunk.</p>
         </details>
         <details>
           <summary>Fájdalmas a kezelés?</summary>
@@ -541,7 +516,7 @@
     <section class="final">
       <div>
         <span class="eyebrow">Időpontfoglalás</span>
-        <h2>Idő magadra.</h2>
+        <h2>Találkozzunk Zuglóban!</h2>
         <p>A kezelések előzetes bejelentkezéssel vehetők igénybe: telefonon vagy online időpontfoglalással.</p>
         <div class="actions">
           <a class="btn btn-light" href="tel:+36301365368">+36 30 136 5368</a>
@@ -559,7 +534,7 @@
             Útvonal a térképen
           </a>
         </div>
-        <address><strong>Banka Dávid</strong><br>1141 Budapest, Szugló utca 125/ D - A épület</address>
+        <address><strong>Banka Dávid</strong><br>1141 Budapest, Szugló utca 125/D, A épület</address>
         <a class="link" href="https://maps.app.goo.gl/JvGfcpnZ1qeKUcAP6">Megnyitás térképen <span>→</span></a>
       </div>
     </section>
