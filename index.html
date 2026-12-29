@@ -412,6 +412,33 @@
       .unified { gap: 12px; }
       .unified img { aspect-ratio: 3 / 4; }
     }
+    .audience { padding: clamp(36px, 5vw, 76px) 7%; background: #f7f4ed; }
+    .audience h2 { font-size: clamp(32px, 3.4vw, 52px); text-wrap: balance; }
+    .situations { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3vw; margin-top: 32px; }
+    .situations article { border-top: 1px solid #b5a99a; padding-top: 18px; }
+    .situations h3 { font-size: clamp(23px, 1.95vw, 30px); }
+    .situations p { margin: 10px 0 0; }
+    .audience > p { margin: 28px 0 0; color: var(--brown); font-weight: 500; }
+    @media (max-width: 1050px) {
+      .situations { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .situations { grid-template-columns: 1fr; gap: 16px; margin-top: 22px; }
+      .situations article { padding-top: 14px; }
+      .situations p { margin-top: 6px; }
+    }
+.audience .lead{margin-top:14px;font-size:21px}
+.audience>.btn{margin-top:22px}
+.audience>p{font-weight:400}
+.situations h3{line-height:1.2}
+@media(min-width:1001px){.situations h3{font-size:clamp(21px,1.8vw,30px)}}
+@media(min-width:360px) and (max-width:600px){
+.audience{padding-inline:5%}
+.situations{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}
+.situations h3{font-size:clamp(18px,4.8vw,22px)}
+.situations p{font-size:14px;line-height:1.48}
+}
+@media(max-width:600px){.audience>.btn{display:block;text-align:center}}
   </style>
   <link rel="stylesheet" href="css/motion.css">
   <link rel="stylesheet" href="css/consent.css">
@@ -458,6 +485,23 @@
            width="1086" height="1448"
            fetchpriority="high"
            alt="Ruhában végzett Yumeiho kezelés matracon">
+    </section>
+
+    <section class="audience" aria-labelledby="panaszok">
+      <h2 id="panaszok">Milyen panaszokkal fordulhatsz hozzám?</h2>
+      <p class="lead"><em>A mindennapi terhelés, az ülőmunka, a sport és a stressz különböző módon jelentkezhet a testünkben.</em></p>
+      <div class="situations">
+        <article><h3>Nyak és váll</h3><p>Nyakfájdalom, vállmerevség, nehezített fejfordítás</p></article>
+        <article><h3>Hát és lapocka</h3><p>Hátfájdalom, lapockák közötti feszültség</p></article>
+        <article><h3>Derék és csípő</h3><p>Derékfájdalom, csípőtáji merevség</p></article>
+        <article><h3>Térd és lábak</h3><p>Térdfájdalom, feszes comb- és vádliizmok</p></article>
+        <article><h3>Izomfeszültség</h3><p>Izomcsomók, érzékeny izomterületek</p></article>
+        <article><h3>Beszűkült mozgás</h3><p>Merevség, nehezebben kivitelezhető mozdulatok</p></article>
+        <article><h3>Fizikai terhelés</h3><p>Sportból vagy fizikai munkából eredő izomfáradtság</p></article>
+        <article><h3>Stressz</h3><p>Testi feszültség, nehéz ellazulás</p></article>
+      </div>
+      <p><em>Ha nincs konkrét panaszod, és egyszerűen csak szeretnél egy kis időt magadra, akkor is szívesen látlak.</em></p>
+      <a class="btn" href="https://app.minup.io/book/banka-david-masszazs" target="_blank" rel="noopener">Időpontot foglalok</a>
     </section>
 
     <section class="about" id="rolam">
