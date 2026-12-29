@@ -192,12 +192,13 @@
     .services { background: var(--brown); color: var(--paper); padding: 85px 8%; }
     .unified {
       display: grid;
-      grid-template-columns: .9fr 1fr 1fr;
+      grid-template-columns: 2fr 1fr 1fr;
       gap: 28px;
       align-items: start;
       margin-top: 45px;
     }
-    .unified h3 { font-size: clamp(25px, 2.7vw, 38px); }
+    .unified p:first-child { margin-top: 0; }
+
     .unified img { width: 100%; height: auto; aspect-ratio: 4 / 4.5; object-fit: cover; }
 
     /* ---------- Yumeiho ---------- */
@@ -330,6 +331,10 @@
       header { flex-wrap: wrap; }
     }
 
+    @media (max-width: 1050px) {
+      .unified { grid-template-columns: 1fr 1fr; }
+      .unified > div { grid-column: 1 / -1; }
+    }
     @media (max-width: 800px) {
       /* Compact header: contact bar is repeated in #kapcsolat; booking button sits next to the brand, nav wraps below */
       .top { display: none; }
@@ -376,8 +381,6 @@
         padding: 55px 7%;
       }
 
-      .unified { grid-template-columns: 1fr 1fr; }
-      .unified > div { grid-column: 1 / -1; }
 
       .review-grid { grid-template-columns: 1fr; }
       .price h3 { font-size: 21px; }
@@ -484,11 +487,13 @@
 
     <section class="services" id="kezelesek">
       <span class="eyebrow">02 / Masszázsterápia</span>
-      <h2 class="reveal">Figyelem a test egészére.</h2>
+      <h2 class="reveal">Ahogyan dolgozom.</h2>
       <div class="unified">
         <div>
-          <h3>Yumeiho alapú masszázsterápia</h3>
-          <p>Testtartás-orientált manuális kezelés, amely a testet egységként szemléli. A nyújtások, kimozgatások és fasciális fogások egyetlen, személyre szabott kezelés részei.</p>
+          <p>Van, hogy egy feszesebb területhez egyetlen kezelés során háromszor-négyszer is visszatérek. Dolgozom rajta egy keveset, majd időt hagyok neki, és közben a test más területeivel foglalkozom.</p>
+          <p>Masszázs közben figyelem, hogyan változik a légzésed, az izmaid tónusa, mennyire szabadon mozdulnak az ízületeid, és mit érzek a kezem alatt. Ezek az apró változások segítenek eldönteni, hogyan folytassam a kezelést.</p>
+          <p>Fontos számomra, hogy a kezelés közben el tudj lazulni. A mélyebb fogások olykor intenzívebb érzéssel járhatnak, de az erősséget mindig a tested reakcióihoz és a visszajelzéseidhez igazítom.</p>
+          <p><strong>A masszázs során nem kell fájdalmat elviselned ahhoz, hogy eredményes legyen.</strong></p>
           <a class="link" href="#yumeiho">A módszerről <span>→</span></a>
         </div>
         <img class="reveal-img" src="img/vall-nyak.webp"
