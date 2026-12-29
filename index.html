@@ -201,22 +201,27 @@
 
     .unified img { width: 100%; height: auto; aspect-ratio: 4 / 4.5; object-fit: cover; }
 
-    /* ---------- Yumeiho ---------- */
+    /* ---------- Módszereim ---------- */
     .detail {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8%;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 42px 8%;
       padding: 90px 8%;
-      align-items: start;
+      overflow-wrap: anywhere;
     }
-    .detail ul { padding-left: 18px; line-height: 2; }
-    .detail h3 { margin-top: 30px; }
-    .method-photo {
-      width: 100%;
-      height: auto;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-      margin-top: 20px;
+    .detail > .methods-title, .detail > .choice { grid-column: 1 / -1; }
+    .detail .choice { border-top: 1px solid #b5a99a; padding-top: 36px; }
+    .choice p { max-width: 76ch; }
+    .detail p:last-child { margin-bottom: 0; }
+    .between { padding: clamp(44px, 6vw, 88px) 8%; background: #e2d9c9; }
+    .between h2 { max-width: 25ch; text-wrap: balance; }
+    .between p { max-width: 72ch; }
+    .between blockquote {
+      margin: 32px 0 0;
+      max-width: 44ch;
+      color: var(--brown);
+      font: 400 clamp(23px, 2.4vw, 36px)/1.35 'Playfair Display', Georgia, serif;
+      text-wrap: balance;
     }
 
     /* ---------- A kezelés menete ---------- */
@@ -494,7 +499,7 @@
           <p>Masszázs közben figyelem, hogyan változik a légzésed, az izmaid tónusa, mennyire szabadon mozdulnak az ízületeid, és mit érzek a kezem alatt. Ezek az apró változások segítenek eldönteni, hogyan folytassam a kezelést.</p>
           <p>Fontos számomra, hogy a kezelés közben el tudj lazulni. A mélyebb fogások olykor intenzívebb érzéssel járhatnak, de az erősséget mindig a tested reakcióihoz és a visszajelzéseidhez igazítom.</p>
           <p><strong>A masszázs során nem kell fájdalmat elviselned ahhoz, hogy eredményes legyen.</strong></p>
-          <a class="link" href="#yumeiho">A módszerről <span>→</span></a>
+          <a class="link" href="#yumeiho">A módszerekről <span>→</span></a>
         </div>
         <img class="reveal-img" src="img/vall-nyak.webp"
              srcset="img/vall-nyak-480.webp 480w, img/vall-nyak.webp 720w"
@@ -512,30 +517,34 @@
     </section>
 
     <section class="detail" id="yumeiho">
-      <div>
-        <span class="eyebrow">03 / Yumeiho</span>
-        <h2 class="reveal">Egyensúly és mozgás.</h2>
-        <p>A Yumeiho egy keleti eredetű, testtartás-orientált manuális módszer, amely a testet egységként szemléli. Célja a mozgásszervi egyensúly támogatása, a felgyülemlett feszültségek oldása és a szabadabb mozgás elősegítése.</p>
-        <p>A kezelés ruhában történik, nyújtásokból, kimozgatásokból, mobilizációból és a mélyebb kötőszöveti rétegeket is érintő manuális fogásokból épül fel.</p>
-        <img class="method-photo reveal-img" src="img/kar-mobilizacio.webp"
-             srcset="img/kar-mobilizacio-800.webp 800w, img/kar-mobilizacio.webp 1254w"
-             sizes="(max-width:800px) 86vw, 38vw"
-             width="1254" height="1254"
-             loading="lazy" decoding="async"
-             alt="Kar mobilizációja kezelés közben">
+      <div class="methods-title">
+        <span class="eyebrow">03 / Módszereim</span>
+        <h2 class="reveal">Yumeiho és FasciaModum</h2>
       </div>
       <div>
-        <h3>Miben segíthet?</h3>
-        <ul>
-          <li>A testtartás támogatásában</li>
-          <li>A hát-, nyak- és deréktáji feszültségek oldásában</li>
-          <li>A mozgástartomány javításában</li>
-          <li>A regeneráció támogatásában</li>
-          <li>A merevség és izomfeszültség csökkentésében</li>
-        </ul>
-        <h3 id="fascia">A kötőszövet szerepe a kezelésben</h3>
-        <p>A fascia a test kötőszöveti hálózatának része. A Yumeiho alapú kezelés során alkalmazott fasciális fogások a kötőszöveti feszültségek oldását és a mozgás komfortját célozzák. Ezek nem külön szolgáltatást jelentenek, hanem a személyre szabott kezelés részét képezik.</p>
+        <h3>Yumeiho</h3>
+        <p>A Yumeiho a testet összefüggő rendszerként szemléli. Eszköztárába különböző masszázsfogások, nyújtások és ízületi kimozgatások tartoznak.</p>
+        <p>A kezelés során a teljes testtel foglalkozom, így olyan területekre is figyelmet fordítok, amelyek távolabb esnek attól, ahol a feszültséget érzed.</p>
+        <p>Az ízületi kimozgatásokat szükség szerint alkalmazom. Előfordulhat, hogy az első alkalommal egyáltalán nem kerül rájuk sor.</p>
       </div>
+      <div>
+        <h3 id="fascia">FasciaModum</h3>
+        <p>A fascia egy olyan kötőszöveti hálózat, amely átszövi és összekapcsolja testünk különböző részeit.</p>
+        <p>Az oktatóim által kidolgozott FasciaModum szintén a teljes testtel foglalkozik. A két módszer közötti különbség elsősorban az alkalmazott technikákban és a fogások mélységében rejlik. Itt nagyobb hangsúlyt kap a kötőszövetekkel végzett munka.</p>
+      </div>
+      <div class="choice">
+        <h3>Melyiket válaszd?</h3>
+        <p>Ezt nyugodtan rám bízhatod.</p>
+        <p>Egy fizikailag megterhelő hét, a tartós ülőmunka, a kevés mozgás vagy egy stresszesebb időszak egyaránt befolyásolhatja, hogyan érzed magad a testedben.</p>
+        <p>Ezért akkor is az aktuális állapotodból indulok ki, ha már régóta jársz hozzám. Lehet, hogy az egyik alkalommal mélyebb fogásokra van szükséged, a következőn pedig egy jóval finomabb kezelés esik jobban.</p>
+        <p><strong>Neked elegendő a kezelés időtartamát kiválasztanod.</strong></p>
+      </div>
+    </section>
+
+    <section class="between">
+      <h2>Az is számít, ami két kezelés között történik.</h2>
+      <p>A kezelés mellett arról is beszélgethetünk, milyen változtatásokat tudnál beépíteni a mindennapjaidba. Van, akinek a rendszeres mozgás, másnak több pihenés vagy az ellazulás megtanulása jelenthet segítséget.</p>
+      <blockquote>„Örülök, ha visszatérsz hozzám. De annak is, ha egyszer azért nem jössz, mert már jól vagy.”</blockquote>
     </section>
 
     <section class="process dark" id="folyamat">
