@@ -257,6 +257,8 @@
     .price .eyebrow { display: block; color: var(--brown); margin-bottom: 12px; }
     .price h3 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 25px; }
     .price strong { font: 400 24px 'DM Sans', sans-serif; white-space: nowrap; }
+    .phone-contact summary { cursor: pointer; min-height: 44px; padding: 11px 0; font-weight: 500; }
+    .phone-contact a { display: inline-block; padding: 10px 0; font-size: 19px; text-decoration: underline; text-underline-offset: 4px; }
     .first-visit { grid-column: 1 / -1; padding: clamp(20px, 4vw, 40px); background: #e2d9c9; }
     .first-visit h3 { font-size: 26px; }
     .first-visit p { max-width: 78ch; margin: 12px 0 0; }
@@ -613,7 +615,10 @@
           <p>Több idő jut az egyes területek alaposabb átdolgozására, a mélyebb fogásokra, valamint szükség szerint a nyújtásokra és kimozgatásokra.</p>
           <a class="btn" href="https://app.minup.io/book/banka-david-masszazs" target="_blank" rel="noopener" aria-label="Időpontot foglalok – 90 perc, időtartam kiválasztása a Minupban">Időpontot foglalok</a>
         </article>
-        <a class="link" href="tel:+36301365368">Telefonos egyeztetés</a>
+        <details class="phone-contact">
+          <summary>Telefonos egyeztetés</summary>
+          <a href="tel:+36301365368">+36 30 136 5368</a>
+        </details>
       </div>
       <div class="first-visit">
         <h3>Az első alkalomról</h3>
