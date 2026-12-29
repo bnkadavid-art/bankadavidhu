@@ -1,1 +1,11 @@
 .wrangler
+.git
+.github
+.gitignore
+.assetsignore
+.dev.vars*
+.env*
+node_modules/
+ebook/
+*.md
+wrangler.jsonc
